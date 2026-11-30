@@ -75,7 +75,7 @@
           "url": "https://puntocompos.com/",
           "description": "Punto de venta hecho en México para restaurantes y cafeterías: pedidos de mostrador y de Uber Eats, DiDi Food y Rappi en una sola cola, cocina, cobro y corte de caja, aunque se caiga el internet.",
           "screenshot": "https://puntocompos.com/brand/screens/thumbs/menu.webp",
-          "featureList": ["Funciona sin internet", "Pedidos de Uber Eats, DiDi Food y Rappi en una sola cola", "Pantalla de cocina", "Cobro en efectivo, tarjeta, transferencia y vale", "Corte de caja por turno", "Reembolsos y descuentos con PIN de gerente", "Reportes por canal y por plataforma", "Precios en MXN con IVA 16% incluido"],
+          "featureList": ["Funciona sin internet", "Cola de pedidos a domicilio (integración con Uber Eats, DiDi Food y Rappi próximamente)", "Pantalla de cocina", "Mapa de mesas y reservaciones", "Cupones y tarjeta de lealtad en Google Wallet y Apple Wallet", "Inventario con recetas, costo y margen por producto", "Respaldo cifrado en la nube", "Cobro con terminal Clip", "Bitácora de auditoría", "Cobro en efectivo, tarjeta, transferencia y vale", "Corte de caja por turno", "Reembolsos y descuentos con PIN de gerente", "Reportes por canal y por plataforma", "Precios en MXN con IVA 16% incluido"],
           "publisher": { "@id": "https://puntocompos.com/#org" }
         }
       ]
@@ -151,8 +151,7 @@
         <a class="brand" href="#top" aria-label="Compos, inicio"><img class="lk-light" src="brand/compos-lockup.svg" alt="Compos" width="112" height="30"><img class="lk-dark" src="brand/compos-lockup-on-dark.svg" alt="" width="112" height="30"></a>
         <nav class="links" aria-label="Secciones">
             <a href="#funciones">Funciones</a>
-            <a href="#delivery">Delivery</a>
-            <a href="#flujo">Flujo</a>
+            <a href="#equipos">Equipos</a>
             <a href="#planes">Planes</a>
             <a href="#contacto">Contacto</a>
         </nav>
@@ -177,6 +176,7 @@
                 <a class="btn primary" href="demo.html"><i data-lucide="play"></i>Empezar la demo guiada</a>
                 <a class="btn quiet on-night" href="#contacto"><i data-lucide="mail"></i>Hablar con nosotros</a>
             </div>
+            <p class="proof">Hecho en México · Ya venden con Compos <b>Sip Coffee</b> y <b>Ollie</b></p>
         </div>
 
         <div class="hero-track">
@@ -235,16 +235,16 @@
 
     <section class="feats-sec" id="funciones" aria-labelledby="feat-h">
         <div class="container">
-            <div class="head">
-                <h2 id="feat-h">Lo que resuelve en cada turno</h2>
+            <div class="head split-head">
+                <h2 id="feat-h">Todo el servicio, en un solo sistema</h2>
                 <p class="lead">Pensado para el ritmo real de una cocina: muchas manos, poco tiempo y cero margen para errores en la caja.</p>
             </div>
             <div class="feats-track">
             <div class="feats" id="bento">
                 <div class="feat-tabs" role="tablist" aria-label="Funciones" hidden></div>
-                <article class="feat" id="feat-incoming" data-tab="Delivery">
-                    <figure class="shot"><img src="brand/screens/incoming.webp" alt="Cola de pedidos a domicilio con cuenta regresiva" width="960" height="670" loading="lazy" decoding="async"></figure>
-                    <div class="feat-copy"><h3>Todas las apps en una sola cola</h3><ul><li>Uber Eats, DiDi Food y Rappi en un mismo lugar</li><li>Cuenta regresiva por pedido</li><li>Una tablet en lugar de cuatro</li></ul><a class="btn quiet" href="demo.html#incoming"><i data-lucide="play"></i>Probar esta pantalla</a></div>
+                <article class="feat" id="feat-menu" data-tab="Pedidos y cobro">
+                    <figure class="shot"><img src="brand/screens/menu.webp" alt="Menú con categorías y la orden en curso" width="960" height="670" loading="lazy" decoding="async"></figure>
+                    <div class="feat-copy"><h3>Arma la orden y cobra sin vueltas</h3><ul><li>Categorías y opciones por producto</li><li>Divide la cuenta y cobra en efectivo, tarjeta, transferencia o vale</li><li>Terminal Clip integrada, propinas y pagos parciales</li></ul><a class="btn quiet" href="demo.html#menu"><i data-lucide="play"></i>Probar esta pantalla</a></div>
                 </article>
                 <article class="feat" id="feat-kitchen" data-tab="Cocina">
                     <figure class="shot"><img src="brand/screens/kitchen.webp" alt="Pantalla de cocina con comandas por estado" width="960" height="670" loading="lazy" decoding="async"></figure>
@@ -252,51 +252,105 @@
                 </article>
                 <article class="feat" id="feat-shift" data-tab="Caja">
                     <figure class="shot"><img src="brand/screens/shift.webp" alt="Turno de caja con fondo, retiros y conteo" width="960" height="670" loading="lazy" decoding="async"></figure>
-                    <div class="feat-copy"><h3>La caja cuadra al cerrar</h3><ul><li>Fondo, retiros y conteo en el mismo turno</li><li>¿Reembolso? Queda registrado automáticamente, sin preocupaciones</li></ul><a class="btn quiet" href="demo.html#shift"><i data-lucide="play"></i>Probar esta pantalla</a></div>
+                    <div class="feat-copy"><h3>La caja cuadra al cerrar</h3><ul><li>Fondo, retiros y conteo en el mismo turno</li><li>Reembolsos y descuentos con PIN de gerente</li><li>Bitácora de cada autorización y cambio</li></ul><a class="btn quiet" href="demo.html#shift"><i data-lucide="play"></i>Probar esta pantalla</a></div>
                 </article>
                 <article class="feat" id="feat-reports" data-tab="Reportes">
                     <figure class="shot"><img src="brand/screens/reports-claro.webp" alt="Reportes de ventas por canal y por plataforma" width="960" height="670" loading="lazy" decoding="async"></figure>
-                    <div class="feat-copy"><h3>Cierra el día sabiendo cuánto ganaste y su tendencia</h3><ul><li>Conoce cuánto fue de ganancia y en dónde</li><li>Ventas por canal y por plataforma</li><li>Lo más vendido y el volumen por hora</li></ul><a class="btn quiet" href="demo.html#reports"><i data-lucide="play"></i>Probar esta pantalla</a></div>
+                    <div class="feat-copy"><h3>Cierra el día sabiendo cuánto ganaste</h3><ul><li>Ganancia y margen por producto</li><li>Ventas por canal y por plataforma</li><li>Lo más vendido y el volumen por hora</li></ul><a class="btn quiet" href="demo.html#reports"><i data-lucide="play"></i>Probar esta pantalla</a></div>
+                </article>
+                <article class="feat" id="feat-incoming" data-tab="Delivery">
+                    <figure class="shot"><img src="brand/screens/incoming.webp" alt="Cola de pedidos a domicilio con cuenta regresiva" width="960" height="670" loading="lazy" decoding="async"></figure>
+                    <div class="feat-copy"><h3>Las apps de delivery en la misma cola <span class="soon">Próximamente</span></h3><ul><li>Uber Eats, DiDi Food y Rappi junto al mostrador</li><li>Acepta o rechaza antes de que termine el tiempo</li><li>Pedidos prepagados que no descuadran tu caja</li></ul><a class="btn quiet" href="demo.html#incoming"><i data-lucide="play"></i>Probar esta pantalla</a></div>
                 </article>
             </div>
             </div>
+            <h3 class="more-h">Y además</h3>
+            <div class="more-grid">
+                <article class="more-card">
+                    <i data-lucide="armchair"></i>
+                    <h3>Mesas y reservaciones</h3>
+                    <ul>
+                        <li>Mapa de tu salón que armas tú, mesa por mesa</li>
+                        <li>Une mesas o abre una temporal cuando llega un grupo</li>
+                        <li>Reservaciones en una línea de tiempo con tu horario</li>
+                    </ul>
+                </article>
+                <article class="more-card">
+                    <i data-lucide="wallet-cards"></i>
+                    <h3>Lealtad y cupones en el celular</h3>
+                    <ul>
+                        <li>Tarjeta de sellos en Google Wallet y Apple Wallet</li>
+                        <li>Cupones con QR, vencimiento y compra mínima</li>
+                        <li>La tablet los lee con la cámara, aun sin internet</li>
+                    </ul>
+                </article>
+                <article class="more-card">
+                    <i data-lucide="calculator"></i>
+                    <h3>Inventario con recetas</h3>
+                    <ul>
+                        <li>Ingredientes y preparaciones de la casa</li>
+                        <li>Producción por lotes que descuenta tu inventario</li>
+                        <li>Costo real de cada platillo</li>
+                    </ul>
+                </article>
+                <article class="more-card">
+                    <i data-lucide="shield-check"></i>
+                    <h3>Tus datos, a salvo</h3>
+                    <ul>
+                        <li>Respaldo cada noche, cifrado en la nube</li>
+                        <li>¿Se perdió la tablet? Restauras todo en una nueva</li>
+                        <li>Actualizaciones automáticas</li>
+                    </ul>
+                </article>
+            </div>
+            <ul class="more-extras" aria-label="También incluye">
+                <li><i data-lucide="badge-percent"></i>Promociones con reglas y descuentos</li>
+                <li><i data-lucide="receipt"></i>Ticket con tu logo, impreso o en PDF</li>
+                <li><i data-lucide="user-cog"></i>Roles y permisos a tu medida</li>
+                <li><i data-lucide="search"></i>Búsqueda de menú, cuentas y clientes</li>
+            </ul>
         </div>
     </section>
 
-    <section class="delivery" id="delivery" aria-labelledby="deliv-h">
-        <div class="container split">
-            <div class="split-text">
-                <h2 id="deliv-h">Todas las apps en una sola cola</h2>
-                <p class="lead">Deja de saltar entre tablets. Los pedidos de las plataformas llegan a la misma
-                    pantalla que el mostrador, con su cuenta regresiva, y pasan directo a cocina al aceptarlos.</p>
-                <p class="platforms">Uber Eats, DiDi Food y Rappi <span class="soon">Integración próximamente</span></p>
-                <ul class="checks">
-                    <li>Acepta o rechaza con motivo antes de que termine el tiempo</li>
-                    <li>Repartidor, dirección y notas en la misma tarjeta</li>
-                    <li>Pedidos prepagados que no descuadran tu caja</li>
-                    <li>Ventas y comisiones por plataforma en tus reportes</li>
-                </ul>
-                <a class="btn quiet on-night" href="demo.html#incoming"><i data-lucide="inbox"></i>Ver la cola de pedidos</a>
-            </div>
-            <div class="screen" data-fit="1194x834">
-                <iframe title="Cola de pedidos a domicilio, en vivo" tabindex="-1" data-src="ui_kits/pos-tablet/Incoming Layout.html"></iframe>
-            </div>
-        </div>
-    </section>
-
-    <section class="flow" id="flujo" aria-labelledby="flow-h">
+    <section class="gear" id="equipos" aria-labelledby="gear-h">
         <div class="container">
             <div class="head split-head">
-                <h2 id="flow-h">Un servicio, de principio a fin</h2>
-                <p class="lead">Un sistema rápido, sencillo e intuitivo, basado en pasos simples gracias a nuestra amplia experiencia:</p>
+                <h2 id="gear-h">Funciona con lo que ya tienes</h2>
+                <p class="lead">Compos no requiere de un equipo propietario: una tablet Android, el teléfono de tus meseros y tus impresoras. Con los colores de tu marca.</p>
             </div>
-            <ol class="phases" id="phases">
-                <li class="phase"><h3>Abrir</h3><ul><li><a href="demo.html#signin">Entra con tu PIN</a></li><li><a href="demo.html#shift">Abre el turno</a></li></ul></li>
-                <li class="phase"><h3>Tomar</h3><ul><li><a href="demo.html#incoming">Acepta pedidos a domicilio</a></li><li><a href="demo.html#menu">Arma una orden</a></li></ul></li>
-                <li class="phase"><h3>Operar</h3><ul><li><a href="demo.html#orders">Maneja los checks</a></li><li><a href="demo.html#kitchen">Manda a cocina</a></li><li><a href="demo.html#search">Encuentra lo que sea</a></li></ul></li>
-                <li class="phase"><h3>Cobrar</h3><ul><li><a href="demo.html#split">Divide la cuenta</a></li><li><a href="demo.html#payment">Cobra</a></li><li><a href="demo.html#refund">Reembolsa con autorización</a></li></ul></li>
-                <li class="phase"><h3>Cerrar</h3><ul><li><a href="demo.html#reports">Cierra con reportes</a></li><li><a href="demo.html#settings">Configura el negocio</a></li></ul></li>
-            </ol>
+            <ul class="gear-list">
+                <li><i data-lucide="tablet"></i>Tablet Android</li>
+                <li><i data-lucide="smartphone"></i>Teléfono Android</li>
+                <li><i data-lucide="printer"></i>Impresoras Bluetooth, USB y de red</li>
+                <li><i data-lucide="credit-card"></i>Terminal Clip</li>
+                <li><i data-lucide="scan-qr-code"></i>Cámara como lector de QR</li>
+            </ul>
+            <div class="gear-block">
+                <div class="gear-copy">
+                    <h3>Con tu marca, de día y de noche</h3>
+                    <p>Oscuro para una pantalla encendida toda la noche, claro y alto contraste para mostradores con mucha luz. Si tu negocio ya tiene marca, Compos usa tus colores. Tu elección se lleva a la demo.</p>
+                </div>
+            <div class="theme-stage">
+                <div class="tlist" id="tlist"></div>
+                <div class="screen" data-fit="1194x834">
+                    <iframe id="tframe" title="Pantalla de órdenes con tema" tabindex="-1" data-src="ui_kits/pos-tablet/Orders Layout.html"></iframe>
+                </div>
+            </div>
+            </div>
+            <div class="gear-block split mirror">
+            <div class="phones">
+                <div class="pf-scr" data-fit="390x844" data-fit-top><iframe title="Menú en el teléfono, en vivo" data-src="ui_kits/pos-mobile/Menu.html"></iframe></div>
+                <div class="pf-scr" data-fit="390x844" data-fit-top><iframe title="Checks en el teléfono, en vivo" data-src="ui_kits/pos-mobile/Orders.html"></iframe></div>
+            </div>
+                <div class="split-text">
+                    <h3>La misma app en la bolsa del mandil</h3>
+                    <p>Desde tomar la orden en la mesa hasta ver qué falta en cocina: el teléfono hace todo lo que hace la tablet, sin perder ninguna función.</p>
+                    <div class="acts">
+                        <a class="btn primary" href="demo.html#menu-telefono"><i data-lucide="smartphone"></i>Probar en teléfono</a>
+                        <a class="btn quiet" href="ui_kits/pos-mobile/Phone Layouts.html">Todas las pantallas</a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -313,7 +367,9 @@
                     <p class="price">$850 <small>MXN al mes</small></p>
                     <ul class="includes">
                         <li>Cuentas abiertas, por cerrar y cerradas</li>
-                        <li>Inventario de tus productos</li>
+                        <li>Comer aquí, para llevar y a domicilio</li>
+                        <li>Inventario con recetas y margen por producto</li>
+                        <li>Descuentos y promociones</li>
                         <li>Reporte de cierre del día</li>
                         <li>Tablero con tus ventas</li>
                     </ul>
@@ -326,6 +382,8 @@
                     <ul class="includes">
                         <li>Todo lo de Esencial</li>
                         <li>Pantalla de cocina conectada a la caja</li>
+                        <li>Mapa de mesas y reservaciones</li>
+                        <li>Cupones y tarjeta de lealtad en Wallet</li>
                         <li>Pedidos de Uber Eats, DiDi Food y Rappi en una cola</li>
                         <li>Turnos, corte de caja y reportes de cierre</li>
                         <li>Tus reportes desde fuera del local</li>
@@ -351,40 +409,6 @@
         </div>
     </section>
 
-    <section class="phone" id="telefono" aria-labelledby="phone-h">
-        <div class="container split mirror">
-            <div class="phones">
-                <div class="pf-scr" data-fit="390x844" data-fit-top><iframe title="Menú en el teléfono, en vivo" data-src="ui_kits/pos-mobile/Menu.html"></iframe></div>
-                <div class="pf-scr" data-fit="390x844" data-fit-top><iframe title="Checks en el teléfono, en vivo" data-src="ui_kits/pos-mobile/Orders.html"></iframe></div>
-            </div>
-            <div class="split-text">
-                <h2 id="phone-h">La misma app en la bolsa del mandil</h2>
-                <p class="lead phone-lead">Compos no requiere de un equipo propietario.</p>
-                <p class="phone-q">¿Deseas usar Compos desde un teléfono móvil?</p>
-                <p>No hay inconveniente: el sistema está totalmente adaptado para funcionar sin perder ninguna funcionalidad, desde la generación de una orden hasta la visualización de los pedidos pendientes en cocina.</p>
-                <div class="acts">
-                    <a class="btn primary" href="demo.html#menu-telefono"><i data-lucide="smartphone"></i>Probar en teléfono</a>
-                    <a class="btn quiet" href="ui_kits/pos-mobile/Phone Layouts.html">Todas las pantallas</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="themes" id="temas" aria-labelledby="themes-h">
-        <div class="container">
-            <div class="head split-head">
-                <h2 id="themes-h">Oscuro de base, con tu marca si la tienes</h2>
-                <p class="lead">Oscuro para una pantalla encendida toda la noche, claro y alto contraste para mostradores con mucha luz. Si tu negocio ya tiene marca, Compos usa tus colores. Tu elección se lleva a la demo.</p>
-            </div>
-            <div class="theme-stage">
-                <div class="tlist" id="tlist"></div>
-                <div class="screen" data-fit="1194x834">
-                    <iframe id="tframe" title="Pantalla de órdenes con tema" tabindex="-1" data-src="ui_kits/pos-tablet/Orders Layout.html"></iframe>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <section class="contact" id="contacto" aria-labelledby="contact-h">
         <div class="container">
             <div class="cta" id="cta">
@@ -396,7 +420,39 @@
                             <span><small>Ventas y soporte</small><b>info@puntocompos.com</b></span>
                             <i data-lucide="mail"></i>
                         </a>
-                        <a class="btn quiet on-night" href="demo.html"><i data-lucide="play"></i>Probar la demo primero</a>
+                        <div class="faq" id="preguntas">
+                            <h3>Preguntas frecuentes</h3>
+                            <div class="faq-list">
+                <details>
+                    <summary>¿Compos factura?</summary>
+                    <p>No. Compos emite tickets no fiscales. Si tu cliente pide factura, la haces en tu sistema de facturación con los datos del ticket.</p>
+                </details>
+                <details>
+                    <summary>¿Qué equipo necesito?</summary>
+                    <p>Una tablet Android. Los meseros pueden usar su teléfono Android con la misma app. Para tickets y comandas, Compos imprime en impresoras térmicas Bluetooth, USB o de red.</p>
+                </details>
+                <details>
+                    <summary>¿Qué pasa si se cae el internet?</summary>
+                    <p>Nada: sigues tomando pedidos, mandando a cocina y cobrando. Caja, cocina y teléfonos se hablan por la red de tu local. Lo que necesita internet, como respaldos y actualizaciones, sale solo cuando vuelve la conexión.</p>
+                </details>
+                <details>
+                    <summary>¿Y si se pierde o se descompone la tablet?</summary>
+                    <p>Cada noche Compos guarda un respaldo cifrado en la nube. En una tablet nueva eliges «Restaurar un respaldo», escribes tu clave y recuperas menú, inventario, ventas y personal.</p>
+                </details>
+                <details>
+                    <summary>¿Puedo cobrar con tarjeta?</summary>
+                    <p>Sí. Compos se conecta con la terminal Clip y manda el monto directo, sin teclearlo dos veces. También registras efectivo, transferencia y vales, y la comisión de la terminal queda en tus reportes.</p>
+                </details>
+                <details>
+                    <summary>¿Ya recibe pedidos de Uber Eats, DiDi Food y Rappi?</summary>
+                    <p>La cola de pedidos ya existe y la integración directa con las plataformas llega próximamente. Te avisamos en cuanto esté lista para tu negocio.</p>
+                </details>
+                <details>
+                    <summary>¿Cómo me llegan las actualizaciones?</summary>
+                    <p>Solas. Compos se actualiza con tu licencia y, si algo falla, nos enteramos antes de que tengas que llamarnos.</p>
+                </details>
+                            </div>
+                        </div>
                     </div>
                     <form class="cform" id="cform" novalidate>
                         <div class="fgrid">
@@ -439,8 +495,9 @@
                 <h2 class="fh">Producto</h2>
                 <nav aria-label="Producto">
                     <a href="#funciones">Funciones</a>
-                    <a href="#delivery">Delivery</a>
+                    <a href="#equipos">Equipos</a>
                     <a href="#planes">Planes</a>
+                    <a href="#preguntas">Preguntas frecuentes</a>
                     <a href="demo.html">Demo guiada</a>
                 </nav>
             </div>
@@ -461,7 +518,7 @@
 
 <script>
     (function () {
-      var F = window.POS_FLOW, esc = function (s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+      var esc = function (s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
       var ic = function (n) { return '<i data-lucide="' + n + '"></i>'; };
 
       // Funciones: el marcado estático trae los seis paneles en orden; con script se vuelven un selector con pestañas.
@@ -473,7 +530,7 @@
         tabs.innerHTML = panels.map(function (p, i) {
           return '<button type="button" role="tab" id="tab-' + p.id + '" aria-controls="' + p.id + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : '') + '>' + esc(p.getAttribute('data-tab')) + '</button>';
         }).join('');
-        tabs.hidden = false; box.classList.add('is-tabbed');
+        tabs.hidden = false; box.classList.add('is-tabbed'); track.style.setProperty('--n', n);
         var btns = [].slice.call(tabs.children), cur = 0, scrolly = false, raf = 0;
         panels.forEach(function (p) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'tab-' + p.id); });
         var mark = function (k) {
@@ -530,13 +587,6 @@
         mq.addEventListener ? mq.addEventListener('change', setMode) : mq.addListener(setMode);
         setMode();
       })();
-
-      document.getElementById('phases').innerHTML = window.POS_PHASES.map(function (p) {
-        var steps = F.filter(function (s) { return s.phase === p.name; });
-        return '<li class="phase"><h3>' + p.name + '</h3><ul>' + steps.map(function (s) {
-          return '<li><a href="demo.html#' + s.id + '">' + esc(s.title) + '</a></li>';
-        }).join('') + '</ul></li>';
-      }).join('');
 
       var tl = document.getElementById('tlist');
       var drawT = function () {
@@ -691,7 +741,7 @@
       var rio = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); rio.unobserve(e.target); } });
       }, { rootMargin:'0px 0px -10% 0px' });
-      ['main .head > *', '.versus tbody tr', '.versus-foot', '.split > *', '.phase', '.tier', '.extended', '.theme-stage > *', '.cta-in > *', '.foot .top > div'].forEach(function (sel) {
+      ['main .head > *', '.versus tbody tr', '.versus-foot', '.split > *', '.more-card', '.gear-block', '.tier', '.extended', '.theme-stage > *', '.cta-in > *', '.foot .top > div'].forEach(function (sel) {
         document.querySelectorAll(sel).forEach(function (el) {
           var i = Array.prototype.indexOf.call(el.parentNode.children, el);
           el.style.setProperty('--i', Math.min(i, 6));
@@ -699,6 +749,21 @@
         });
       });
     })();
+</script>
+<script>
+// Marca en la navegación la sección que está en pantalla.
+(function () {
+    var links = [].slice.call(document.querySelectorAll('.nav .links a[href^="#"]'));
+    var byId = {}; links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            links.forEach(function (a) { a.removeAttribute('aria-current'); });
+            byId[e.target.id].setAttribute('aria-current', 'true');
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+})();
 </script>
 </body>
 </html>
