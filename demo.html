@@ -120,7 +120,7 @@
         a{color:var(--sky-200)}a:hover{color:#fff}
         button{font-family:inherit}
         .top{display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid rgba(255,255,255,.1);min-width:0}
-        .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;letter-spacing:-.02em;color:#fff;text-decoration:none;white-space:nowrap}
+        .brand{display:flex;flex-shrink:0;text-decoration:none}.brand img{display:block;width:auto;height:28px}
         .mark{display:grid;gap:3px;width:18px}.mark i{display:block;height:3px;border-radius:2px;background:currentColor}.mark i:nth-child(2){width:70%}.mark i:nth-child(3){width:45%}
         .pill{font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;background:#292C2D;color:#ABABAB;white-space:nowrap}
         .seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:#1D1F20;margin-left:auto}
@@ -169,18 +169,7 @@
     </style>
 </head>
 <body>
-<header class="top"><a class="brand" href="index.html">
-    <svg class="cmk" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true">
-        <g transform="scale(.125) translate(6 23)">
-            <g transform="rotate(12 380 210)">
-                <path fill="#FFB627"
-                      d="M310,96 l23.3,-20 l23.3,20 l23.3,-20 l23.3,20 l23.3,-20 l23.3,20 v234 a22,22 0 0,1 -22,22 h-96 a22,22 0 0,1 -22,-22 z"/>
-            </g>
-            <path fill="#3F7FF2"
-                  d="M204,172 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0 z M70,350 A160,160 0 0,1 390,350 Z M74,344 h312 a24,24 0 0,1 0,48 h-312 a24,24 0 0,1 0,-48 z"/>
-        </g>
-    </svg>
-    Compos</a><span class="pill">Demo guiada · datos de ejemplo</span>
+<header class="top"><a class="brand" href="index.html" aria-label="Compos, volver al sitio"><img src="brand/compos-lockup-on-dark.svg" alt="Compos" width="112" height="30"></a><span class="pill">Demo guiada · datos de ejemplo</span>
     <div class="seg" role="group" aria-label="Dispositivo">
         <button data-dev="tablet">Tablet</button>
         <button data-dev="phone">Teléfono</button>
