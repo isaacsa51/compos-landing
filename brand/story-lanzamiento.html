@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Compos · Historia de Instagram</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Space+Grotesk:wght@600&display=block">
+<style>
+  :root {
+    --paper: #F6F5FF; --wash: #E4E4FF; --ink: #0E0E18; --ink-2: #3D3D52;
+    --accent: #5537EF; --indigo: #7472F6; --night: #16161F;
+    --display: "Space Grotesk", sans-serif; --body: "Onest", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: clip; }
+  body {
+    position: relative; font-family: var(--body); color: var(--ink);
+    background: radial-gradient(120% 70% at 50% 30%, var(--paper), var(--wash));
+  }
+  /* Instagram safe zones: key content between y 250 and 1670 */
+  .wrap { position: absolute; top: 250px; left: 96px; right: 0; }
+  .lockup { height: 64px; }
+  h1 { margin-top: 64px; max-width: 880px; font: 600 100px/0.98 var(--display); letter-spacing: -0.035em; }
+  h1 .q { color: var(--accent); }
+  .sub { margin-top: 32px; max-width: 22ch; font-size: 40px; line-height: 1.25; color: var(--ink-2); }
+  .chips { margin-top: 40px; max-width: 888px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .chips span { padding: 14px 24px; border-radius: 999px; background: #fff; font-size: 29px; font-weight: 500; box-shadow: 0 0 0 1.5px #DCDCF5; }
+  .chips b { color: var(--accent); font-weight: 600; }
+  .device {
+    margin-top: 64px; width: 1100px; padding: 22px; border-radius: 48px; background: var(--night);
+    box-shadow: 0 50px 90px -30px rgb(40 30 140 / 0.45);
+  }
+  .device img { display: block; width: 100%; border-radius: 28px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <img class="lockup" src="compos-lockup.svg" alt="Compos">
+    <h1>Un punto de venta <span class="q">“Siempre listo”</span></h1>
+    <p class="sub">Pedidos, cocina, cobro y caja en una tablet, aun sin internet.</p>
+    <div class="chips">
+      <span>Funciona sin internet</span>
+      <span>Mesas y reservaciones</span>
+      <span>Cupones y lealtad en <b>Wallet</b></span>
+      <span>y más…</span>
+    </div>
+    <div class="device"><img src="screens/menu.webp" alt=""></div>
+  </div>
+</body>
+</html>

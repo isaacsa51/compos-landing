@@ -1,0 +1,455 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compos Brand Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..800&family=DM+Sans:wght@300..800&display=swap">
+<style>
+/* Layout: one long board on paper, sections stacked like lines on a ticket; one dark band for the night/inverse logo work. */
+:root {
+  /* Six brand colours — the whole palette */
+  --action: #5537EF;   /* Action Indigo: the primary — fills, buttons, links, indigo text */
+  --indigo: var(--action);
+  --lavender: #B7BBFF; /* Lavender: back card, highlights and focus on dark */
+  --mint: #C8EBD9;     /* Mint: soft tint of Compos Green, behind Ink text only */
+  --paper: #F8F9FF;    /* Paper: light ground */
+  --ink: #0E0E18;      /* Ink: text, dark ground */
+  --green: #1A7F52;    /* Compos Green: accent, deepened from #4CB782 to pass AA */
+  /* Tints of the above, not new colours */
+  --muted: color-mix(in srgb, var(--ink) 72%, var(--paper));
+  --rule: color-mix(in srgb, var(--ink) 12%, var(--paper));
+  --wash: color-mix(in srgb, var(--lavender) 22%, var(--paper));
+  --font-display: "Host Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --gutter: max(16px, env(safe-area-inset-left, 0px));
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 450 1rem/1.55 var(--font-body); }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.953rem, 3vw + 1rem, 2.441rem); }
+h3 { font-size: 1.25rem; letter-spacing: -0.02em; }
+p { margin: 0; max-width: 65ch; }
+.label { font: 600 0.75rem/1.2 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+section { padding-block: clamp(48px, 7vw, 96px); border-top: 1px solid var(--rule); }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px 48px; align-items: end; margin-bottom: 40px; }
+.sec-head p { color: var(--muted); }
+@media (max-width: 760px) { .sec-head { grid-template-columns: 1fr; } }
+
+/* Header */
+header.top { padding-block: 40px 64px; }
+.top-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: clamp(48px, 8vw, 112px); }
+.top-bar img { height: 44px; width: auto; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: end; }
+.hero-grid h1 { font-size: clamp(2.75rem, 5vw + 1rem, 5.25rem); }
+.hero-grid h1 em { font-style: normal; color: var(--indigo); }
+.pos { font-size: 1.25rem; line-height: 1.45; margin-top: 24px; max-width: 34ch; }
+.attrs { display: grid; gap: 0; border-top: 1px solid var(--ink); }
+.attrs div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12px; padding-block: 14px; border-bottom: 1px solid var(--rule); }
+.attrs b { font: 700 1.25rem/1.2 var(--font-display); letter-spacing: -0.02em; }
+.attrs span { color: var(--muted); font-size: 0.9375rem; }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+.assume { margin-top: 32px; font-size: 0.875rem; color: var(--muted); max-width: 80ch; }
+.assume mark { background: var(--wash); color: var(--ink); padding: 0 4px; border-radius: 4px; }
+
+/* Logo */
+.logo-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.tile { border-radius: 16px; padding: 24px; min-height: 220px; display: grid; grid-template-rows: 1fr auto; gap: 16px; position: relative; }
+.tile .art { display: grid; place-items: center; min-height: 140px; }
+.tile .cap { font-size: 0.8125rem; line-height: 1.4; }
+.tile .cap b { display: block; font-weight: 650; font-size: 0.875rem; }
+.t-paper { background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink); --k: #FFFFFF; }
+.t-ink { background: var(--ink); color: var(--paper); --k: var(--ink); }
+.t-ink .cap { color: color-mix(in srgb, var(--paper) 78%, var(--ink)); }
+.t-indigo { background: var(--action); color: #FFFFFF; --k: var(--action); }
+.t-wash { background: var(--wash); color: var(--ink); --k: var(--wash); }
+.span-3 { grid-column: span 3; } .span-2 { grid-column: span 2; }
+@media (max-width: 900px) { .logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .span-3, .span-2 { grid-column: span 2; } .span-1m { grid-column: span 1; } }
+.lockup { width: min(100%, 380px); height: auto; }
+.sym { width: 120px; height: 120px; }
+.mono-ink { color: var(--ink); } .mono-indigo { color: var(--action); } .mono-white { color: #FFFFFF; }
+.sizes { display: flex; align-items: end; gap: 20px; flex-wrap: wrap; justify-content: center; }
+.sizes figure { margin: 0; display: grid; justify-items: center; gap: 8px; font-size: 0.75rem; }
+.sizes img { display: block; image-rendering: auto; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 40px; }
+.rules p { font-size: 0.9375rem; color: var(--muted); margin-top: 6px; }
+@media (max-width: 760px) { .rules { grid-template-columns: 1fr; } }
+.clear { position: relative; display: inline-block; padding: 28px; outline: 1px dashed color-mix(in srgb, var(--action) 55%, transparent); outline-offset: -1px; }
+.clear::before { content: ""; position: absolute; inset: 28px; outline: 1px solid color-mix(in srgb, var(--action) 30%, transparent); }
+.clear img { display: block; height: 56px; width: auto; }
+
+/* Colour */
+.swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .swatches { grid-template-columns: 1fr; } }
+.sw { border-radius: 16px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--rule); background: #FFFFFF; display: grid; grid-template-rows: auto 1fr; }
+.chip { height: 150px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+.chip .role { font: 600 0.75rem/1.2 var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; }
+.chip .nm { font: 700 1.5625rem/1 var(--font-display); letter-spacing: -0.03em; }
+.sw dl { margin: 0; padding: 16px 18px 18px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; font-size: 0.8125rem; }
+.sw dt { color: var(--muted); }
+.sw dd { margin: 0; font-variant-numeric: tabular-nums; }
+.sw dd code { font: 600 0.8125rem/1 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.sw .job { grid-column: 1 / -1; color: var(--ink); font-size: 0.875rem; line-height: 1.45; margin-bottom: 4px; }
+.ratio { display: inline-flex; gap: 6px; align-items: baseline; }
+.pass { color: var(--green); font-weight: 650; } .large { color: var(--muted); font-weight: 650; }
+.mix { margin-top: 24px; display: flex; height: 44px; border-radius: 999px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--rule); }
+.mix span { display: block; }
+.mix-cap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 0.8125rem; color: var(--muted); }
+
+/* Type */
+.type-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 860px) { .type-grid { grid-template-columns: 1fr; } }
+.specimen { background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--rule); border-radius: 16px; padding: clamp(20px, 3vw, 32px); display: grid; gap: 20px; align-content: start; min-width: 0; }
+.specimen .big { font-size: clamp(4rem, 9vw, 7.5rem); line-height: 0.9; letter-spacing: -0.045em; }
+.specimen .big.body { font-family: var(--font-body); font-weight: 650; letter-spacing: -0.04em; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.8125rem; color: var(--muted); }
+.meta b { color: var(--ink); font-weight: 650; }
+.glyphs { font-size: 1.25rem; line-height: 1.6; overflow-wrap: anywhere; }
+.scale { margin-top: 16px; display: grid; border-top: 1px solid var(--ink); }
+.scale div { display: grid; grid-template-columns: 6.5rem 5.5rem minmax(0, 1fr); gap: 16px; align-items: baseline; padding-block: 14px; border-bottom: 1px solid var(--rule); min-width: 0; }
+.scale .tok { font: 600 0.8125rem/1.2 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--action); }
+.scale .px { font-size: 0.8125rem; color: var(--muted); }
+.scale .s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+@media (max-width: 600px) { .scale div { grid-template-columns: 5rem minmax(0, 1fr); } .scale .px { display: none; } }
+.ticket-demo { display: grid; gap: 6px; font-size: 0.9375rem; border-top: 1px dashed var(--rule); padding-top: 16px; }
+.ticket-demo div { display: flex; justify-content: space-between; gap: 16px; }
+.ticket-demo .tot { font: 700 1.5625rem/1.2 var(--font-display); letter-spacing: -0.03em; border-top: 1px solid var(--ink); padding-top: 10px; margin-top: 6px; }
+
+/* Mockups */
+.mock-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 900px) { .mock-grid { grid-template-columns: 1fr; } }
+.browser { border-radius: 16px; overflow: hidden; background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--rule), 14px 12px 28px -10px rgb(14 14 24 / 0.18); grid-row: span 2; display: flex; flex-direction: column; min-width: 0; }
+.chrome { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--rule); font-size: 0.75rem; color: var(--muted); }
+.chrome i { width: 10px; height: 10px; border-radius: 50%; background: var(--rule); display: block; }
+.chrome .url { margin-left: 12px; background: var(--paper); border-radius: 999px; padding: 4px 12px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site { background: var(--paper); padding: clamp(18px, 3vw, 32px); display: grid; gap: 28px; flex: 1; position: relative; overflow: hidden; }
+.site nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.8125rem; }
+.site nav img { height: 28px; width: auto; }
+.site nav .links { display: flex; gap: 18px; color: var(--muted); }
+@media (max-width: 520px) { .site nav .links { display: none; } }
+.site h1 { font-size: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); max-width: 12ch; }
+.site h1 .q { color: var(--indigo); display: block; }
+.site .lead { color: var(--muted); max-width: 40ch; font-size: 1.0625rem; }
+.btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { font: 650 0.9375rem/1 var(--font-body); padding: 14px 20px; border-radius: 999px; border: 0; }
+.btn-p { background: var(--action); color: #FFFFFF; }
+.btn-s { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+.site .shot { border-radius: 12px; width: 100%; max-width: 100%; height: auto; display: block; box-shadow: 0 0 0 1px var(--rule), 14px 12px 28px -10px rgb(14 14 24 / 0.25); }
+.tear { height: 12px; background: var(--ink); -webkit-mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 16px 100%; mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 16px 100%; }
+
+.card-stack { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.bcard { aspect-ratio: 85 / 55; max-width: 100%; border-radius: 10px; padding: 7%; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 14px 12px 28px -10px rgb(14 14 24 / 0.3); position: relative; overflow: hidden; }
+.bcard.front { background: var(--ink); color: var(--paper); justify-content: center; align-items: flex-start; }
+.bcard.front img { width: 62%; height: auto; }
+.bcard.front .motto { position: absolute; left: 7%; bottom: 9%; font: 700 0.8125rem/1 var(--font-display); color: var(--lavender); letter-spacing: -0.01em; }
+.bcard.back { background: #FFFFFF; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule), 14px 12px 28px -10px rgb(14 14 24 / 0.18); }
+.bcard.back .who b { display: block; font: 700 1.375rem/1.1 var(--font-display); letter-spacing: -0.03em; }
+.bcard.back .who span { color: var(--muted); font-size: 0.8125rem; }
+.bcard.back .ct { font-size: 0.8125rem; line-height: 1.5; display: grid; }
+.bcard.back .ct span:first-child { color: var(--action); font-weight: 650; }
+.bcard.back svg.mark { position: absolute; right: 7%; top: 9%; width: 36px; height: 36px; color: var(--indigo); --k: #FFFFFF; }
+.bcard.back .zig { position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: var(--wash); -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 12px 100%; }
+
+.social { background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--rule); border-radius: 16px; padding: 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.avatar { width: 88px; height: 88px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; flex: none; }
+.avatar img { width: 72px; height: 72px; }
+.avatar.sm { width: 40px; height: 40px; } .avatar.sm img { width: 33px; height: 33px; }
+.social .handle b { display: block; font: 700 1.125rem/1.2 var(--font-display); letter-spacing: -0.02em; }
+.social .handle span { font-size: 0.8125rem; color: var(--muted); }
+.social .tick { width: 16px; height: 16px; vertical-align: -2px; color: var(--action); }
+
+/* Spec + don'ts */
+.spec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; }
+@media (max-width: 860px) { .spec { grid-template-columns: 1fr; } }
+.why { display: grid; gap: 0; border-top: 1px solid var(--ink); }
+.why div { padding-block: 16px; border-bottom: 1px solid var(--rule); display: grid; gap: 4px; }
+.why b { font-weight: 650; }
+.why span { color: var(--muted); font-size: 0.9375rem; }
+.donts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 860px) { .donts { grid-template-columns: 1fr; } }
+.dont { background: #FFFFFF; box-shadow: inset 0 0 0 1px var(--rule); border-radius: 16px; padding: 20px; display: grid; gap: 14px; align-content: start; }
+.dont .art { background: var(--paper); border-radius: 10px; height: 120px; display: grid; place-items: center; overflow: hidden; position: relative; }
+.dont .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, #0000 calc(50% - 1px), #BE2323 calc(50% - 1px) calc(50% + 1px), #0000 calc(50% + 1px)); opacity: .7; }
+.dont b { font-weight: 650; }
+.dont p { color: var(--muted); font-size: 0.9375rem; }
+footer { padding-block: 40px 64px; border-top: 1px solid var(--rule); font-size: 0.8125rem; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+</style>
+
+<!-- One-colour symbol: shape in currentColor, gaps cut in the tile colour (--k) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mono" viewBox="0 0 120 120">
+    <g transform="translate(-1 -2)">
+      <rect x="29" y="17" width="56" height="74" rx="16" fill="currentColor" transform="rotate(-7 57 54)"/>
+      <path d="M52 26H80A14 14 0 0 1 94 40V100L87 93L80 100L73 93L66 100L59 93L52 100L45 93L38 100V40A14 14 0 0 1 52 26Z" fill="currentColor" stroke="var(--k)" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M51 46H81M51 60H70M51 77H64" stroke="var(--k)" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <circle cx="78" cy="77" r="5.5" fill="var(--k)"/>
+    </g>
+  </symbol>
+  <symbol id="fav" viewBox="0 0 32 32"><rect x="4" y="3" width="17" height="21" rx="4.5" fill="#BBBFFA" transform="rotate(-7 12.5 13.5)"/><path d="M14 6H24A4 4 0 0 1 28 10V28L25 25.5L22 28L19 25.5L16 28L13 25.5L10 28V10A4 4 0 0 1 14 6Z" fill="#7472F6" stroke="#7472F6" stroke-linejoin="round"/><path d="M14.5 13H23.5M14.5 19H19.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="mono-lockup" viewBox="0 0 473 127">
+    <use href="#mono" x="-24.5" y="-10.1" width="144" height="144"/>
+    <g transform="translate(111.8 92.4)"><g fill="currentColor" transform="scale(0.04688 -0.04688)"><path transform="translate(0.0 0)" d="M623 -23C874 -23 1060 113 1108 336L865 387C838 266 753 188 625 188C444 188 354 347 354 554C354 763 444 921 625 921C751 921 834 846 862 730L1105 781C1057 999 872 1132 623 1132C297 1132 89 901 89 553C89 209 297 -23 623 -23Z"/><path transform="translate(1131.6 0)" d="M623 -23C949 -23 1158 209 1158 553C1158 901 949 1132 623 1132C297 1132 89 901 89 553C89 209 297 -23 623 -23ZM623 188C442 188 354 350 354 554C354 760 442 921 623 921C805 921 894 760 894 554C894 350 805 188 623 188Z"/><path transform="translate(2317.1 0)" d="M138 0H398V685C398 834 492 914 606 914C716 914 795 840 795 726V0H1049V702C1049 827 1126 914 1252 914C1359 914 1445 852 1445 714V0H1706V754C1706 1002 1552 1136 1351 1136C1194 1136 1054 1054 994 893C946 1052 851 1136 707 1136C574 1136 448 1064 390 905L382 1118H138Z"/><path transform="translate(4099.7 0)" d="M138 -418H398V177H409C449 96 536 -20 728 -20C993 -20 1190 190 1190 557C1190 929 987 1132 729 1132C530 1132 448 1012 409 933H392V1118H138ZM658 194C488 194 393 340 393 558C393 776 486 918 658 918C834 918 923 766 923 558C923 348 832 194 658 194Z"/><path transform="translate(5316.2 0)" d="M623 -23C949 -23 1158 209 1158 553C1158 901 949 1132 623 1132C297 1132 89 901 89 553C89 209 297 -23 623 -23ZM623 188C442 188 354 350 354 554C354 760 442 921 623 921C805 921 894 760 894 554C894 350 805 188 623 188Z"/><path transform="translate(6501.8 0)" d="M561 -23C843 -23 1041 123 1041 335C1041 492 940 592 728 637L538 677C424 702 379 743 379 808C379 884 463 938 573 938C693 938 757 876 783 798L1015 844C970 1017 823 1132 570 1132C302 1132 119 999 119 792C119 628 222 525 433 479L624 438C726 416 775 375 775 310C775 234 694 176 566 176C439 176 361 229 331 340L88 294C127 91 304 -23 561 -23Z"/></g></g>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-bar">
+      <img src="compos-lockup.svg" alt="Compos" width="473" height="127">
+      <span class="label">Brand board · v1 · noviembre 2026</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1>The point of sale that stays <em>semper listo.</em></h1>
+        <p class="pos">For restaurant and café owners in Mexico, Compos is the point of sale that keeps taking orders and payments when the internet goes down.</p>
+      </div>
+      <div class="attrs" aria-label="Brand attributes">
+        <div><b>Reliable</b><span>Works offline from day one. The brand never looks fragile or flashy.</span></div>
+        <div><b>Quick</b><span>Built for a rush at the counter. Short words, big targets, clear numbers.</span></div>
+        <div><b>Local</b><span>Hecho en México. Pesos, IVA, Clip, corte de caja, in plain Spanish.</span></div>
+      </div>
+    </div>
+    <p class="assume"><mark>Assumed</mark> Audience: owners and managers of small and mid-size restaurants and cafés in Mexico. Competitors: cloud POS systems that stop when the connection drops. Attributes are read from the site copy, not from a brief.</p>
+  </div>
+</header>
+
+<section aria-labelledby="logo-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="logo-h">Logo</h2>
+      <p>The existing mark stays as it is. A ticket in front of a second order, three item lines getting shorter, and a dot for "paid". It is the one object every service ends with.</p>
+    </div>
+    <div class="logo-grid">
+      <div class="tile t-paper span-3"><div class="art"><img class="lockup" src="compos-lockup.svg" alt="Compos lockup in full colour" width="473" height="127"></div><div class="cap"><b>Primary lockup</b>Full colour on white or Paper. Use this by default.</div></div>
+      <div class="tile t-ink span-3"><div class="art"><img class="lockup" src="compos-lockup-on-dark.svg" alt="Compos lockup on dark" width="473" height="127"></div><div class="cap"><b>Lockup on dark</b>Full colour symbol, white wordmark. For Ink grounds and photos.</div></div>
+      <div class="tile t-wash span-2 span-1m"><div class="art"><img class="sym" src="compos-symbol.svg" alt="Compos symbol" width="120" height="120"></div><div class="cap"><b>Symbol</b>App icon, avatars, tight spaces.</div></div>
+      <div class="tile t-paper span-2 span-1m"><div class="art"><svg class="sym mono-ink" role="img" aria-label="One-colour symbol in Ink"><use href="#mono"/></svg></div><div class="cap"><b>One colour</b>Ink. Receipt printers, stamps, fax.</div></div>
+      <div class="tile t-indigo span-2"><div class="art"><svg class="lockup mono-white" viewBox="0 0 473 127" role="img" aria-label="Inverted one-colour lockup on Action Indigo"><use href="#mono-lockup"/></svg></div><div class="cap"><b>Inverted</b>White on Action Indigo. Merch, vinyl, single-ink print.</div></div>
+    </div>
+
+    <div class="logo-grid" style="margin-top:16px">
+      <div class="tile t-paper span-3">
+        <div class="art">
+          <div class="sizes">
+            <figure><img src="compos-symbol.svg" width="64" height="64" alt="Symbol at 64px"><figcaption class="num">64 px</figcaption></figure>
+            <figure><img src="compos-symbol.svg" width="40" height="40" alt="Symbol at 40px"><figcaption class="num">40 px</figcaption></figure>
+            <figure><svg width="32" height="32" role="img" aria-label="Favicon at 32px"><use href="#fav"/></svg><figcaption class="num">32 px</figcaption></figure>
+            <figure><svg width="24" height="24" role="img" aria-label="Favicon at 24px"><use href="#fav"/></svg><figcaption class="num">24 px</figcaption></figure>
+            <figure><svg width="16" height="16" role="img" aria-label="Favicon at 16px"><use href="#fav"/></svg><figcaption class="num">16 px</figcaption></figure>
+          </div>
+        </div>
+        <div class="cap"><b>Size test</b>At 32 px and below, switch to <code>favicon.svg</code>: two lines, no glow, no dot. It still reads as a ticket at 16 px.</div>
+      </div>
+      <div class="tile t-ink span-3">
+        <div class="art">
+          <div class="sizes">
+            <figure><img src="compos-symbol.svg" width="64" height="64" alt="Symbol at 64px on dark"><figcaption class="num">64 px</figcaption></figure>
+            <figure><svg width="32" height="32" role="img" aria-label="Favicon at 32px on dark"><use href="#fav"/></svg><figcaption class="num">32 px</figcaption></figure>
+            <figure><svg width="24" height="24" role="img" aria-label="Favicon at 24px on dark"><use href="#fav"/></svg><figcaption class="num">24 px</figcaption></figure>
+            <figure><svg width="24" height="24" style="color:var(--lavender)" role="img" aria-label="One-colour symbol at 24px in Lavender"><use href="#mono"/></svg><figcaption class="num">24 px mono</figcaption></figure>
+            <figure><svg width="16" height="16" style="color:var(--paper)" role="img" aria-label="One-colour symbol at 16px in Paper"><use href="#mono"/></svg><figcaption class="num">16 px mono</figcaption></figure>
+          </div>
+        </div>
+        <div class="cap"><b>On dark</b>Indigo holds 4.97:1 against Ink. The one-colour mark works in Lavender or Paper.</div>
+      </div>
+    </div>
+
+    <div class="rules">
+      <div>
+        <span class="clear"><img src="compos-lockup.svg" alt="Lockup with clear space guides" width="473" height="127"></span>
+      </div>
+      <div><h3>Clear space</h3><p>Keep half the symbol's height empty on every side. Nothing enters the dashed box.</p></div>
+      <div><h3>Minimum size</h3><p>Lockup 96 px wide on screen, 22 mm in print. Below that, use the symbol alone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="color-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="color-h">Colour</h2>
+      <p>Five colours. Action Indigo is the one brand colour, used for every fill and action. Lavender is its soft secondary. Green is the accent for paid and done, with Mint as its soft tint.</p>
+    </div>
+    <div class="swatches">
+      <article class="sw">
+        <div class="chip" style="background:var(--action);color:#FFFFFF"><span class="role">Primary</span><span class="nm">Action Indigo</span></div>
+        <dl>
+          <dd class="job">The one brand colour: fills, buttons, links, selected states, focus rings and any indigo text, at every size.</dd>
+          <dt>HEX</dt><dd><code>#5537EF</code></dd>
+          <dt>Token</dt><dd><code>--color-accent</code></dd>
+          <dt>On Paper</dt><dd><span class="ratio num">6.29:1 <span class="pass">AA</span></span></dd>
+          <dt>White on it</dt><dd><span class="ratio num">6.61:1 <span class="pass">AA</span></span></dd>
+        </dl>
+      </article>
+      <article class="sw">
+        <div class="chip" style="background:var(--lavender);color:var(--ink)"><span class="role">Secondary</span><span class="nm">Lavender</span></div>
+        <dl>
+          <dd class="job">The symbol's back card, soft fills, highlights, indigo text and focus rings on dark grounds.</dd>
+          <dt>HEX</dt><dd><code>#B7BBFF</code></dd>
+          <dt>Token</dt><dd><code>--color-lavender</code></dd>
+          <dt>On Ink</dt><dd><span class="ratio num">10.49:1 <span class="pass">AAA</span></span></dd>
+          <dt>Ink on it</dt><dd><span class="ratio num">10.57:1 <span class="pass">AAA</span></span></dd>
+        </dl>
+      </article>
+      <article class="sw">
+        <div class="chip" style="background:var(--paper);color:var(--ink);box-shadow:inset 0 -1px 0 var(--rule)"><span class="role">Neutral light</span><span class="nm">Paper</span></div>
+        <dl>
+          <dd class="job">Page ground. A white with a trace of indigo, so it sits with the logo instead of next to it.</dd>
+          <dt>HEX</dt><dd><code>#F8F9FF</code></dd>
+          <dt>Token</dt><dd><code>--color-paper</code></dd>
+          <dt>On Ink</dt><dd><span class="ratio num">18.12:1 <span class="pass">AAA</span></span></dd>
+          <dt>Tints</dt><dd>Rules = Ink 12% on Paper</dd>
+        </dl>
+      </article>
+      <article class="sw">
+        <div class="chip" style="background:var(--ink);color:var(--paper)"><span class="role">Neutral dark</span><span class="nm">Ink</span></div>
+        <dl>
+          <dd class="job">Body text, headlines, dark grounds and the kitchen screen. Secondary text is Ink at 72%.</dd>
+          <dt>HEX</dt><dd><code>#0E0E18</code></dd>
+          <dt>Token</dt><dd><code>--color-ink</code></dd>
+          <dt>On Paper</dt><dd><span class="ratio num">18.26:1 <span class="pass">AAA</span></span></dd>
+          <dt>72% on Paper</dt><dd><span class="ratio num">7.62:1 <span class="pass">AAA</span></span></dd>
+        </dl>
+      </article>
+      <article class="sw">
+        <div class="chip" style="background:var(--green);color:#FFFFFF"><span class="role">Accent</span><span class="nm">Compos Green</span></div>
+        <dl>
+          <dd class="job">Paid, done and confirmed, never buttons. Deepened from #4CB782, which reads only 2.38:1 on Paper. Its soft tint is Mint, for badges with Ink text: <span style="display:inline-block;padding:2px 10px;border-radius:999px;background:var(--mint);color:var(--ink);font-weight:600">Pagado</span></dd>
+          <dt>HEX</dt><dd><code>#1A7F52</code></dd>
+          <dt>Token</dt><dd><code>--color-accent-green</code></dd>
+          <dt>On Paper</dt><dd><span class="ratio num">4.76:1 <span class="pass">AA</span></span></dd>
+          <dt>White on it</dt><dd><span class="ratio num">5.00:1 <span class="pass">AA</span></span></dd>
+          <dt>Tint</dt><dd><code>#C8EBD9</code> Mint · Ink on it <span class="ratio num">14.93:1 <span class="pass">AAA</span></span></dd>
+        </dl>
+      </article>
+    </div>
+    <div class="mix" role="img" aria-label="Proportion of use: Paper 60%, Ink 22%, Action Indigo 13%, Lavender 3%, Compos Green 2%">
+      <span style="flex:60;background:var(--paper)"></span><span style="flex:22;background:var(--ink)"></span><span style="flex:13;background:var(--action)"></span><span style="flex:3;background:var(--lavender)"></span><span style="flex:2;background:var(--green)"></span>
+    </div>
+    <div class="mix-cap num"><span>Paper 60%</span><span>Ink 22%</span><span>Action Indigo 13%</span><span>Lavender 3%</span><span>Compos Green 2%</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="type-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="type-h">Typography</h2>
+      <p>Two families, both free under the SIL Open Font License. Host Grotesk Bold sets every headline: a clean grotesk whose open, slightly rounded letters sit well next to the wordmark. DM Sans carries the text and everything else: body, labels, buttons and prices.</p>
+    </div>
+    <div class="type-grid">
+      <div class="specimen">
+        <span class="label">Headlines · Host Grotesk Bold</span>
+        <h3 class="big" aria-hidden="true">Aa</h3>
+        <p style="font: 700 2.441rem/1.05 var(--font-display);letter-spacing:-0.035em;max-width:none">Corte de caja en dos toques.</p>
+        <div class="meta"><span><b>Weight</b> 700 (Bold) for every heading</span><span><b>Tracking</b> −0.035em</span><span><b>Leading</b> 1.05</span><span><b>Licence</b> OFL, Google Fonts</span></div>
+        <div class="glyphs" style="font-family:var(--font-display);font-weight:700">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ abcdefghijklmnñopqrstuvwxyz áéíóú ¿¡ 0123456789 $</div>
+        <p class="meta"><span><b>Fallback</b> ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif</span></p>
+      </div>
+      <div class="specimen">
+        <span class="label">Text and numbers · DM Sans</span>
+        <h3 class="big body" aria-hidden="true">Aa</h3>
+        <p style="font-size:1.125rem;line-height:1.55">Los pedidos de mostrador y de las plataformas llegan a la misma pantalla, con su cuenta regresiva, y pasan directo a cocina al aceptarlos.</p>
+        <div class="ticket-demo num" aria-label="Price sample with tabular figures">
+          <div><span>2 × Latte de avena</span><span>$118.00</span></div>
+          <div><span>1 × Chilaquiles verdes</span><span>$145.00</span></div>
+          <div><span>IVA 16% incluido</span><span>$36.28</span></div>
+          <div class="tot"><span>Total</span><span>$263.00</span></div>
+        </div>
+        <div class="meta"><span><b>Weight</b> 450 body, 650 emphasis</span><span><b>Numbers</b> <code>tabular-nums</code> in every price column</span><span><b>Licence</b> OFL, Google Fonts</span></div>
+        <p class="meta"><span><b>Fallback</b> ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif</span></p>
+      </div>
+    </div>
+    <div class="scale num" aria-label="Type scale, ratio 1.25">
+      <div><span class="tok">3xl</span><span class="px">39 px</span><span class="s" style="font: 700 2.441rem/1.1 var(--font-display);letter-spacing:-0.035em">Semper listo</span></div>
+      <div><span class="tok">2xl</span><span class="px">31 px</span><span class="s" style="font: 700 1.953rem/1.1 var(--font-display);letter-spacing:-0.035em">Vende aunque se caiga el internet</span></div>
+      <div><span class="tok">xl</span><span class="px">25 px</span><span class="s" style="font:700 1.5625rem/1.2 var(--font-display);letter-spacing:-0.02em">Pantalla de cocina</span></div>
+      <div><span class="tok">lg</span><span class="px">20 px</span><span class="s" style="font-size:1.25rem">Lead text and large UI labels</span></div>
+      <div><span class="tok">md</span><span class="px">16 px</span><span class="s">Body text and table rows</span></div>
+      <div><span class="tok">sm</span><span class="px">14 px</span><span class="s" style="font-size:0.875rem">Captions, helper text</span></div>
+      <div><span class="tok">xs</span><span class="px">13 px</span><span class="s" style="font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase">Labels · overlines</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="mock-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="mock-h">In use</h2>
+      <p>The same six colours and two families on the three places people meet Compos first.</p>
+    </div>
+    <div class="mock-grid">
+      <div class="browser">
+        <div class="chrome"><i></i><i></i><i></i><span class="url">puntocompos.com</span></div>
+        <div class="site">
+          <nav><img src="compos-lockup.svg" alt="Compos" width="473" height="127"><span class="links"><span>Funciones</span><span>Precios</span><span>Demo</span></span></nav>
+          <div style="display:grid;gap:18px">
+            <h1>Un punto de venta <span class="q">“Semper listo”</span></h1>
+            <p class="lead">Pedidos, cocina, cobro y corte de caja para restaurantes y cafeterías, aunque se caiga el internet.</p>
+            <div class="btns"><span class="btn btn-p">Prueba la demo</span><span class="btn btn-s">Ver precios</span></div>
+          </div>
+          <img class="shot" src="screens/thumbs/menu.webp" alt="Compos menu screen on a tablet" loading="lazy">
+        </div>
+        <div class="tear" aria-hidden="true"></div>
+      </div>
+      <div class="card-stack">
+        <div class="bcard front"><img src="compos-lockup-on-dark.svg" alt="Business card front with Compos lockup" width="473" height="127"><span class="motto">Semper listo</span></div>
+        <div class="bcard back">
+          <svg class="mark" role="img" aria-label="Compos symbol"><use href="#mono"/></svg>
+          <div class="who"><b>Isaac Serrano</b><span>Compos · Punto de venta</span></div>
+          <div class="ct"><span>info@puntocompos.com</span><span>puntocompos.com</span><span>Hecho en México</span></div>
+          <div class="zig" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="social">
+        <div class="avatar"><img src="compos-symbol.svg" alt="Compos profile picture" width="120" height="120"></div>
+        <div class="avatar sm" aria-hidden="true"><img src="compos-symbol.svg" alt="" width="120" height="120"></div>
+        <div class="handle"><b>Compos <svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.5 8.2 7 10.5 11.5 5.8" stroke="#FFFFFF" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>@puntocompos · Punto de venta hecho en México</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="spec-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="spec-h">Why it looks this way</h2>
+      <p>Every choice above, in one line each.</p>
+    </div>
+    <div class="spec">
+      <div class="why">
+        <div><b>Direction: indigo on paper</b><span>Chosen over a dark-first look (too close to kitchen screens) and a warm market palette (fights the logo), because calm and bright reads as reliable on a busy counter.</span></div>
+        <div><b>Indigo acts, green answers</b><span>Indigo stays the mark and every button; Lavender softens it; the green accent marks only what is paid or done, with Mint as its soft tint.</span></div>
+        <div><b>One indigo</b><span>Action Indigo passes AA on Paper and under white text, so a single indigo covers fills, type and buttons. The logo keeps its own drawn colours.</span></div>
+      </div>
+      <div class="why">
+        <div><b>Host Grotesk Bold for headlines</b><span>Open, slightly rounded letters stay friendly at large sizes and match the calm geometry of the symbol.</span></div>
+        <div><b>DM Sans for text</b><span>Open counters and a generous x-height keep prices and labels legible on tablets held at arm's length.</span></div>
+        <div><b>Ticket edge</b><span>The zigzag from the symbol returns as page edges and card trims, so the receipt idea carries without adding icons.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="dont-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="dont-h">Don't</h2>
+      <p>Three mistakes that break the mark or the meaning of the colours.</p>
+    </div>
+    <div class="donts">
+      <div class="dont"><div class="art"><img src="compos-symbol.svg" width="72" height="72" alt="" style="transform:scaleX(1.5)"></div><b>Don't stretch or redraw the symbol</b><p>Scale it evenly. Use <code>favicon.svg</code> for small sizes instead of simplifying it yourself.</p></div>
+      <div class="dont"><div class="art"><span style="font:600 0.9375rem/1.4 var(--font-body);color:var(--lavender);padding:0 20px">Recuerda cerrar tu turno.</span></div><b>Don't set text in Lavender on Paper</b><p>It is a fill colour. On light grounds, text is Ink or Action Indigo.</p></div>
+      <div class="dont"><div class="art"><span class="btn" style="background:var(--green);color:#FFFFFF">Ver menú</span></div><b>Don't use green for actions</b><p>Green marks highlights and money received. Buttons stay Action Indigo.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span>Compos brand board · colours from <code>tokens.css</code> · logo files in <code>/brand</code></span>
+  <span>Fonts: Host Grotesk, DM Sans · SIL Open Font License 1.1</span>
+</footer>

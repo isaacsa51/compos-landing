@@ -6,3 +6,7 @@ wrangler.jsonc
 README.md
 worker.js
 node_modules
+.claude
+.hallmark
+skills-lock.json
+DESIGN.md

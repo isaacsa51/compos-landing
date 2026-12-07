@@ -73,9 +73,13 @@
           "operatingSystem": "Android",
           "inLanguage": "es-MX",
           "url": "https://puntocompos.com/",
-          "description": "Punto de venta hecho en México para restaurantes y cafeterías: pedidos de mostrador y de Uber Eats, DiDi Food y Rappi en una sola cola, cocina, cobro y corte de caja, aunque se caiga el internet.",
+          "description": "Punto de venta hecho en México para restaurantes y cafeterías: pedidos de mostrador y de menú digital en una sola cola, cocina, cobro y corte de caja, aunque se caiga el internet.",
           "screenshot": "https://puntocompos.com/brand/screens/thumbs/menu.webp",
-          "featureList": ["Funciona sin internet", "Cola de pedidos a domicilio (integración con Uber Eats, DiDi Food y Rappi próximamente)", "Pantalla de cocina", "Mapa de mesas y reservaciones", "Cupones y tarjeta de lealtad en Google Wallet y Apple Wallet", "Inventario con recetas, costo y margen por producto", "Respaldo cifrado en la nube", "Cobro con terminal Clip", "Bitácora de auditoría", "Cobro en efectivo, tarjeta, transferencia y vale", "Corte de caja por turno", "Reembolsos y descuentos con PIN de gerente", "Reportes por canal y por plataforma", "Precios en MXN con IVA 16% incluido"],
+          "featureList": ["Funciona sin internet", "Sincronización por la red local (LAN)", "Sin hardware propio: usa tu tablet o teléfono Android", "Menú digital con pagos en línea y avisos por WhatsApp", "Cola de pedidos a domicilio (integración con Uber Eats, DiDi Food y Rappi próximamente)", "Pantalla de cocina", "Mapa de mesas y reservaciones", "Cupones y tarjeta de lealtad en Google Wallet y Apple Wallet", "Inventario con recetas, costo y margen por producto", "Respaldo cifrado en la nube", "Cobro con terminal Clip", "Bitácora de auditoría", "Cobro en efectivo, tarjeta, transferencia y vale", "Corte de caja por turno", "Reembolsos y descuentos con PIN de gerente", "Reportes por canal y por plataforma", "Precios en MXN con IVA 16% incluido"],
+          "offers": [
+            { "@type": "Offer", "name": "Esencial", "price": "600", "priceCurrency": "MXN", "description": "Mensual, IVA incluido. 14 días gratis." },
+            { "@type": "Offer", "name": "Completo", "price": "1250", "priceCurrency": "MXN", "description": "Mensual, IVA incluido." }
+          ],
           "publisher": { "@id": "https://puntocompos.com/#org" }
         }
       ]
@@ -171,7 +175,6 @@
                     </span><span class="q" aria-hidden="true">”</span>
                 </button>
             </h1>
-            <p class="sub">Pedidos, cocina, cobro y caja en una tablet, aun sin internet.</p>
             <div class="ctas">
                 <a class="btn primary" href="demo.html"><i data-lucide="play"></i>Empezar la demo guiada</a>
                 <a class="btn quiet on-night" href="#contacto"><i data-lucide="mail"></i>Hablar con nosotros</a>
@@ -212,6 +215,20 @@
                 <h2 id="offline-h">Sin internet, sin pausa</h2>
                 <p class="lead">Compos vive en tus equipos desde el primer día. Para abrir y vender no necesitas conectarte a nada.</p>
             </div>
+            <figure class="lan">
+                <svg viewBox="0 0 540 330" role="img" aria-labelledby="lan-t lan-d">
+                    <title id="lan-t">Cómo se conecta Compos dentro de tu local</title>
+                    <desc id="lan-d">La caja, la cocina, los teléfonos de los meseros y las impresoras se conectan a la red de tu local. Internet queda aparte y solo se usa para respaldos.</desc>
+                    <g class="lan-cloud"><svg x="246" y="8" width="48" height="48" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><path class="lan-off" d="M270 62V140"/><circle cx="270" cy="100" r="11"/><path class="lan-x" d="M265.5 95.5l9 9m0-9l-9 9"/><text x="290" y="105">Internet: solo para respaldos</text></g>
+                    <path class="lan-link" d="M270 192C270 226 72 218 72 252"/><path class="lan-link" d="M270 192C270 226 204 218 204 252"/><path class="lan-link" d="M270 192C270 226 336 218 336 252"/><path class="lan-link" d="M270 192C270 226 468 218 468 252"/>
+                    <g class="lan-hub"><rect x="170" y="140" width="200" height="52" rx="26"/><svg x="190" y="154" width="24" height="24" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg><text x="222" y="172">Red de tu local</text></g>
+                    <g class="lan-node"><rect x="12" y="252" width="120" height="66" rx="14"/><svg x="60" y="262" width="24" height="24" viewBox="0 0 24 24" class="lan-ic"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></svg><text x="72" y="306">Caja</text></g>
+                    <g class="lan-node"><rect x="144" y="252" width="120" height="66" rx="14"/><svg x="192" y="262" width="24" height="24" viewBox="0 0 24 24" class="lan-ic"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg><text x="204" y="306">Cocina</text></g>
+                    <g class="lan-node"><rect x="276" y="252" width="120" height="66" rx="14"/><svg x="324" y="262" width="24" height="24" viewBox="0 0 24 24" class="lan-ic"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg><text x="336" y="306">Meseros</text></g>
+                    <g class="lan-node"><rect x="408" y="252" width="120" height="66" rx="14"/><svg x="456" y="262" width="24" height="24" viewBox="0 0 24 24" class="lan-ic"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><text x="468" y="306">Impresoras</text></g>
+                </svg>
+                <figcaption>Caja, cocina, meseros e impresoras se hablan por el Wi‑Fi de tu local. Internet solo se usa para respaldos y actualizaciones, cuando hay.</figcaption>
+            </figure>
             <table class="versus">
                 <caption class="visually-hidden">Compos frente a un punto de venta en la nube</caption>
                 <colgroup><col class="c-label"><col class="c-them"><col class="c-us"></colgroup>
@@ -224,6 +241,7 @@
                     <tr><th scope="row">Si se cae el internet</th><td data-label="En la nube">La caja se detiene</td><td class="us" data-label="Compos"><i data-lucide="check"></i>Sigues tomando y cobrando</td></tr>
                     <tr><th scope="row">Caja, cocina y teléfonos</th><td data-label="En la nube">Se hablan a través de internet</td><td class="us" data-label="Compos"><i data-lucide="check"></i>Se conectan por la red de tu local</td></tr>
                     <tr><th scope="row">Cuando vuelve la conexión</th><td data-label="En la nube">Revisas qué se perdió</td><td class="us" data-label="Compos"><i data-lucide="check"></i>Se pone al día solo, sin pedirle nada al cajero</td></tr>
+                    <tr><th scope="row">Equipo</th><td data-label="En la nube">Te venden o rentan su terminal</td><td class="us" data-label="Compos"><i data-lucide="check"></i>Usas tu tablet y teléfonos Android</td></tr>
                 </tbody>
             </table>
             <div class="versus-foot">
@@ -260,11 +278,19 @@
                 </article>
                 <article class="feat" id="feat-incoming" data-tab="Delivery">
                     <figure class="shot"><img src="brand/screens/incoming.webp" alt="Cola de pedidos a domicilio con cuenta regresiva" width="960" height="670" loading="lazy" decoding="async"></figure>
-                    <div class="feat-copy"><h3>Las apps de delivery en la misma cola <span class="soon">Próximamente</span></h3><ul><li>Uber Eats, DiDi Food y Rappi junto al mostrador</li><li>Acepta o rechaza antes de que termine el tiempo</li><li>Pedidos prepagados que no descuadran tu caja</li></ul><a class="btn quiet" href="demo.html#incoming"><i data-lucide="play"></i>Probar esta pantalla</a></div>
+                    <div class="feat-copy"><h3><span class="soon"><i data-lucide="hammer"></i>En desarrollo</span>Las apps de delivery en la misma cola</h3><ul><li>Uber Eats, DiDi Food y Rappi junto al mostrador</li><li>Acepta o rechaza antes de que termine el tiempo</li><li>Pedidos prepagados que no descuadran tu caja</li></ul><a class="btn quiet" href="demo.html#incoming"><i data-lucide="play"></i>Probar esta pantalla</a></div>
                 </article>
             </div>
             </div>
-            <h3 class="more-h">Y además</h3>
+        </div>
+    </section>
+
+    <section class="more" id="mas" aria-labelledby="more-h">
+        <div class="container">
+            <div class="head split-head">
+                <h2 id="more-h">Y además</h2>
+                <p class="lead">Lo que rodea al servicio: tu salón, tus clientes, tu cocina y tu información.</p>
+            </div>
             <div class="more-grid">
                 <article class="more-card">
                     <i data-lucide="armchair"></i>
@@ -302,13 +328,16 @@
                         <li>Actualizaciones automáticas</li>
                     </ul>
                 </article>
-            </div>
-            <ul class="more-extras" aria-label="También incluye">
+                <article class="more-card more-list">
+                    <h3>También incluye</h3>
+                    <ul class="more-extras">
                 <li><i data-lucide="badge-percent"></i>Promociones con reglas y descuentos</li>
                 <li><i data-lucide="receipt"></i>Ticket con tu logo, impreso o en PDF</li>
                 <li><i data-lucide="user-cog"></i>Roles y permisos a tu medida</li>
                 <li><i data-lucide="search"></i>Búsqueda de menú, cuentas y clientes</li>
             </ul>
+                </article>
+            </div>
         </div>
     </section>
 
@@ -316,27 +345,15 @@
         <div class="container">
             <div class="head split-head">
                 <h2 id="gear-h">Funciona con lo que ya tienes</h2>
-                <p class="lead">Compos no requiere de un equipo propietario: una tablet Android, el teléfono de tus meseros y tus impresoras. Con los colores de tu marca.</p>
+                <p class="lead">Sin terminal propietaria ni contrato de equipo: Compos corre en una tablet Android, el teléfono de tus meseros y las impresoras que ya usas.</p>
             </div>
             <ul class="gear-list">
-                <li><i data-lucide="tablet"></i>Tablet Android</li>
-                <li><i data-lucide="smartphone"></i>Teléfono Android</li>
-                <li><i data-lucide="printer"></i>Impresoras Bluetooth, USB y de red</li>
-                <li><i data-lucide="credit-card"></i>Terminal Clip</li>
-                <li><i data-lucide="scan-qr-code"></i>Cámara como lector de QR</li>
+                <li><i data-lucide="tablet"></i><b>Tablet Android</b><span>La caja: tomas, mandas a cocina y cobras</span></li>
+                <li><i data-lucide="smartphone"></i><b>Teléfono Android</b><span>Tus meseros toman la orden en la mesa</span></li>
+                <li><i data-lucide="printer"></i><b>Impresoras térmicas</b><span>Tickets y comandas por Bluetooth, USB o red</span></li>
+                <li><i data-lucide="credit-card"></i><b>Terminal Clip</b><span>El monto llega directo, sin teclearlo dos veces</span></li>
+                <li><i data-lucide="scan-qr-code"></i><b>Cámara</b><span>Lee cupones y tarjetas de lealtad con QR</span></li>
             </ul>
-            <div class="gear-block">
-                <div class="gear-copy">
-                    <h3>Con tu marca, de día y de noche</h3>
-                    <p>Oscuro para una pantalla encendida toda la noche, claro y alto contraste para mostradores con mucha luz. Si tu negocio ya tiene marca, Compos usa tus colores. Tu elección se lleva a la demo.</p>
-                </div>
-            <div class="theme-stage">
-                <div class="tlist" id="tlist"></div>
-                <div class="screen" data-fit="1194x834">
-                    <iframe id="tframe" title="Pantalla de órdenes con tema" tabindex="-1" data-src="ui_kits/pos-tablet/Orders Layout.html"></iframe>
-                </div>
-            </div>
-            </div>
             <div class="gear-block split mirror">
             <div class="phones">
                 <div class="pf-scr" data-fit="390x844" data-fit-top><iframe title="Menú en el teléfono, en vivo" data-src="ui_kits/pos-mobile/Menu.html"></iframe></div>
@@ -360,11 +377,26 @@
                 <h2 id="plans-h">Un plan para cada cocina</h2>
                 <p class="lead">Empieza con lo esencial, crece a todo el sistema, o pide uno hecho a tu medida.</p>
             </div>
+            <div class="plans-note">
+                <ul class="all-plans" aria-label="Incluido en todos los planes">
+                    <li><i data-lucide="wifi-off"></i>Funciona sin internet</li>
+                    <li><i data-lucide="network"></i>Caja, cocina y teléfonos se sincronizan por la red de tu local</li>
+                    <li><i data-lucide="tablet-smartphone"></i>Sin hardware propio: usa tu tablet Android</li>
+                    <li><i data-lucide="message-circle"></i>Soporte por WhatsApp los 7 días, de 9 a 21 h</li>
+                </ul>
+                <p>Precios en pesos mexicanos con IVA incluido. Cada pedido del menú digital arriba de los incluidos cuesta $1. Con pago anual, tu primer mes es gratis en cualquier plan. Sin plazo forzoso: <a href="#terminos">ver términos</a>.</p>
+            </div>
+            <fieldset class="billing">
+                <legend class="visually-hidden">Forma de pago</legend>
+                <label><input type="radio" name="bill" value="m" checked><span>Mensual</span></label>
+                <label><input type="radio" name="bill" value="a"><span>Anual <em>−20 % y 1.er mes gratis</em></span></label>
+            </fieldset>
             <div class="tiers">
                 <article class="tier" aria-labelledby="t-esencial">
                     <h3 id="t-esencial">Esencial</h3>
                     <p class="for">Para una cafetería o una dark kitchen pequeña que quiere empezar a vender hoy, sin configurar de más.</p>
-                    <p class="price">$850 <small>MXN al mes</small></p>
+                    <p class="price"><span data-bill="m">$600</span><span data-bill="a">$480</span> <small>MXN al mes</small></p>
+                    <p class="annual"><span data-bill="m">o $480 al mes con pago anual</span><span data-bill="a">$5,760 al año · tu primer mes gratis</span></p>
                     <ul class="includes">
                         <li>Cuentas abiertas, por cerrar y cerradas</li>
                         <li>Comer aquí, para llevar y a domicilio</li>
@@ -372,19 +404,24 @@
                         <li>Descuentos y promociones</li>
                         <li>Reporte de cierre del día</li>
                         <li>Tablero con tus ventas</li>
+                        <li>Menú digital con 100 pedidos al mes, para llevar y a domicilio</li>
+                        <li>Pagos en línea y avisos del pedido por WhatsApp</li>
+                        <li class="addon">Cupones y tarjeta de lealtad en Wallet: +$150 al mes</li>
                     </ul>
-                    <a class="btn quiet" href="#contacto">Quiero Esencial</a>
+                    <a class="btn quiet" href="#contacto">Prueba 14 días gratis</a>
                 </article>
                 <article class="tier is-rec" aria-labelledby="t-completo">
                     <div class="tier-top"><h3 id="t-completo">Completo</h3><span class="rec">Recomendado</span></div>
                     <p class="for">Todo el sistema, para el restaurante con cocina, repartidores y equipo por turnos.</p>
-                    <p class="price">$1,250 <small>MXN al mes</small></p>
+                    <p class="price"><span data-bill="m">$1,250</span><span data-bill="a">$1,000</span> <small>MXN al mes</small></p>
+                    <p class="annual"><span data-bill="m">o $1,000 al mes con pago anual</span><span data-bill="a">$12,000 al año · tu primer mes gratis</span></p>
                     <ul class="includes">
                         <li>Todo lo de Esencial</li>
+                        <li>Menú digital con 400 pedidos al mes y pedido desde la mesa</li>
+                        <li>Cupones y tarjeta de lealtad en Wallet</li>
                         <li>Pantalla de cocina conectada a la caja</li>
                         <li>Mapa de mesas y reservaciones</li>
-                        <li>Cupones y tarjeta de lealtad en Wallet</li>
-                        <li>Pedidos de Uber Eats, DiDi Food y Rappi en una cola</li>
+                        <li>Pedidos de Uber Eats, DiDi Food y Rappi en una cola <span class="soon"><i data-lucide="hammer"></i>En desarrollo</span></li>
                         <li>Turnos, corte de caja y reportes de cierre</li>
                         <li>Tus reportes desde fuera del local</li>
                         <li>Roles por dispositivo para siempre mantener el control en tu negocio</li>
@@ -397,7 +434,7 @@
                     <h3 id="t-extendido">Extendido</h3>
                     <p class="for">Todo lo de Completo, y Compos se adapta a cómo trabaja tu negocio. Lo diseñamos contigo desde el inicio, por eso se cotiza aparte y cuesta más.</p>
                     <p class="price">Cotización a tu medida</p>
-                    <a class="btn quiet on-night" href="#contacto">Cuéntanos qué necesitas</a>
+                    <a class="btn quiet" href="#contacto">Cuéntanos qué necesitas</a>
                 </div>
                 <ul class="ext-cases">
                     <li><b>¿Cobras por kilo o por porción?</b><span>La cuenta se arma con peso o fracción, no solo por pieza.</span></li>
@@ -417,42 +454,9 @@
                         <h2 id="contact-h">¿Quieres Compos en tu negocio?</h2>
                         <p>Cuéntanos de tu negocio y te ayudamos a seleccionar el plan correcto, amoldado a tus necesidades.</p>
                         <a class="mail" href="mailto:info@puntocompos.com?subject=Quiero%20Compos%20en%20mi%20negocio">
-                            <span><small>Ventas y soporte</small><b>info@puntocompos.com</b></span>
+                            <span><small>Ventas y soporte · WhatsApp 7 días, 9 a 21 h</small><b>info@puntocompos.com</b></span>
                             <i data-lucide="mail"></i>
                         </a>
-                        <div class="faq" id="preguntas">
-                            <h3>Preguntas frecuentes</h3>
-                            <div class="faq-list">
-                <details>
-                    <summary>¿Compos factura?</summary>
-                    <p>No. Compos emite tickets no fiscales. Si tu cliente pide factura, la haces en tu sistema de facturación con los datos del ticket.</p>
-                </details>
-                <details>
-                    <summary>¿Qué equipo necesito?</summary>
-                    <p>Una tablet Android. Los meseros pueden usar su teléfono Android con la misma app. Para tickets y comandas, Compos imprime en impresoras térmicas Bluetooth, USB o de red.</p>
-                </details>
-                <details>
-                    <summary>¿Qué pasa si se cae el internet?</summary>
-                    <p>Nada: sigues tomando pedidos, mandando a cocina y cobrando. Caja, cocina y teléfonos se hablan por la red de tu local. Lo que necesita internet, como respaldos y actualizaciones, sale solo cuando vuelve la conexión.</p>
-                </details>
-                <details>
-                    <summary>¿Y si se pierde o se descompone la tablet?</summary>
-                    <p>Cada noche Compos guarda un respaldo cifrado en la nube. En una tablet nueva eliges «Restaurar un respaldo», escribes tu clave y recuperas menú, inventario, ventas y personal.</p>
-                </details>
-                <details>
-                    <summary>¿Puedo cobrar con tarjeta?</summary>
-                    <p>Sí. Compos se conecta con la terminal Clip y manda el monto directo, sin teclearlo dos veces. También registras efectivo, transferencia y vales, y la comisión de la terminal queda en tus reportes.</p>
-                </details>
-                <details>
-                    <summary>¿Ya recibe pedidos de Uber Eats, DiDi Food y Rappi?</summary>
-                    <p>La cola de pedidos ya existe y la integración directa con las plataformas llega próximamente. Te avisamos en cuanto esté lista para tu negocio.</p>
-                </details>
-                <details>
-                    <summary>¿Cómo me llegan las actualizaciones?</summary>
-                    <p>Solas. Compos se actualiza con tu licencia y, si algo falla, nos enteramos antes de que tengas que llamarnos.</p>
-                </details>
-                            </div>
-                        </div>
                     </div>
                     <form class="cform" id="cform" novalidate>
                         <div class="fgrid">
@@ -478,6 +482,55 @@
                         <h3>¡Gracias! Recibimos tu mensaje</h3>
                         <p>Te respondemos a <b id="fmail"></b> desde info@puntocompos.com, normalmente el mismo día.</p>
                     </div>
+                        <div class="faq" id="preguntas">
+                            <h3>Preguntas frecuentes</h3>
+                            <div class="faq-list">
+                <details>
+                    <summary>¿Compos factura?</summary>
+                    <p>Todavía no: hoy Compos emite tickets no fiscales y, si tu cliente pide factura, la haces en tu sistema de facturación con los datos del ticket. Estamos integrando la facturación CFDI 4.0 para que puedas facturar desde Compos sin capturar los datos dos veces.</p>
+                </details>
+                <details>
+                    <summary>¿Qué equipo necesito?</summary>
+                    <p>Una tablet Android. Los meseros pueden usar su teléfono Android con la misma app. Para tickets y comandas, Compos imprime en impresoras térmicas Bluetooth, USB o de red.</p>
+                </details>
+                <details>
+                    <summary>¿Qué pasa si se cae el internet?</summary>
+                    <p>Nada: sigues tomando pedidos, mandando a cocina y cobrando. Caja, cocina y teléfonos se hablan por la red de tu local. Lo que necesita internet, como respaldos y actualizaciones, sale solo cuando vuelve la conexión.</p>
+                </details>
+                <details>
+                    <summary>¿Y si se pierde o se descompone la tablet?</summary>
+                    <p>Cada noche Compos guarda un respaldo cifrado en la nube. En una tablet nueva eliges «Restaurar un respaldo», escribes tu clave y recuperas menú, inventario, ventas y personal.</p>
+                </details>
+                <details>
+                    <summary>¿Puedo cobrar con tarjeta?</summary>
+                    <p>Sí. Compos se conecta con la terminal Clip y manda el monto directo, sin teclearlo dos veces. También registras efectivo, transferencia y vales, y la comisión de la terminal queda en tus reportes.</p>
+                </details>
+                <details>
+                    <summary>¿Ya recibe pedidos de Uber Eats, DiDi Food y Rappi?</summary>
+                    <p>La cola de pedidos ya existe y la integración directa con las plataformas llega próximamente. Te avisamos en cuanto esté lista para tu negocio.</p>
+                </details>
+                <details>
+                    <summary>¿Cómo es el soporte?</summary>
+                    <p>Por WhatsApp los 7 días de la semana, de 9 a 21 h, y por correo en info@puntocompos.com. Está incluido en todos los planes.</p>
+                </details>
+                <details>
+                    <summary>¿Cómo funciona la prueba gratis?</summary>
+                    <p>Usas el plan Esencial completo durante 14 días sin pagar. Al terminar eliges tu plan o lo dejas, sin cargos.</p>
+                </details>
+                <details id="terminos">
+                    <summary>¿Hay plazo forzoso? ¿Cómo cancelo?</summary>
+                    <p>No hay plazo forzoso. El plan mensual se renueva cada mes y el anual cada año. Cancelas cuando quieras con un mensaje a soporte y Compos sigue activo hasta el final del periodo que ya pagaste.</p>
+                </details>
+                <details>
+                    <summary>¿Hay reembolsos?</summary>
+                    <p>El plan mensual no se reembolsa por días sin usar. En el plan anual te devolvemos el pago completo si cancelas en los primeros 30 días; después, sigue activo hasta terminar el año.</p>
+                </details>
+                <details>
+                    <summary>¿Cómo me llegan las actualizaciones?</summary>
+                    <p>Solas. Compos se actualiza con tu licencia y, si algo falla, nos enteramos antes de que tengas que llamarnos.</p>
+                </details>
+                            </div>
+                        </div>
                 </div>
             </div>
         </div>
@@ -498,6 +551,7 @@
                     <a href="#equipos">Equipos</a>
                     <a href="#planes">Planes</a>
                     <a href="#preguntas">Preguntas frecuentes</a>
+                    <a href="#terminos">Términos del servicio</a>
                     <a href="demo.html">Demo guiada</a>
                 </nav>
             </div>
@@ -557,7 +611,7 @@
             } else {
               var q = Math.min(-d, 3);
               f.style.transform = 'translate3d(0,' + (-3 * q).toFixed(2) + '%,0) scale(' + (1 - 0.04 * q).toFixed(4) + ')';
-              f.style.opacity = -d >= 3 ? 0 : 1; f.style.filter = q > 0.01 ? 'brightness(' + (1 - 0.08 * q).toFixed(3) + ')' : '';
+              f.style.opacity = -d >= 3 ? 0 : 1; f.style.filter = q > 0.01 ? 'brightness(' + (1 - 0.08 * q).toFixed(3) + ') blur(' + (3 * q).toFixed(2) + 'px)' : '';
             }
             c.style.opacity = clamp((0.5 - Math.abs(d)) * 4).toFixed(3);
           });
@@ -588,26 +642,7 @@
         setMode();
       })();
 
-      var tl = document.getElementById('tlist');
-      var drawT = function () {
-        var cur = window.posTheme();
-        var custom = cur.indexOf('custom:') === 0 ? cur.slice(7).toUpperCase() : '';
-        var named = window.POS_COLORS.filter(function (c) { return c.hex.toUpperCase() === custom; })[0];
-        tl.innerHTML = window.POS_THEMES.map(function (t) {
-          return '<button type="button" class="tbtn" data-t="' + t.id + '" aria-pressed="' + (t.id === cur) + '"><span class="sw">' + t.sw.map(function (c) { return '<i style="--c:' + c + '"></i>'; }).join('') + '</span>' + t.label + '<span class="ck">' + ic('check') + '</span></button>';
-        }).join('') +
-          '<div class="tcustom' + (custom ? ' on' : '') + '" role="group" aria-label="Tu color"><div class="tc-h">' +
-          '<span><b>Tu color</b><small>' + (named ? named.label + ': así se adapta la app' : 'Elige uno y mira cómo se adapta la app') + '</small></span>' + (custom ? '<span class="ck">' + ic('check') + '</span>' : '') + '</div>' +
-          '<div class="dots">' + window.POS_COLORS.map(function (c) { var on = c.hex.toUpperCase() === custom; return '<button type="button" class="dot" data-t="custom:' + c.hex + '" aria-pressed="' + on + '" aria-label="' + c.label + '" title="' + c.label + '" style="--c:' + c.hex + '"></button>'; }).join('') + '</div></div>';
-        window.lucide && lucide.createIcons();
-      };
-      tl.addEventListener('click', function (e) {
-        var b = e.target.closest('[data-t]'); if (!b) return;
-        window.posSetTheme(b.getAttribute('data-t')); drawT();
-        document.querySelectorAll('iframe').forEach(function (f) { f.contentWindow && f.contentWindow.postMessage({ posTheme:b.getAttribute('data-t') }, '*'); });
-      });
-
-      drawT(); window.fitFrames();
+      window.lucide && lucide.createIcons(); window.fitFrames();
 
       // Contacto: el formulario se envía a /api/contacto (worker.js) y llega a info@puntocompos.com.
       (function () {
@@ -741,7 +776,7 @@
       var rio = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); rio.unobserve(e.target); } });
       }, { rootMargin:'0px 0px -10% 0px' });
-      ['main .head > *', '.versus tbody tr', '.versus-foot', '.split > *', '.more-card', '.gear-block', '.tier', '.extended', '.theme-stage > *', '.cta-in > *', '.foot .top > div'].forEach(function (sel) {
+      ['main .head > *', '.versus tbody tr', '.versus-foot', '.split > *', '.more-card', '.gear-block', '.tier', '.extended', '.cta-in > *', '.foot .top > div'].forEach(function (sel) {
         document.querySelectorAll(sel).forEach(function (el) {
           var i = Array.prototype.indexOf.call(el.parentNode.children, el);
           el.style.setProperty('--i', Math.min(i, 6));

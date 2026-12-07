@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#F6F5FF"/><stop offset="1" stop-color="#E4E4FF"/></radialGradient>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<svg x="192" y="192" width="640" height="640" viewBox="0 0 120 120">
+<defs>
+<linearGradient id="cs-r" x1="29" y1="17" x2="85" y2="91" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#BBBFFA"/><stop offset="1" stop-color="#999CF8"/></linearGradient>
+<linearGradient id="cs-b" x1="36" y1="22" x2="84" y2="88" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#76A5F5"/><stop offset="0.45" stop-color="#7795F6"/><stop offset="0.8" stop-color="#7879F0"/><stop offset="1" stop-color="#7472F6"/></linearGradient>
+<clipPath id="cs-c"><path d="M52 26H80A14 14 0 0 1 94 40V100L87 93L80 100L73 93L66 100L59 93L52 100L45 93L38 100V40A14 14 0 0 1 52 26Z"/></clipPath>
+<filter id="cs-s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+<filter id="cs-g" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<g transform="translate(-1 -2)">
+<rect x="29" y="17" width="56" height="74" rx="16" fill="url(#cs-r)" transform="rotate(-7 57 54)"/>
+<path d="M52 26H80A14 14 0 0 1 94 40V100L87 93L80 100L73 93L66 100L59 93L52 100L45 93L38 100V40A14 14 0 0 1 52 26Z" fill="#5546DC" opacity="0.3" filter="url(#cs-s)" transform="translate(0 6)"/>
+<path d="M52 26H80A14 14 0 0 1 94 40V100L87 93L80 100L73 93L66 100L59 93L52 100L45 93L38 100V40A14 14 0 0 1 52 26Z" fill="#7472F6" stroke="#7472F6" stroke-width="3" stroke-linejoin="round"/>
+<g clip-path="url(#cs-c)"><rect x="29" y="17" width="56" height="74" rx="16" fill="url(#cs-b)" filter="url(#cs-g)" transform="rotate(-7 57 54)"/></g>
+<path d="M51 46H81" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="1"/>
+<path d="M51 60H70" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.8"/>
+<path d="M51 77H64" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" opacity="0.6"/>
+<circle cx="78" cy="77" r="5.5" fill="#FFFFFF"/>
+</g>
+</svg>
+</svg>
