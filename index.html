@@ -77,7 +77,7 @@
           "screenshot": "https://puntocompos.com/brand/screens/thumbs/menu.webp",
           "featureList": ["Funciona sin internet", "Sincronización por la red local (LAN)", "Sin hardware propio: usa tu tablet o teléfono Android", "Menú digital con pagos en línea y avisos por WhatsApp", "Cola de pedidos a domicilio (integración con Uber Eats, DiDi Food y Rappi próximamente)", "Pantalla de cocina", "Mapa de mesas y reservaciones", "Cupones y tarjeta de lealtad en Google Wallet y Apple Wallet", "Inventario con recetas, costo y margen por producto", "Respaldo cifrado en la nube", "Cobro con terminal Clip", "Bitácora de auditoría", "Cobro en efectivo, tarjeta, transferencia y vale", "Corte de caja por turno", "Reembolsos y descuentos con PIN de gerente", "Reportes por canal y por plataforma", "Precios en MXN con IVA 16% incluido"],
           "offers": [
-            { "@type": "Offer", "name": "Esencial", "price": "600", "priceCurrency": "MXN", "description": "Mensual, IVA incluido. 14 días gratis." },
+            { "@type": "Offer", "name": "Esencial", "price": "500", "priceCurrency": "MXN", "description": "Mensual, IVA incluido. 14 días gratis." },
             { "@type": "Offer", "name": "Completo", "price": "1250", "priceCurrency": "MXN", "description": "Mensual, IVA incluido." }
           ],
           "publisher": { "@id": "https://puntocompos.com/#org" }
@@ -241,6 +241,7 @@
                     <tr><th scope="row">Caja, cocina y teléfonos</th><td data-label="En la nube">Se hablan a través de internet</td><td class="us" data-label="Compos"><i data-lucide="check"></i>Se conectan por la red de tu local</td></tr>
                     <tr><th scope="row">Cuando vuelve la conexión</th><td data-label="En la nube">Revisas qué se perdió</td><td class="us" data-label="Compos"><i data-lucide="check"></i>Se pone al día solo, sin pedirle nada al cajero</td></tr>
                     <tr><th scope="row">Equipo</th><td data-label="En la nube">Te venden o rentan su terminal</td><td class="us" data-label="Compos"><i data-lucide="check"></i>Usas tu tablet y teléfonos Android</td></tr>
+                    <tr><th scope="row">Precio</th><td data-label="En la nube">Base más IVA, y la cocina, las mesas o la facturación se rentan como módulos</td><td class="us" data-label="Compos"><i data-lucide="check"></i>Precio final con IVA incluido y sin módulos obligatorios</td></tr>
                 </tbody>
             </table>
             <div class="versus-foot">
@@ -274,10 +275,6 @@
                 <article class="feat" id="feat-reports" data-tab="Reportes">
                     <figure class="shot"><img src="brand/screens/reports-claro.webp" alt="Reportes de ventas por canal y por plataforma" width="960" height="670" loading="lazy" decoding="async"></figure>
                     <div class="feat-copy"><h3>Cierra el día sabiendo cuánto ganaste</h3><ul><li>Ganancia y margen por producto</li><li>Ventas por canal y por plataforma</li><li>Lo más vendido y el volumen por hora</li></ul><a class="btn quiet" href="demo.html#reports"><i data-lucide="play"></i>Probar esta pantalla</a></div>
-                </article>
-                <article class="feat" id="feat-incoming" data-tab="Delivery">
-                    <figure class="shot"><img src="brand/screens/incoming.webp" alt="Cola de pedidos a domicilio con cuenta regresiva" width="960" height="670" loading="lazy" decoding="async"></figure>
-                    <div class="feat-copy"><h3><span class="soon"><i data-lucide="hammer"></i>En desarrollo</span>Las apps de delivery en la misma cola</h3><ul><li>Uber Eats, DiDi Food y Rappi junto al mostrador</li><li>Acepta o rechaza antes de que termine el tiempo</li><li>Pedidos prepagados que no descuadran tu caja</li></ul><a class="btn quiet" href="demo.html#incoming"><i data-lucide="play"></i>Probar esta pantalla</a></div>
                 </article>
             </div>
             </div>
@@ -337,6 +334,29 @@
             </ul>
                 </article>
             </div>
+            <div class="next">
+                <h3 id="next-h">Lo que viene</h3>
+                <div class="next-grid">
+                    <article class="more-card">
+                        <span class="soon"><i data-lucide="calendar-clock"></i>Febrero 2027</span>
+                        <h3>Facturación CFDI 4.0</h3>
+                        <ul>
+                            <li>Factura desde Compos con los datos del ticket</li>
+                            <li>Sin capturar la venta dos veces</li>
+                        </ul>
+                    </article>
+                    <article class="more-card">
+                        <span class="soon"><i data-lucide="hammer"></i>En desarrollo</span>
+                        <h3>Las apps de delivery en la misma cola</h3>
+                        <ul>
+                            <li>Uber Eats, DiDi Food y Rappi junto al mostrador</li>
+                            <li>Acepta o rechaza antes de que termine el tiempo</li>
+                            <li>Pedidos prepagados que no descuadran tu caja</li>
+                        </ul>
+                        <a class="btn quiet" href="demo.html#incoming"><i data-lucide="play"></i>Ver la cola en la demo</a>
+                    </article>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -347,11 +367,10 @@
                 <p class="lead">Sin terminal propietaria ni contrato de equipo: Compos corre en una tablet Android, el teléfono de tus meseros y las impresoras que ya usas.</p>
             </div>
             <ul class="gear-list">
-                <li><i data-lucide="tablet"></i><b>Tablet Android</b><span>La caja: tomas, mandas a cocina y cobras</span></li>
-                <li><i data-lucide="smartphone"></i><b>Teléfono Android</b><span>Tus meseros toman la orden en la mesa</span></li>
+                <li><i data-lucide="monitor-smartphone"></i><b>Tu tablet, celulares o tu PC Windows</b><span>Usa tus dispositivos actuales para tomar pedidos, usar en cocina y cobrar.</span></li>
                 <li><i data-lucide="printer"></i><b>Impresoras térmicas</b><span>Tickets y comandas por Bluetooth, USB o red</span></li>
-                <li><i data-lucide="credit-card"></i><b>Terminal Clip</b><span>El monto llega directo, sin teclearlo dos veces</span></li>
-                <li><i data-lucide="scan-qr-code"></i><b>Cámara</b><span>Lee cupones y tarjetas de lealtad con QR</span></li>
+                <li><i data-lucide="credit-card"></i><b>Terminales Android</b><span class="has-tip" tabindex="0" aria-describedby="tip-terminales">Terminales de Clip y Mercado Pago que usen Android se conectan automáticamente*<span class="tip" role="tooltip" id="tip-terminales">La función requiere de información extra de la cuenta del dueño y configuración extra ajena al sistema. Los modelos pueden variar en la integración a Compos.</span></span></li>
+                <li><i data-lucide="scan-qr-code"></i><b>Cámara y/o Scanners 2D</b><span>Lee cupones y tarjetas de lealtad con QR</span></li>
             </ul>
             <div class="gear-block split mirror">
             <div class="phones">
@@ -377,13 +396,7 @@
                 <p class="lead">Empieza con lo esencial, crece a todo el sistema, o pide uno hecho a tu medida.</p>
             </div>
             <div class="plans-note">
-                <ul class="all-plans" aria-label="Incluido en todos los planes">
-                    <li><i data-lucide="wifi-off"></i>Funciona sin internet</li>
-                    <li><i data-lucide="network"></i>Caja, cocina y teléfonos se sincronizan por la red de tu local</li>
-                    <li><i data-lucide="tablet-smartphone"></i>Sin hardware propio: usa tu tablet Android</li>
-                    <li><i data-lucide="message-circle"></i>Soporte por WhatsApp los 7 días, de 9 a 21 h</li>
-                </ul>
-                <p>Precios en pesos mexicanos con IVA incluido. Cada pedido del menú digital arriba de los incluidos cuesta $1. Con pago anual, tu primer mes es gratis en cualquier plan. Sin plazo forzoso: <a href="#terminos">ver términos</a>.</p>
+                <p>Precios en pesos mexicanos con IVA incluido y sin módulos obligatorios. Cada pedido del menú digital arriba de los incluidos cuesta $1. Con pago anual, tu primer mes es gratis en cualquier plan. Sin plazo forzoso: <a href="#terminos">ver términos</a>.</p>
             </div>
             <fieldset class="billing">
                 <legend class="visually-hidden">Forma de pago</legend>
@@ -394,8 +407,8 @@
                 <article class="tier" aria-labelledby="t-esencial">
                     <h3 id="t-esencial">Esencial</h3>
                     <p class="for">Para una cafetería o una dark kitchen pequeña que quiere empezar a vender hoy, sin configurar de más.</p>
-                    <p class="price"><span data-bill="m">$600</span><span data-bill="a">$480</span> <small>MXN al mes</small></p>
-                    <p class="annual"><span data-bill="m">o $480 al mes con pago anual</span><span data-bill="a">$5,760 al año · tu primer mes gratis</span></p>
+                    <p class="price"><span data-bill="m">$500</span><span data-bill="a">$400</span> <small>MXN al mes</small></p>
+                    <p class="annual"><span data-bill="m">o $400 al mes con pago anual</span><span data-bill="a">$4,800 al año · tu primer mes gratis</span></p>
                     <ul class="includes">
                         <li>Cuentas abiertas, por cerrar y cerradas</li>
                         <li>Comer aquí, para llevar y a domicilio</li>
@@ -405,7 +418,7 @@
                         <li>Tablero con tus ventas</li>
                         <li>Menú digital con 100 pedidos al mes, para llevar y a domicilio</li>
                         <li>Pagos en línea y avisos del pedido por WhatsApp</li>
-                        <li class="addon">Cupones y tarjeta de lealtad en Wallet: +$150 al mes</li>
+                        <li>Cupones y tarjeta de lealtad en Wallet</li>
                     </ul>
                     <a class="btn quiet" href="#contacto">Prueba 14 días gratis</a>
                 </article>
@@ -417,7 +430,6 @@
                     <ul class="includes">
                         <li>Todo lo de Esencial</li>
                         <li>Menú digital con 400 pedidos al mes y pedido desde la mesa</li>
-                        <li>Cupones y tarjeta de lealtad en Wallet</li>
                         <li>Pantalla de cocina conectada a la caja</li>
                         <li>Mapa de mesas y reservaciones</li>
                         <li>Pedidos de Uber Eats, DiDi Food y Rappi en una cola <span class="soon"><i data-lucide="hammer"></i>En desarrollo</span></li>
@@ -486,7 +498,7 @@
                             <div class="faq-list">
                 <details>
                     <summary>¿Compos factura?</summary>
-                    <p>Todavía no: hoy Compos emite tickets no fiscales y, si tu cliente pide factura, la haces en tu sistema de facturación con los datos del ticket. Estamos integrando la facturación CFDI 4.0 para que puedas facturar desde Compos sin capturar los datos dos veces.</p>
+                    <p>A partir de febrero de 2027. La facturación CFDI 4.0 llega para que factures desde Compos sin capturar los datos dos veces. Mientras tanto, Compos emite tickets no fiscales y, si tu cliente pide factura, la haces en tu sistema de facturación con los datos del ticket.</p>
                 </details>
                 <details>
                     <summary>¿Qué equipo necesito?</summary>

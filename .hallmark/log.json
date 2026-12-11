@@ -1,0 +1,73 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Bento Grid",
+  "theme": "brand",
+  "axes": "light/grotesk-sans/chromatic-indigo",
+  "hero": "kept",
+  "nav": "edge-aligned",
+  "footer": "letter close",
+  "imagery": "product captures",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "versus-sticky-pinned-bento-strip-tiers-form",
+  "sections": [
+   "hero (kept)",
+   "versus (sticky head)",
+   "funciones pinned",
+   "bento (y además)",
+   "equipos strip",
+   "plans",
+   "contact + faq row"
+  ],
+  "signature": "the gallery of twelve real screens straightening on scroll",
+  "waived": [
+   "38iii",
+   "39b",
+   "44c",
+   "79",
+   "29"
+  ],
+  "prompt": "POS for restaurants and cafes in Mexico; try the guided demo; Inter-like body face, new layout",
+  "draw": "e63ad7",
+  "date": "2026-11-30"
+ },
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Map / Diagram",
+  "theme": "brand",
+  "axes": "light/grotesk-sans/chromatic-indigo",
+  "hero": "kept",
+  "nav": "floating pill",
+  "footer": "index columns",
+  "imagery": "product captures",
+  "photos": [],
+  "entry": "index.html",
+  "fingerprint": "map-switcher-split-rows-rail-split-showcase-form",
+  "sections": [
+   "hero (kept)",
+   "facts",
+   "system map",
+   "switcher",
+   "split (delivery)",
+   "rows (flow)",
+   "rail (screens)",
+   "split (phone)",
+   "showcase (themes)",
+   "form (contact)"
+  ],
+  "signature": "the gallery of twelve real screens straightening on scroll",
+  "waived": [
+   "38iii",
+   "39b",
+   "44c",
+   "79"
+  ],
+  "prompt": "POS for restaurants and cafes in Mexico; try the guided demo",
+  "date": "2026-11-03"
+ }
+]
