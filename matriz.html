@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Compos POS, Matriz Operativa | Semper listo</title>
+    <link rel="stylesheet" href="tokens.css">
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Host+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap");
+        *, *::before, *::after { box-sizing: border-box; }
+        body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.5 var(--font-body); -webkit-font-smoothing: antialiased; }
+        h1, h2, h3 { margin: 0; font-family: var(--font-display); letter-spacing: var(--tracking-display); }
+        p { margin: 0; color: var(--color-muted); }
+        button { font: inherit; cursor: pointer; }
+        .wrap { max-width: var(--container); margin: 0 auto; padding-inline: var(--gutter); }
+        .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+        .hl { padding: 0 0.12em; border-radius: var(--radius-inner); background: var(--color-cyan); color: var(--color-cyan-ink); }
+        .tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: var(--radius-input); font: 500 var(--text-xs)/1.4 var(--font-mono); }
+
+        /* Nav */
+        .nav { position: sticky; top: var(--space-sm); z-index: var(--z-sticky-nav); padding-inline: var(--gutter); }
+        .nav-pill { display: flex; align-items: center; gap: var(--space-lg); max-width: calc(var(--container) - 2 * var(--gutter)); min-height: 64px; margin: 0 auto; padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg); border: 1px solid var(--glass-line); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--color-paper) 80%, transparent); backdrop-filter: blur(16px); box-shadow: var(--glass-hi); }
+        .brand { display: flex; align-items: center; gap: var(--space-xs); font: 600 var(--text-lg)/1 var(--font-display); color: var(--color-ink); text-decoration: none; }
+        .brand i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--color-accent); color: var(--color-accent-ink); font-style: normal; font-size: var(--text-sm); }
+        .nav-links { display: flex; gap: var(--space-2xs); margin-left: auto; }
+        .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-sm); border-radius: var(--radius-pill); color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; text-decoration: none; }
+        .nav-links a:hover { background: var(--glass); color: var(--color-ink); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-lg); border: 1px solid transparent; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 600 var(--text-sm)/1 var(--font-body); text-decoration: none; box-shadow: inset 0 1px 0 var(--color-cta-edge); transition: background-color var(--dur-short) var(--ease-out); }
+        .btn:hover { background: var(--color-accent-hi); color: var(--color-night); }
+        .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+        .btn.quiet { background: var(--glass); border-color: var(--glass-line); color: var(--color-ink); box-shadow: none; }
+        .btn.quiet:hover { border-color: var(--color-ink); background: var(--glass); color: var(--color-ink); }
+
+        /* Hero */
+        .hero { padding: calc(var(--nav-height) + var(--space-2xl)) 0 var(--space-3xl); background: radial-gradient(ellipse 60% 50% at 50% 0%, var(--color-glow), transparent 70%), var(--color-paper); border-bottom: 1px solid var(--color-rule); }
+        .split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: center; }
+        .hero-copy { grid-column: 1 / 7; display: flex; flex-direction: column; gap: var(--space-md); }
+        .hero h1 { font-size: var(--text-display); line-height: 1.02; }
+        .hero-copy p.lede { font-size: var(--text-lead); max-width: 48ch; }
+        .hero-copy .actions { display: flex; gap: var(--space-sm); margin-top: var(--space-sm); flex-wrap: wrap; }
+        .hero-art { grid-column: 7 / 13; }
+
+        /* Componentes de sistema (basados en las capturas, datos falsos) */
+        .screen { background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; }
+        .screen-bar { display: flex; align-items: center; gap: var(--space-xs); padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--color-rule); font-size: var(--text-xs); color: var(--color-muted); }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-success); }
+        .dot.off { background: var(--color-error); }
+        .dot.warn { background: #F59E0B; }
+
+        /* Orden (captura: Mesa A2) */
+        .order { padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm); }
+        .order-head { display: flex; justify-content: space-between; align-items: baseline; }
+        .order-head h3 { font-size: var(--text-title); }
+        .order-line { display: flex; justify-content: space-between; gap: var(--space-sm); padding: var(--space-sm); border-radius: var(--radius-inner); background: var(--glass); }
+        .order-line small { display: block; color: var(--color-muted); font-size: var(--text-xs); }
+        .qty { display: inline-flex; align-items: center; gap: var(--space-xs); font-family: var(--font-mono); }
+        .qty span { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--color-rule); border-radius: var(--radius-inner); color: var(--color-ink); }
+        .order-total { display: flex; justify-content: space-between; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-inner); background: var(--color-well); color: var(--color-well-ink); font: 600 var(--text-md)/1 var(--font-display); }
+        .order-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xs); }
+        .order-actions .btn { min-height: 44px; }
+        .order-actions .btn.quiet { background: transparent; }
+
+        /* Recibo térmico (comanda y corte) */
+        .paper { position: relative; background: var(--color-well); color: var(--color-well-ink); padding: var(--space-md) var(--space-md) var(--space-lg); font-family: var(--font-mono); font-size: var(--text-xs); line-height: 1.5; border-radius: var(--radius-inner); margin-bottom: 8px; }
+        .paper::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; background: linear-gradient(135deg, var(--color-well) 50%, transparent 50%) 0 0 / 8px 8px, linear-gradient(225deg, var(--color-well) 50%, transparent 50%) 0 0 / 8px 8px; }
+        .paper .c { text-align: center; }
+        .paper .big { font: 700 var(--text-lg)/1.2 var(--font-display); }
+        .paper hr { border: 0; border-top: 1px dashed var(--color-well-muted); margin: var(--space-xs) 0; }
+        .paper .row { display: flex; justify-content: space-between; gap: var(--space-xs); }
+        .paper .sub { color: var(--color-well-muted); padding-left: 1.5em; }
+        .paper .mod { color: var(--color-well-muted); padding-left: 1.5em; }
+        .paper .strong { font-weight: 600; }
+        .paper .stamp { display: inline-block; margin-top: var(--space-xs); padding: 2px 6px; border: 1.5px solid var(--color-well-ink); font-weight: 600; }
+
+        /* Cocina KDS (captura: Cocina) */
+        .kds-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: var(--space-md) var(--space-md) 0; padding: 4px; border-radius: var(--radius-pill); background: var(--color-paper-3); font: 600 var(--text-xs)/1 var(--font-body); }
+        .kds-tabs span { padding: 10px 0; text-align: center; border-radius: var(--radius-pill); color: var(--color-muted); }
+        .kds-tabs span.on { background: var(--color-well); color: var(--color-well-ink); }
+        .kds-card { margin: var(--space-md); background: var(--color-well); color: var(--color-well-ink); border-radius: var(--radius-inner); overflow: hidden; }
+        .kds-card header { display: flex; justify-content: space-between; align-items: center; padding: var(--space-sm) var(--space-md); background: #BFDBFE; }
+        .kds-card header b { font: 700 var(--text-lg)/1 var(--font-display); }
+        .kds-card .it { display: grid; grid-template-columns: 28px 1fr; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); font: 600 var(--text-md)/1.2 var(--font-display); }
+        .kds-card .it .n { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--color-well-ink); border-radius: 6px; font-family: var(--font-mono); }
+        .kds-card .it small { display: block; font: 400 var(--text-xs)/1.4 var(--font-body); color: var(--color-well-muted); }
+        .kds-card .go { margin: 0 var(--space-md) var(--space-md); padding: 10px; text-align: center; border: 1px solid var(--color-well-ink); border-radius: var(--radius-pill); font: 600 var(--text-sm)/1 var(--font-body); }
+
+        /* Mesas (captura: plano) */
+        .floor { position: relative; height: 180px; margin: var(--space-md); border-radius: var(--radius-inner); background: radial-gradient(circle, var(--color-rule) 1px, transparent 1.2px) 0 0 / 22px 22px, var(--color-paper); }
+        .table { position: absolute; display: grid; place-items: center; min-width: 58px; height: 46px; padding: 0 10px; border: 1px solid var(--color-rule); border-radius: 10px; background: var(--color-paper-2); font: 600 var(--text-sm)/1 var(--font-display); color: var(--color-ink); }
+        .table.busy { border-color: #F59E0B; background: #2A1D08; }
+        .table.free small { font: 500 10px/1 var(--font-mono); color: var(--color-muted); margin-left: 6px; }
+        .kitchen { position: absolute; right: 10px; bottom: 10px; width: 36px; height: 100px; display: grid; place-items: center; border: 1px dashed var(--color-muted); border-radius: 10px; color: var(--color-muted); writing-mode: vertical-rl; transform: rotate(180deg); font-size: var(--text-xs); }
+
+        /* Inventario (captura: Inventario) */
+        .stock { padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm); }
+        .stock-item { padding: var(--space-md); border: 1px solid #DC2626; border-radius: var(--radius-inner); background: var(--color-paper-3); }
+        .stock-item .top { display: flex; justify-content: space-between; gap: var(--space-sm); }
+        .stock-item .top b { font: 600 var(--text-md)/1.2 var(--font-display); }
+        .stock-item .top .qty-big { font: 600 var(--text-lg)/1 var(--font-mono); color: #F87171; }
+        .bar { height: 6px; margin: var(--space-sm) 0; border-radius: 6px; background: var(--color-rule); overflow: hidden; }
+        .bar i { display: block; height: 100%; width: 50%; background: #F87171; }
+        .stock-item .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .stock-item .actions span { padding: 6px 10px; border: 1px solid var(--color-rule); border-radius: var(--radius-pill); font-size: var(--text-xs); color: var(--color-ink-2); }
+        .stock-item .actions span.hot { border-color: #F87171; color: #F87171; }
+
+        /* Turno y descuentos (capturas: Turno actual, Reglas) */
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chips button { min-height: 36px; padding: 0 var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--glass); color: var(--color-ink); font: 600 var(--text-sm)/1 var(--font-mono); }
+        .chips button.on { border-color: var(--color-accent-hi); background: var(--color-accent-soft); }
+        .rule { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-inner); }
+        .rule b { font: 600 var(--text-md)/1 var(--font-display); }
+        .rule .pct { margin-left: auto; font: 600 var(--text-md)/1 var(--font-mono); color: var(--color-success); }
+
+        /* Bento: funciones del sistema */
+        .sec { padding: var(--section-gap-s) 0; border-bottom: 1px solid var(--color-rule); }
+        .sec.alt { background: var(--color-paper-2); }
+        .sec-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-md); margin-bottom: var(--space-2xl); }
+        .sec-head h2 { font-size: var(--text-section); line-height: 1.04; max-width: 20ch; }
+        .sec-head p { max-width: 44ch; }
+        .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); }
+        .card { display: flex; flex-direction: column; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); overflow: hidden; }
+        .card .copy { padding: var(--space-xl) var(--space-xl) var(--space-md); display: flex; flex-direction: column; gap: var(--space-xs); }
+        .card .copy h3 { font-size: var(--text-title); }
+        .card .stage { margin-top: auto; padding: var(--space-md) var(--space-md) var(--space-lg); background: var(--color-paper); border-top: 1px solid var(--color-rule); display: grid; gap: var(--space-md); }
+        .span-6 { grid-column: span 6; }
+        .span-7 { grid-column: span 7; }
+        .span-5 { grid-column: span 5; }
+        .stage-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); align-items: start; }
+        .split-btns { display: flex; gap: 6px; }
+        .split-btns button { min-height: 36px; padding: 0 var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--glass); color: var(--color-ink); font: 600 var(--text-sm)/1 var(--font-mono); }
+        .split-btns button.on { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+        .readout { font: 600 var(--text-lg)/1.2 var(--font-display); }
+        .toggle { align-self: flex-start; min-height: 40px; padding: 0 var(--space-md); border: 1px solid var(--glass-line); border-radius: var(--radius-pill); background: var(--glass); color: var(--color-ink); font: 600 var(--text-sm)/1 var(--font-body); }
+        .ink { padding: var(--space-md); border-radius: var(--radius-inner); background: var(--color-well); color: var(--color-well-ink); display: flex; flex-direction: column; gap: var(--space-xs); }
+        .ink-hd { display: flex; justify-content: space-between; align-items: center; font: 600 var(--text-md)/1 var(--font-display); }
+        .ink-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-xs); }
+        .ink-stats div { padding: var(--space-xs); border-radius: var(--radius-inner); background: var(--color-well-2); font-size: var(--text-xs); color: var(--color-well-muted); }
+        .ink-stats b { display: block; font: 600 var(--text-md)/1.2 var(--font-mono); color: var(--color-well-ink); }
+        .bars { display: flex; align-items: flex-end; gap: 6px; height: 72px; }
+        .bars i { flex: 1; border-radius: 4px 4px 0 0; background: var(--color-rule); }
+        .bars i.hi { background: var(--color-accent-hi); }
+
+        /* Extras */
+        .extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
+        .extra { padding: var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); display: flex; gap: var(--space-md); }
+        .extra h3 { font-size: var(--text-title); }
+        .extra p { font-size: var(--text-sm); margin-top: var(--space-2xs); }
+        .extra .ico { flex-shrink: 0; width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--radius-inner); background: var(--color-accent-soft); color: var(--color-accent-hi); font: 600 var(--text-sm)/1 var(--font-mono); }
+
+        /* Planes */
+        .plans { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); }
+        .plan-box { grid-column: span 8; padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); display: flex; flex-direction: column; gap: var(--space-md); }
+        .seg { display: inline-flex; padding: 4px; gap: 4px; border-radius: var(--radius-pill); background: var(--color-paper-3); align-self: flex-start; }
+        .seg button { min-height: 36px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-muted); font: 600 var(--text-sm)/1 var(--font-body); }
+        .seg button.on { background: var(--color-accent); color: var(--color-accent-ink); }
+        .price-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: var(--space-md) 0; border-top: 1px solid var(--color-rule); }
+        .price-row:first-of-type { border-top: 0; }
+        .price-row h3 { font-size: var(--text-title); }
+        .price-row .amt { font: 700 var(--text-section)/1 var(--font-display); }
+        .contact { grid-column: span 4; padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-well); color: var(--color-well-ink); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-md); }
+        .contact p { color: var(--color-well-muted); }
+        .contact .btn { width: 100%; }
+
+        footer { padding: var(--space-xl) 0; }
+        footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md); }
+
+        @media (max-width: 900px) {
+            .hero-copy, .hero-art, .span-6, .span-7, .span-5, .plan-box, .contact { grid-column: 1 / -1; }
+            .bento, .split { gap: var(--space-md); }
+            .extras, .stage-row { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="nav">
+    <div class="nav-pill">
+        <a class="brand" href="#top"><i>C</i>Compos</a>
+        <nav class="nav-links" aria-label="Navegación principal">
+            <a href="#funciones-sistema">Funciones del sistema</a>
+            <a href="#funciones-extras">Extras esenciales</a>
+            <a href="#planes-matriz">Planes</a>
+        </nav>
+        <a class="btn" href="#contacto-matriz">Empieza hoy</a>
+    </div>
+</header>
+
+<main id="top">
+
+    <!-- Hero -->
+    <section class="hero" id="hero-matriz">
+        <div class="wrap split">
+            <div class="hero-copy">
+                <h1>Abre y vende hoy con los dispositivos que ya tienes.</h1>
+                <p class="lede">El punto de venta que opera sin internet desde el minuto uno, sin rentar hardware propietario ni esperar instalaciones.</p>
+                <div class="actions">
+                    <a class="btn" href="#contacto-matriz">Solicitar prueba hoy</a>
+                    <a class="btn quiet" href="#funciones-sistema">Ver funciones</a>
+                </div>
+            </div>
+
+            <!-- Componente: orden de Mesa A2 (captura 2) -->
+            <div class="hero-art">
+                <div class="screen">
+                    <div class="screen-bar"><span class="dot"></span> Host · Isaac <span style="margin-left:auto" class="mono">#A-0005</span></div>
+                    <div class="order">
+                        <div class="order-head"><h3>Mesa A2</h3><span class="tag" style="background:var(--color-accent-soft);color:var(--color-accent-hi)">Aquí</span></div>
+                        <div class="order-line"><div>Ensalada caprese<small>Sin cebolla</small></div><span class="qty"><span>−</span>1<span>+</span></span><b class="mono">$160.00</b></div>
+                        <div class="order-line"><div>Risotto ai funghi<small>Extra parmesano · Agregar pollo</small></div><span class="qty"><span>−</span>1<span>+</span></span><b class="mono">$315.00</b></div>
+                        <div class="order-total"><span>Total</span><span class="mono">$475.00</span></div>
+                        <div class="order-actions">
+                            <button class="btn quiet" type="button">Preparar</button>
+                            <button class="btn" type="button">Cobrar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funciones del sistema -->
+    <section class="sec" id="funciones-sistema">
+        <div class="wrap">
+            <div class="sec-head">
+                <h2>Funciones del <span class="hl">sistema</span></h2>
+                <p>Todo lo que ocurre en un turno real, conectado en red local y sin depender de la nube.</p>
+            </div>
+
+            <div class="bento">
+
+                <!-- Card 1: cuenta con splits y propina (captura 2 y 4) -->
+                <article class="card span-6">
+                    <div class="copy">
+                        <h3>Manejo de pedidos, cobros con splits y propinas</h3>
+                        <p>Divide cuentas por persona o platillo y calcula propinas con pago mixto en efectivo o terminal.</p>
+                    </div>
+                    <div class="stage">
+                        <div class="stage-row">
+                            <div class="paper" style="margin-bottom:8px">
+                                <div class="c strong">CUENTA · MESA A2</div>
+                                <div class="c">#A-0005 · Aquí</div>
+                                <hr>
+                                <div class="row"><span>1 Ensalada caprese</span><span>160.00</span></div>
+                                <div class="row"><span>1 Risotto ai funghi</span><span>315.00</span></div>
+                                <div class="sub">Extra parmesano +25.00</div>
+                                <div class="sub">Agregar pollo +60.00</div>
+                                <hr>
+                                <div class="row strong"><span>TOTAL</span><span id="split-total">475.00</span></div>
+                            </div>
+                            <div class="ink">
+                                <div class="ink-hd"><span>Dividir cuenta</span><span class="tag" style="background:var(--color-well-2)">+10% propina</span></div>
+                                <div class="split-btns" role="group" aria-label="Dividir cuenta">
+                                    <button type="button" class="on" data-split="1">÷1</button>
+                                    <button type="button" data-split="2">÷2</button>
+                                    <button type="button" data-split="3">÷3</button>
+                                    <button type="button" data-split="4">÷4</button>
+                                </div>
+                                <div class="readout" id="split-readout">1 persona · $522.50</div>
+                                <p style="color:var(--color-well-muted)" class="mono">Consumo $475.00 · Propina $47.50</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: comandas en papel o KDS (captura 4 y 12) -->
+                <article class="card span-6">
+                    <div class="copy">
+                        <h3>Comandas KDS o impresora térmica</h3>
+                        <p>Envía por estación a una pantalla KDS táctil o imprime directo en térmica vía red local.</p>
+                        <button type="button" class="toggle" id="route-btn" style="margin-top:var(--space-xs)">Ver en KDS</button>
+                    </div>
+                    <div class="stage">
+                        <div id="view-thermal">
+                            <div class="paper" style="max-width:300px;margin:0 auto">
+                                <div class="c big">COMANDA</div>
+                                <div class="c strong">Mesa A2 · #A-0005</div>
+                                <div class="c">Estación 1 · 12:41 · Entrante</div>
+                                <hr>
+                                <div class="row strong"><span>1 Ensalada caprese</span></div>
+                                <div class="row strong"><span>1 Risotto ai funghi</span></div>
+                                <div class="mod">+ Extra parmesano</div>
+                                <div class="mod">+ Agregar pollo</div>
+                                <hr>
+                                <div class="c">Mesero: Mesero #1 · 00:05</div>
+                            </div>
+                        </div>
+                        <div id="view-kds" hidden>
+                            <div style="background:var(--color-paper-3);border-radius:var(--radius-inner)">
+                                <div class="kds-tabs"><span class="on">Entrante · 1</span><span>Preparando · 0</span><span>Listo · 0</span></div>
+                                <div class="kds-card">
+                                    <header><b>A2</b><span class="mono">#A-0005 · 00:05</span></header>
+                                    <div class="it"><span class="n">1</span><span>Ensalada caprese</span></div>
+                                    <div class="it"><span class="n">1</span><span>Risotto ai funghi<small>Extra parmesano · Agregar pollo</small></span></div>
+                                    <div class="go">Preparar</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: turno, retiros y corte (captura 5 y 4) -->
+                <article class="card span-7">
+                    <div class="copy">
+                        <h3>Cierre de caja, reportes y bitácora de acciones</h3>
+                        <p>Corte ciego por cajero con registro inmutable de cada cancelación, descuento o apertura de cajón.</p>
+                    </div>
+                    <div class="stage">
+                        <div class="stage-row">
+                            <div class="ink">
+                                <div class="ink-hd"><span>Turno actual</span><span class="tag" style="background:var(--color-success);color:#fff">Abierto 3:19 p.m.</span></div>
+                                <div class="ink-stats">
+                                    <div>Ventas netas<b>$8,420</b></div>
+                                    <div>Órdenes<b>31</b></div>
+                                    <div>Propinas<b>$612</b></div>
+                                </div>
+                                <div style="font-size:var(--text-xs);color:var(--color-well-muted)">Retiro de efectivo</div>
+                                <div class="chips" id="cash-chips">
+                                    <button type="button" data-amt="50">$50</button>
+                                    <button type="button" data-amt="100" class="on">$100</button>
+                                    <button type="button" data-amt="200">$200</button>
+                                    <button type="button" data-amt="500">$500</button>
+                                </div>
+                                <div style="font-size:var(--text-xs);color:var(--color-well-muted)">Motivo: Pago a proveedor</div>
+                            </div>
+                            <div class="paper" style="margin-bottom:8px">
+                                <div class="c strong">CORTE DE TURNO</div>
+                                <div class="c">station-1 · Isaac</div>
+                                <hr>
+                                <div class="row"><span>Fondo inicial</span><span>500.00</span></div>
+                                <div class="row"><span>Efectivo cobrado</span><span>5,120.00</span></div>
+                                <div class="row"><span>Retiros</span><span>-100.00</span></div>
+                                <hr>
+                                <div class="row strong"><span>Esperado</span><span>5,520.00</span></div>
+                                <div class="row strong"><span>Contado</span><span>5,520.00</span></div>
+                                <div class="c"><span class="stamp">DIFERENCIA $0.00</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: inventario y reglas (captura 8 y 10) -->
+                <article class="card span-5">
+                    <div class="copy">
+                        <h3>Ganancias, mermas e inventario</h3>
+                        <p>Recibe reportes automáticos por correo o entra directo al panel administrativo web.</p>
+                    </div>
+                    <div class="stage">
+                        <div class="stock" style="padding:0">
+                            <div class="stock-item">
+                                <div class="top"><b>Servilleta de tela</b><span class="qty-big">60 pz</span></div>
+                                <div style="font-size:var(--text-xs);color:var(--color-muted)" class="mono">Mínimo 80 pz · Costo $20 / pz</div>
+                                <div class="bar"><i></i></div>
+                                <div class="actions"><span class="hot">Reabastecer</span><span>Contar</span><span>Merma</span></div>
+                            </div>
+                            <div class="rule">
+                                <b>10% Empleado</b>
+                                <span class="tag" style="background:#3B2A08;color:#FCD34D">Requiere autorización</span>
+                                <span class="pct">−10%</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Extras -->
+    <section class="sec alt" id="funciones-extras">
+        <div class="wrap">
+            <div class="sec-head">
+                <h2>Funciones extras <span class="hl">que también son esenciales</span></h2>
+            </div>
+
+            <div class="bento" style="margin-bottom:var(--gap-columns)">
+                <div class="card span-7">
+                    <div class="copy">
+                        <h3>Manejo de mesas y reservaciones</h3>
+                        <p>Mapa de salón en tiempo real, estado de ocupación, unión de mesas y agenda de reservaciones sin hojas de cálculo.</p>
+                    </div>
+                    <div class="stage">
+                        <!-- Componente: plano de mesas (captura 11) -->
+                        <div class="floor" style="margin:0">
+                            <span class="table free" style="left:12%;top:14%">A1</span>
+                            <span class="table busy" style="left:38%;top:14%">A2</span>
+                            <span class="table free" style="left:12%;top:50%">B1</span>
+                            <span class="table free" style="left:32%;top:50%">B2</span>
+                            <span class="table free" style="left:50%;top:50%;min-width:110px">B3</span>
+                            <span class="table free" style="left:12%;top:78%;min-width:150px">C1<small>Libre</small></span>
+                            <span class="kitchen">Cocina</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card span-5">
+                    <div class="copy">
+                        <h3>Tarjeta de lealtad (Apple y Google Wallet)</h3>
+                        <p>Tus clientes guardan su tarjeta con código QR en su celular y acumulan visitas o puntos sin descargar otra app.</p>
+                    </div>
+                    <div class="stage">
+                        <div class="ink" style="max-width:300px;margin:0 auto;width:100%">
+                            <div class="ink-hd"><span>Café Demo</span><span class="mono">8 / 10</span></div>
+                            <div class="bar" style="background:var(--color-well-2)"><i style="width:80%;background:var(--color-accent)"></i></div>
+                            <div style="font-size:var(--text-xs);color:var(--color-well-muted)">Invita un café en tu próxima visita</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="extras">
+                <div class="extra">
+                    <span class="ico">QR</span>
+                    <div>
+                        <h3>Menú digital con conexión a WhatsApp</h3>
+                        <p>Catálogo QR para recoger o pedir a domicilio con envío directo del pedido armado al WhatsApp de tu negocio.</p>
+                    </div>
+                </div>
+                <div class="extra">
+                    <span class="ico">CFDI</span>
+                    <div>
+                        <h3>Facturación CFDI 4.0</h3>
+                        <p>Timbrado automático desde el ticket impreso o en caja, cumpliendo con los requisitos vigentes del SAT en México.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Planes -->
+    <section class="sec" id="planes-matriz">
+        <div class="wrap plans">
+            <div class="plan-box">
+                <div class="seg" role="group" aria-label="Periodo de cobro">
+                    <button type="button" class="on" data-period="mes">Mensual</button>
+                    <button type="button" data-period="anio">Anual (−20%)</button>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <h3>Esencial</h3>
+                        <p>Pedidos, splits, inventario por receta, reportes y Wallet.</p>
+                    </div>
+                    <span class="amt mono" id="price-esencial">$500</span>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <h3 style="color:var(--color-accent-hi)">Completo · Recomendado</h3>
+                        <p>Todo Esencial + KDS, impresoras térmicas, mesas, menú WhatsApp y CFDI 4.0.</p>
+                    </div>
+                    <span class="amt mono" id="price-completo" style="color:var(--color-accent-hi)">$1,250</span>
+                </div>
+            </div>
+            <div class="contact" id="contacto-matriz">
+                <div>
+                    <span class="mono" style="color:var(--color-accent)">PLAN EXTENDIDO Y DEMO</span>
+                    <h3 style="margin-top:var(--space-xs)">¿Multi-sucursal o reglas a medida?</h3>
+                    <p style="margin-top:var(--space-xs)">Empieza hoy en tus equipos con 14 días gratis. Escríbenos a info@puntocompos.com.</p>
+                </div>
+                <a class="btn" href="mailto:info@puntocompos.com">Solicitar prueba hoy</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="wrap mono" style="color:var(--color-muted);font-size:var(--text-sm)">
+        <span>Compos POS · Semper listo</span>
+        <span>info@puntocompos.com</span>
+    </div>
+</footer>
+
+<script>
+(function () {
+    // Splits de la cuenta: total 475 + 10% propina = 522.50
+    var total = 522.5;
+    var readout = document.getElementById('split-readout');
+    document.querySelectorAll('[data-split]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var n = Number(btn.dataset.split);
+            document.querySelectorAll('[data-split]').forEach(function (b) { b.classList.toggle('on', b === btn); });
+            readout.textContent = n + (n === 1 ? ' persona' : ' personas') + ' · $' + (total / n).toFixed(2) + ' c/u';
+        });
+    });
+
+    // Comanda térmica <-> KDS
+    var routeBtn = document.getElementById('route-btn');
+    var thermal = document.getElementById('view-thermal');
+    var kds = document.getElementById('view-kds');
+    routeBtn.addEventListener('click', function () {
+        var showKds = thermal.hidden;
+        thermal.hidden = showKds;
+        kds.hidden = !showKds;
+        routeBtn.textContent = showKds ? 'Ver en térmica' : 'Ver en KDS';
+    });
+
+    // Retiro de efectivo: selección de monto
+    document.querySelectorAll('#cash-chips button').forEach(function (b) {
+        b.addEventListener('click', function () {
+            document.querySelectorAll('#cash-chips button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        });
+    });
+
+    // Precios mensual / anual
+    var prices = { mes: ['$500', '$1,250'], anio: ['$400', '$1,000'] };
+    document.querySelectorAll('[data-period]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var p = prices[btn.dataset.period];
+            document.querySelectorAll('[data-period]').forEach(function (b) { b.classList.toggle('on', b === btn); });
+            document.getElementById('price-esencial').textContent = p[0];
+            document.getElementById('price-completo').textContent = p[1];
+        });
+    });
+})();
+</script>
+</body>
+</html>

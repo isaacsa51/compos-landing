@@ -1,37 +1,33 @@
 # DESIGN.md - Compos landing
 
-Source of truth for the landing page (`index.html`, `site.css`, `tokens.css`). The brand board (`brand/brand-board.html`) sets the palette and fonts; this file records how the site uses them. If the CSS drifts from this file, this file wins.
+Source of truth for the landing page (`index.html`, `site.css`, `tokens.css`). If the CSS drifts from this file, this file wins.
 
-## Context (from discovery)
+## Context
 
 - Artifact type: marketing/landing page with an embedded product demo (`demo.html`)
-- Positioning: utilitarian, warm (a tool for small food businesses, not enterprise)
-- Audience: owners of cafes, restaurants and dark kitchens in Mexico | Primary action: open the guided demo; secondary: contact form
-- Adjectives: reliable, calm, quick, local, straightforward
-- Visual word translations:
-  - reliable -> one primary colour, real product screens, no decorative effects
-  - calm -> paper ground, generous section gaps, one dark band per page region
-  - quick -> short copy, motion under 300ms except the hero scroll story
-  - local -> Spanish copy, MXN prices, Mexican customers named
-  - straightforward -> plain headlines, visible pricing, ticket-edge device instead of illustrations
-- Aesthetic essence: receipt, counter, ready
-- Single-minded proposition: a point of sale that keeps selling when the internet drops
-- References: admire Square and Toast for showing the real product; avoid generic SaaS hero plus three cards
-- Mode: light with dark bands (hero, contact, recommended plan) | Density: airy (marketing)
-- Constraints: static HTML on Cloudflare Workers, WCAG 2.2 AA, keep the hero scroll effect
+- Positioning: a point of sale that keeps selling when the internet drops; made in Mexico for cafes, restaurants and dark kitchens
+- Audience: owners of food businesses in Mexico | Primary action: open the guided demo; secondary: contact form
+- Adjectives: sharp, reliable, quiet, local
+- Mode: black and white. White ground, black bands (hero, the Compos desk, plans recommendation, contact, footer)
 
 ## Aesthetic
 
-- Direction: bespoke, "ticket on a counter": paper ground, ink type, one indigo
+- Direction: the Dusk layout (product in smoked glass on a dark ground, floating facts around it, white wells for the offers), in black and white with purple for action and cyan for live signals
 - Defining trait: every visual is the real Compos UI; nothing is drawn to stand in for the product
-- Signature move: the hero gallery of real screens that straightens from 75 degrees to flat as you scroll, closed by a receipt zigzag tear into the page
+- Signature move: the Compos screen in glass at the centre of the hero, four facts floating around it, and a highlighted phrase in each section head (the reference's marker)
+- Dusk dials used: product surface = glass; the photograph hour is not used (no licensed photograph of the place); the second signal is cyan, not apricot
+- Brand: the Compos logo and symbol are kept as they are (`brand/`); the palette around them changed
+- Brand: the Compos logo and symbol are kept as they are (`brand/`); the palette around them changed
 
 ## Typography
 
-- Display: Host Grotesk 700 | Google Fonts | OFL
-- Body: DM Sans 400/500/600 | Google Fonts | OFL
-- Mono: none on the landing
-- Scale: ratio 1.25 Major Third, base 16px; display steps are fluid clamps
+- Titles: Host Grotesk 700 | Google Fonts | OFL
+- Text: DM Sans 400/500/600 | Google Fonts | OFL
+- Numbers: JetBrains Mono 500/600 | Google Fonts | OFL. Prices, billing discount, phase counters, the schedule and the FAQ marks use it
+- Scale: base 16px; display steps are fluid clamps
+- Weights: titles 700 only; text 400, 500 for nav and list items, 600 for emphasis
+- Tracking: display -0.02em; body 0
+- Measure: leads capped near 60ch
 
 | step | size | line-height | use |
 |------|------|-------------|-----|
@@ -41,53 +37,47 @@ Source of truth for the landing page (`index.html`, `site.css`, `tokens.css`). T
 | xl | 25px | 1.2 | prices, card titles |
 | lg | 20px | 1.4 | lead, tabs |
 | body | 16px | 1.55 | text |
-| small | 14px | 1.5 | nav links, meta, chips |
-
-- Weights: display 700 only; body 400, 500 for nav and list items, 600 for inline emphasis
-- Tracking: display -0.02em; body 0
-- Measure: leads capped near 60ch
+| small | 14px | 1.5 | nav links, meta, tags |
 
 ## Color
 
-- Strategy: indigo is in the crowded AI band, but it is the logo colour and the client's choice, so it is kept to one hue at one value. Green is reserved for paid and done, never for actions.
-- Distribution: Paper 60 / Ink 22 / Action Indigo 13 / Lavender 3 / Compos Green 2
+- Strategy: purple is the one action colour; cyan marks live lines, focus on black and the logo's motto; black and white carry the rest
+- Distribution: White 55 / Black 25 / Purple 10 / Cyan 5 / Grey 5
 - Palette (role -> value):
-  - bg: #F8F9FF (Paper)
-  - surface: oklch(95.6% 0.009 280) (paper-2), oklch(91.5% 0.014 280) (paper-3)
-  - fg: #0E0E18 (Ink)
-  - muted: oklch(36% 0.012 280) secondary text, oklch(49% 0.012 280) meta
-  - border: oklch(88.5% 0.01 280)
-  - accent: #5537EF (Action Indigo), 6.29:1 on Paper
-  - accent-fg: oklch(99% 0.004 280), 6.61:1 on accent
-  - secondary: #B7BBFF (Lavender), text and focus on dark only
-  - success: #1A7F52 (Compos Green), tint #C8EBD9 (Mint) behind Ink text
-  - error: oklch(52% 0.19 27); on dark oklch(76% 0.13 27)
-- Dark bands: night #0E0E18, night-2 oklch(23.5% 0.01 280), night-3 oklch(29% 0.012 280), ink oklch(96.5% 0.005 280), rule oklch(34% 0.012 280)
+  - bg: #FFFFFF (paper), surfaces #F4F4F5 and #E4E4E7
+  - fg: #0A0A0B (ink); secondary #3F3F46; muted #63636B (5.9:1 on white)
+  - border: #D4D4D8 on white; ink rules on cards
+  - accent (purple): #6D28D9, 7.2:1 with white text; deep #5B21B6 on hover; soft #EDE9FE behind current links
+  - cyan: #22D3EE on black, the motto, focus and the live LAN line; deep #0E7490 where cyan must sit on white
+  - night (black): #0A0A0B, surfaces #151518 and #1F1F24, text #FFFFFF, muted #A1A1AA (7.6:1), rule #2E2E35
+  - lavender #C4B5FD: the light purple for text on black where the accent is too dark
+  - success #15803D; error #B91C1C on white, #F87171 on black
+- No gradients in the palette. The hero's bottom fade runs black to black only.
 
 ## Spacing, radius, shadow
 
 - Spacing base: 8px with 2px and 4px half steps; scale 2, 4, 8, 12, 16, 24, 40, 64, 96, 144
 - Section gaps: 120 / 144 / 176px
-- Radius: 16px cards, 12px inputs and screens, pill for buttons and tags
-- Shadow approach: defined edge (1px rule). The one cast shadow sits on the product shot in the pinned features stack
+- Radius: 16px cards, 12px inputs and screens, pill for buttons and the nav
+- Shadow approach: a 1px ink or rule edge. The one cast shadow sits on the product shot in the pinned features stack
 
 ## Layout and composition
 
 - Grid: 12 columns, 1440px container, 64px gutter, 32px column gap
-- Spacing rhythm: 8 to 16px inside groups, 64 to 96px between blocks, 120px+ between sections
+- Section order: hero (black), offline (grey), features (black), extras (grey), devices (black), plans (grey, with a white well for the recommended plan), contact and FAQ (black), footer (grey)
+- Hero: centred title, one sentence, two actions, then the real screen in glass with four floating chips; the twelve-screen tilt gallery and the page loader are retired
 - Signature layout move: the Funciones section pins the device and swaps screens as the visitor scrolls the list
-- Other moves: sticky heading column beside the offline comparison; bento of unequal tiles for "Y ademas"; ruled five-cell device strip
-- Density: airy | Scanning: Z on the hero, F below
 - Responsive: desktop-first; breakpoints 80rem, 60rem, 40rem
 
 ## Components and states
 
-- Buttons: primary filled Action Indigo, quiet outlined, text links; hover, active, focus-visible, disabled
+- Buttons: primary filled purple; quiet outline ink (white on black); text links; hover, active, focus-visible, disabled
 - Inputs: visible labels above, 48px tall, inline error under the field, the user's input kept
-- Tables: comparison table, text left, Compos column highlighted with an icon and words, not colour alone
-- Tabs: feature tabs keep the same weight when selected; the 2px rule and ink colour mark the selection
+- Tables: comparison table, text left, Compos column on black with an icon and words, not colour alone
+- Tabs: feature tabs; the selected tab takes a purple 2px rule and the title weight
+- Billing: a segmented pill; the selected side is purple
 - Empty, loading, error: page loader waits for fonts and the 12 hero images; form shows a sending state, an error box and a done panel
-- Focus ring: 2px outline, offset 2px; Lavender on dark bands
+- Focus ring: 2px outline, offset 2px; purple on white, cyan on black
 
 ## Motion
 
@@ -95,69 +85,36 @@ Source of truth for the landing page (`index.html`, `site.css`, `tokens.css`). T
 - Easing: out cubic-bezier(0.16, 1, 0.3, 1); in-out cubic-bezier(0.65, 0, 0.35, 1)
 - What animates: transform and opacity only, plus colour on hover
 - Reveal: one 24px rise at 420ms on content blocks, staggered by 60ms, visible without JS
-- Signature motion: the hero gallery tilt and the "Semper listo" / "Siempre listo" slogan swap
-- Reduced motion: reveals, slogan swap and loader pulse switch off; the gallery shows flat
+- Signature motion: the "Semper listo" / "Siempre listo" slogan swap; two floating chips drift; the LAN line moves; the Funciones screens stack when pinned
+- Reduced motion: reveals, slogan swap, the chips' drift and the LAN line switch off
 
 ## Iconography
 
-- Set: Lucide | 24px grid | stroke 1.75 to match DM Sans | round caps and joins
+- Set: Lucide | 24px grid | stroke 1.75 | round caps and joins
 - Icon-only controls carry an aria-label
 
-## Imagery and illustration
+## Imagery
 
-- Mode: real product screenshots (tablet and phone) and the Compos symbol
-- Rules: screens sit in 12px-radius frames with a 1px rule; dark screens on dark bands
-- Avoid: stock photos of people at counters, drawn illustrations, gradient blobs
-- Text over image: none; copy never sits on a screenshot
+- Real product screenshots (tablet and phone) and the Compos symbol
+- Screens sit in 12px-radius frames with a 1px edge; dark screens on black bands
+- Avoid: stock photos, drawn illustrations, gradient blobs
 
 ## Accessibility
 
-- Contrast: AA on every text pair, checked on the brand board
+- Contrast: AA on every text pair; checked values listed above
 - Focus: visible outline on every control, not hidden by the fixed nav
 - Keyboard: tabs, FAQ, slogan toggle and form fully operable
 - Targets: 44px minimum on links and buttons
-- Colour independence: comparison uses icons and words, paid uses a label
+- Colour independence: the comparison uses icons and words; paid uses a label
 - Reduced motion: honoured
 
 ## Tokens (source of truth)
 
-Live in `tokens.css`, plain CSS custom properties.
-
-```css
-:root {
-  --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --display-weight: 700; --tracking-display: -0.02em;
-  --color-paper: #F8F9FF; --color-ink: #0E0E18; --color-accent: #5537EF;
-  --color-lavender: #B7BBFF; --color-success: #1A7F52; --color-mint: #C8EBD9;
-  --radius-card: 16px; --radius-input: 12px; --radius-pill: 999px;
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-}
-```
-
-- Adapter: plain CSS
-
-## Cards and surfaces
-
-- Cards: 1px rule, 16px radius, 40px padding, no shadow | one dark card per group (recommended plan, data promise tile) | no cards inside cards
-
-## Slop audit
-
-- Date: 2026-12-02 | Result: fixed 4 tells
-- Fixed:
-  - display tracking loosened from -0.03em to -0.02em
-  - selected feature tab no longer turns bold, so it does not shift the layout
-  - Lucide stroke set to 1.75 instead of the default 2
-  - reveal shortened from 800ms to 420ms with a 60ms stagger
-- Kept on purpose:
-  - indigo accent: it is the logo colour and the client's choice
-  - frosted fixed nav: it separates the nav from the content scrolling under it
-  - 32px phone-frame radius: it draws a device, not a card
-  - outline focus ring instead of box-shadow: it stays visible in Windows high-contrast mode
-- Rendered check, 1440px and 375px: no console errors, no horizontal scroll, no target under 24px, no text under 12px
+Live in `tokens.css`, plain CSS custom properties. Key names: `--font-display` (Host Grotesk), `--font-body` (DM Sans), `--font-mono` (JetBrains Mono), `--color-paper`, `--color-ink`, `--color-accent` (purple), `--color-cyan`, `--color-night`.
 
 ## Changelog
 
-- 2026-12-07: body font changed from Asta Sans to DM Sans (brand board, tokens, site.css)
-- 2026-12-02: first DESIGN.md. Host Grotesk Bold and Asta Sans, five-colour palette from the brand board, slop audit with 4 fixes
+- 2026-12-17 (second pass): layout rebuilt on Dusk: glass product hero with floating chips, highlighted phrase in each head, white wells for the offers; the tilt gallery and loader removed; the head data script removed (the demo keeps its own)
+- 2026-12-17: full redesign on a black and white base with purple and cyan; JetBrains Mono added for numbers; Host Grotesk titles and DM Sans text kept; content, links, forms and scripts kept as found
+- 2026-12-07: body font changed from Asta Sans to DM Sans
+- 2026-12-02: first DESIGN.md

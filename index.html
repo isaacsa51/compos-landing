@@ -9,7 +9,7 @@
   ~ Unauthorized copying, modification, or distribution of this file,
   ~ via any medium, is strictly prohibited.
   ~
-  ~ Last modified: 2026-11-02
+  ~ Last modified: 2026-12-17
   -->
 
 <!doctype html>
@@ -19,7 +19,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Compos, punto de venta para restaurantes y cafeterías</title>
     <meta name="description" content="Compos es un punto de venta hecho en México para restaurantes y cafeterías: pedidos, cocina, cobro y corte de caja, aunque se caiga el internet.">
-    <meta name="theme-color" content="#7472F6">
+    <meta name="theme-color" content="#0A0A0B">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -85,730 +85,852 @@
       ]
     }
     </script>
-    <link rel="preload" as="image" href="brand/screens/menu.webp" fetchpriority="high">
-    <script>document.documentElement.classList.add('js', 'loading');</script>
-    <link rel="stylesheet" href="site.css">
-    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-    <script>
-        // Fuente única del recorrido: cada pantalla, en el orden en que corre un servicio.
-        (function () {
-          var T = 'ui_kits/pos-tablet/';
-          window.POS_FLOW = [
-            { id:'signin', phase:'Abrir', icon:'key-round', title:'Entra con tu PIN', file:T+'index.html', sub:'Elige tu nombre y escribe 4 dígitos' },
-            { id:'shift', phase:'Abrir', icon:'wallet', title:'Abre el turno', file:T+'Shift Layout.html', sub:'Fondo, retiros, conteo y cierre' },
-            { id:'incoming', phase:'Tomar', icon:'bike', title:'Acepta pedidos a domicilio', file:T+'Incoming Layout.html', sub:'Cola con cuenta regresiva' },
-            { id:'menu', phase:'Tomar', icon:'utensils', title:'Arma una orden', file:T+'Menu Layout.html', sub:'Categorías y opciones del producto' },
-            { id:'orders', phase:'Operar', icon:'layout-grid', title:'Maneja los checks', file:T+'Orders Layout.html', sub:'Abiertas, por cerrar y cerradas' },
-            { id:'kitchen', phase:'Operar', icon:'chef-hat', title:'Manda a cocina', file:T+'Kitchen Layout.html', sub:'Nueva, preparando y lista' },
-            { id:'split', phase:'Cobrar', icon:'split', title:'Divide la cuenta', file:T+'Split Layout.html', sub:'Mueve productos entre cuentas' },
-            { id:'payment', phase:'Cobrar', icon:'credit-card', title:'Cobra', file:T+'Payment Layout.html', sub:'Efectivo, tarjeta, transferencia y vale' },
-            { id:'refund', phase:'Cobrar', icon:'undo-2', title:'Reembolsa con autorización', file:T+'Refund Layout.html', sub:'Productos, motivo y método' },
-            { id:'search', phase:'Operar', icon:'search', title:'Encuentra lo que sea', file:T+'Search Layout.html', sub:'Menú, cuentas y clientes' },
-            // Oculto por ahora: { id:'feedback', phase:'Operar', icon:'bell-ring', title:'Avisos y autorizaciones', file:T+'Feedback Layout.html', sub:'Avisos, confirmaciones y PIN de gerente' },
-            { id:'reports', phase:'Cerrar', icon:'chart-column', title:'Cierra con reportes', file:T+'Reports Layout.html', sub:'Indicadores, canales y plataformas' },
-            { id:'settings', phase:'Cerrar', icon:'settings', title:'Configura el negocio', file:T+'Settings Layout.html', sub:'IVA, plataformas, personal y tema' }
-          ];
-          window.POS_PHASES = [
-            { name:'Abrir', icon:'door-open' }, { name:'Tomar', icon:'clipboard-list' }, { name:'Operar', icon:'flame' },
-            { name:'Cobrar', icon:'receipt' }, { name:'Cerrar', icon:'moon' }
-          ];
-          window.POS_THEMES = [
-            { id:'default', label:'Oscuro', sw:['#111315','#292C2D','#C9CAEF'] },
-            { id:'light', label:'Claro', sw:['#FAFAFA','#FFFFFF','#111315'] },
-            { id:'hc', label:'Alto contraste', sw:['#000000','#1E2021','#9CF2C6'] },
-            { id:'blue', label:'Azul de marca', sw:['#E6ECF5','#FFFFFF','#1F5BD8'] }
-          ];
-          // Scale fixed-size app frames into whatever box they sit in.
-          window.fitFrames = function (root) {
-            (root || document).querySelectorAll('[data-fit]').forEach(function (box) {
-              if (box._fit) return; box._fit = true;
-              var f = box.querySelector('iframe'), wh = box.getAttribute('data-fit').split('x');
-              var w = +wh[0], h = +wh[1];
-              f.style.width = w + 'px'; f.style.height = h + 'px';
-              var go = function () {
-                var s = Math.min(box.clientWidth / w, (box.clientHeight || 1e9) / h);
-                f.style.transform = 'scale(' + s + ')';
-                f.style.left = ((box.clientWidth - w * s) / 2) + 'px';
-                f.style.top = box.hasAttribute('data-fit-top') ? '0px' : ((box.clientHeight - h * s) / 2) + 'px';
-              };
-              new ResizeObserver(go).observe(box); go();
-            });
-          };
-          window.POS_COLORS = [
-            { id:'verde', label:'Verde', hex:'#1E9E5A' }, { id:'rosa', label:'Rosa', hex:'#E0457B' }, { id:'amarillo', label:'Amarillo', hex:'#F2B90C' },
-            { id:'naranja', label:'Naranja', hex:'#F0712C' }, { id:'morado', label:'Morado', hex:'#7B4FE0' }, { id:'turquesa', label:'Turquesa', hex:'#0FA3A3' }
-          ];
-          window.posTheme = function () { var t = 'default'; try { t = localStorage.getItem('compos-theme') || 'default'; } catch (e) {} return t === 'qsr' ? 'default' : t; };
-          window.posSetTheme = function (id) { try { localStorage.setItem('compos-theme', id); } catch (e) {} };
-        })();
-    </script>
+    <script>document.documentElement.classList.add('js');</script>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap");
+:root {
+  --action: #5537EF; --lavender: #B7BBFF; --mint: #C8EBD9; --paper: #F8F9FF; --ink: #0E0E18; --green: #1A7F52;
+  --muted: color-mix(in srgb, var(--ink) 72%, var(--paper));
+  --rule: color-mix(in srgb, var(--ink) 12%, var(--paper));
+  --wash: color-mix(in srgb, var(--lavender) 22%, var(--paper));
+  --card-shadow: 0 0 0 1px var(--rule);
+  --lift: 0 24px 48px -24px rgb(14 14 24 / 0.35);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 450 16px/1.55 "DM Sans", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+section { padding: clamp(64px, 8vw, 112px) 0; }
+.hl { color: var(--action); }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px 48px; align-items: end; margin-bottom: 48px; }
+.sec-head h2 { font-size: clamp(32px, 3vw + 8px, 44px); }
+.sec-head p { color: var(--muted); max-width: 60ch; }
+@media (max-width: 760px) { .sec-head { grid-template-columns: 1fr; } }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--action); color: #FFFFFF; font: 600 15px/1 "DM Sans", sans-serif; text-decoration: none; cursor: pointer; transition: background-color 0.2s ease-out; }
+.btn:hover { background: #4329D9; }
+.btn.quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule); }
+.btn.quiet:hover { background: #FFFFFF; }
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+
+/* Nav */
+.nav { position: sticky; top: 12px; z-index: 50; padding: 0 24px; }
+.nav-pill { max-width: 1132px; margin: 0 auto; display: flex; align-items: center; gap: 24px; min-height: 60px; padding: 0 10px 0 20px; border-radius: 999px; background: rgb(255 255 255 / 0.85); backdrop-filter: blur(14px); box-shadow: var(--card-shadow); }
+.nav-pill img { height: 30px; width: auto; display: block; }
+.nav-links { display: flex; gap: 4px; margin-left: auto; }
+.nav-links a { padding: 8px 12px; border-radius: 999px; color: var(--muted); font-size: 14px; font-weight: 500; text-decoration: none; }
+.nav-links a:hover { background: var(--wash); color: var(--ink); }
+@media (max-width: 860px) { .nav-links { display: none; } }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; padding: calc(88px + 48px) 0 96px; }
+.hero-video { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(12px) saturate(1.05); opacity: 0.3; z-index: 0; pointer-events: none; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, var(--paper) 0%, transparent 30%, transparent 65%, var(--paper) 100%); }
+.hero > .wrap { position: relative; z-index: 1; }
+.split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center; }
+.hero-copy { grid-column: 1 / 6; display: flex; flex-direction: column; gap: 20px; }
+.hero h1 { font-size: clamp(40px, 4vw + 12px, 68px); }
+.lede { font-size: 20px; color: var(--muted); max-width: 44ch; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-art { grid-column: 6 / 13; perspective: 1400px; }
+.tablet { --rx: 0deg; --ry: 0deg; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1); padding: 12px; border-radius: 26px; background: var(--ink); box-shadow: 0 60px 120px -40px rgb(14 14 24 / 0.5); will-change: transform; }
+.tablet img { display: block; width: 100%; height: auto; border-radius: 16px; }
+@media (max-width: 900px) { .hero-copy, .hero-art { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .tablet { transition: none; transform: none; } }
+
+/* Bento */
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; }
+.span-6 { grid-column: span 6; } .span-7 { grid-column: span 7; } .span-5 { grid-column: span 5; } .span-12 { grid-column: span 12; }
+@media (max-width: 900px) { .span-6, .span-7, .span-5 { grid-column: span 12; } }
+.card { background: #FFFFFF; border-radius: 16px; box-shadow: var(--card-shadow); display: flex; flex-direction: column; overflow: hidden; }
+.card .copy { padding: 32px 32px 20px; display: flex; flex-direction: column; gap: 8px; }
+.card h3 { font-size: 22px; }
+.card .copy p { color: var(--muted); font-size: 15px; }
+.stage { position: relative; margin-top: auto; background: var(--wash); min-height: 400px; overflow: hidden; }
+
+/* Recibo térmico */
+.paper { position: absolute; width: 240px; padding: 16px 16px 22px; background: #FFFFFF; color: var(--ink); font: 500 12px/1.5 "JetBrains Mono", ui-monospace, monospace; box-shadow: var(--lift); transform: rotate(var(--rot, 0deg)); }
+.paper::after { content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 0H16L8 8Z' fill='%23FFFFFF'/%3E%3C/svg%3E") repeat-x top left / 16px 8px; }
+.paper .c { text-align: center; }
+.paper .big { font: 700 17px/1.2 "Host Grotesk", sans-serif; letter-spacing: 0.02em; }
+.paper hr { border: 0; border-top: 1px dashed color-mix(in srgb, var(--ink) 40%, #fff); margin: 8px 0; }
+.paper .row { display: flex; justify-content: space-between; gap: 8px; }
+.paper .mod { padding-left: 12px; color: var(--muted); }
+.paper .tot { font-weight: 700; }
+.paper .stamp { display: inline-block; margin-top: 6px; padding: 2px 6px; border: 1.5px solid var(--ink); font-weight: 700; }
+
+/* Card 1: cuenta dividida */
+.split-stage .paper { top: 0; }
+.split-stage .base { left: 50%; margin-left: -120px; top: 56px; --rot: 0deg; z-index: 1; opacity: 0.55; }
+.split-stage .p1 { left: 24px; top: 28px; --rot: -4deg; z-index: 2; }
+.split-stage .p2 { right: 24px; top: 150px; --rot: 3deg; z-index: 3; }
+
+/* Card 2: comandas animadas */
+.stack { position: absolute; inset: 0; overflow: hidden; }
+.stack > * { position: absolute; left: 50%; top: 50%; margin: -110px 0 0 -125px; transform: translateX(var(--x, 0px)) rotate(var(--rot, 0deg)); transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1), opacity 0.6s ease-out; }
+.stack > .enter { animation: drop 0.6s cubic-bezier(0.2, 0, 0, 1) backwards; }
+.stack > .exit { opacity: 0 !important; transition: transform 0.6s cubic-bezier(0.4, 0, 0.6, 1), opacity 0.5s ease-in; }
+@keyframes drop { from { opacity: 0; transform: translateX(calc(var(--x, 0px) - 320px)) rotate(calc(var(--rot, 0deg) - 6deg)); } to { opacity: 1; transform: translateX(var(--x, 0px)) rotate(var(--rot, 0deg)); } }
+.kds { width: 250px; background: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: var(--lift); }
+.kds-h { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #BFDDEA; font: 700 18px/1 "Host Grotesk", sans-serif; }
+.timer { padding: 3px 8px; border-radius: 999px; background: #E0524A; color: #FFFFFF; font: 600 11px/1 "JetBrains Mono", monospace; }
+.kds-i { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 10px 14px; font: 600 16px/1.2 "Host Grotesk", sans-serif; }
+.kds-i .n { display: grid; place-items: center; height: 28px; border: 2px solid var(--ink); border-radius: 6px; font: 600 13px/1 "JetBrains Mono", monospace; }
+.kds-i small { display: block; margin-top: 2px; font: 400 12px/1.4 "DM Sans", sans-serif; color: var(--muted); }
+.kds-b { margin: 10px 14px 14px; padding: 10px; text-align: center; border-radius: 999px; box-shadow: inset 0 0 0 1.5px #9A9AA6; font-weight: 600; font-size: 14px; }
+.toggle-note { font: 500 12px/1 "JetBrains Mono", monospace; color: var(--muted); padding: 14px 32px 0; }
+
+/* Card 3: bitácora */
+.log-card { background: var(--ink); color: var(--paper); }
+.log-card .copy p { color: color-mix(in srgb, var(--paper) 72%, var(--ink)); }
+.log-card h3 { color: #FFFFFF; }
+.log { margin: 0 24px 24px; border-radius: 14px; overflow: hidden; background: #17171F; font-size: 13px; }
+.log-cols { display: grid; grid-template-columns: 110px minmax(0, 1fr) 130px 84px; gap: 14px; align-items: center; }
+.log-head { padding: 12px 18px; background: #22222C; color: #9A9AAA; font: 600 11px/1 "DM Sans", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+.log-row { height: 76px; padding: 0 18px; border-top: 1px solid #2A2A36; animation: rowin 0.5s ease-out both; overflow: hidden; }
+.log-list { height: 304px; overflow: hidden; }
+.log-total { height: 56px; box-sizing: border-box; }
+.log-row .t b { display: block; font: 600 13px/1.2 "JetBrains Mono", monospace; color: #E8E8F0; }
+.log-row .t small { display: block; margin-top: 4px; font-size: 12px; color: #9A9AAA; }
+.log-row .t small.red { color: #F0746B; }
+.ev { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
+.ic { flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: #2A2A36; color: #B4B4C4; }
+.ic svg { width: 18px; height: 18px; }
+.ic.red { background: #3A2324; color: #F0746B; } .ic.green { background: #213328; color: #7BE3A6; } .ic.amber { background: #3A3020; color: #F5B754; }
+.ev > div { min-width: 0; }
+.ev b { display: block; font: 600 15px/1.25 "Host Grotesk", sans-serif; color: #FFFFFF; }
+.ev .cat { display: block; margin-top: 4px; font-size: 12px; color: #9A9AAA; }
+.ev .cat.red { color: #F0746B; } .ev .cat.green { color: #7BE3A6; } .ev .cat.amber { color: #F5B754; }
+.who { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.av { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #BFEBD3; color: #0E0E18; display: grid; place-items: center; font: 600 14px/1 "DM Sans", sans-serif; font-style: normal; }
+.who b { display: block; font-size: 14px; font-weight: 600; color: #FFFFFF; }
+.who span { font-size: 12px; color: #9A9AAA; }
+.log-row .amt { text-align: right; font: 600 14px/1 "JetBrains Mono", monospace; color: #E8E8F0; }
+.amt.green { color: #7BE3A6; } .amt.amber { color: #F5B754; } .amt.red { color: #F08A82; }
+@media (max-width: 760px) { .log-cols { grid-template-columns: 84px minmax(0, 1fr) 76px; } .log-cols .who { display: none; } }
+.amt.ok { color: #7BE3A6; } .amt.warn { color: #F5B754; } .amt.neg { color: #F08A82; }
+.log-total { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 16px; border-top: 1px solid #2A2A36; }
+.log-total span { color: #9A9AAA; font-size: 13px; }
+.log-total b { font: 700 22px/1 "Host Grotesk", sans-serif; }
+@keyframes rowin { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+/* Card 4: inventario */
+.inv { margin: 24px; padding: 20px; border-radius: 12px; background: var(--paper); box-shadow: var(--card-shadow); }
+.inv-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.inv-top b { font: 700 20px/1.1 "Host Grotesk", sans-serif; }
+.inv-top small { display: block; color: var(--muted); font-size: 13px; }
+.qty { min-width: 110px; text-align: right; font: 600 30px/1 "JetBrains Mono", monospace; transition: color 0.3s; }
+.qty.low { color: #C2412D; }
+.bar { height: 8px; margin: 16px 0 8px; border-radius: 8px; background: var(--rule); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 75%; border-radius: 8px; background: var(--action); transition: width 0.6s cubic-bezier(0.2, 0, 0, 1), background-color 0.3s; }
+.bar i.low { background: #C2412D; }
+.status { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--mint); color: var(--ink); font-size: 12px; font-weight: 600; transition: background-color 0.3s; }
+.status.low { background: #FBD5CF; color: #8A1F12; }
+.inv-log { margin-top: 14px; display: grid; gap: 6px; height: 84px; overflow: hidden; align-content: start; font-size: 13px; }
+.inv-log div { display: flex; justify-content: space-between; animation: rowin 0.4s ease-out both; color: var(--muted); }
+.inv-log div b { font-family: "JetBrains Mono", monospace; color: var(--ink); }
+.inv-acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px; }
+.inv-acts span { padding: 7px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule); font-size: 13px; transition: background-color 0.3s, color 0.3s; }
+.inv-acts span.on { background: var(--action); color: #FFFFFF; box-shadow: none; }
+
+/* Funciones extras: fondo negro; la imagen ocupa la mitad derecha sin contenedor y se funde con degradado negro */
+.ex-sec { display: block; padding: 0; background: #000000; color: #FFFFFF; }
+.ex-track { position: relative; }
+.ex-pin { position: relative; height: 100svh; min-height: 640px; overflow: hidden; display: flex; align-items: center; background: #000000; }
+.ex-bg { position: absolute; top: 0; right: 0; bottom: 0; width: 58%; }
+.ex-bg img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% center; opacity: 0; transition: opacity 0.45s ease; }
+.ex-bg img.on { opacity: 1; }
+.ex-bg::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #000000 0%, rgb(0 0 0 / 0.82) 28%, rgb(0 0 0 / 0.35) 70%, rgb(0 0 0 / 0.1) 100%); }
+.drawer { position: relative; z-index: 1; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: clamp(96px, 10vw, 180px); align-items: center; }
+.ex-left { padding-left: 0; }
+.ex-left h2 { color: #FFFFFF; font-size: clamp(32px, 4vw, 50px); line-height: 1.12; margin-bottom: 36px; }
+.ex-left .hl { color: var(--lavender); }
+.tabs { display: flex; flex-direction: column; gap: 12px; max-width: 480px; }
+.tab { padding: 20px 24px; border: 0; border-radius: 14px; background: #FFFFFF; color: var(--ink); font: 600 18px/1.3 "DM Sans", sans-serif; text-align: left; cursor: pointer; transition: background-color 0.25s, color 0.25s; }
+.tab:hover:not(.on) { background: var(--wash); }
+.tab.on { background: #6B1BFF; color: #FFFFFF; }
+.tab:focus-visible { outline: 2px solid var(--lavender); outline-offset: 3px; }
+.panel { position: relative; min-height: 200px; }
+.panel .copy { max-width: 340px; transition: opacity 0.25s ease-out; }
+.panel .copy.swap { opacity: 0; }
+.panel h3 { color: #FFFFFF; font: 600 clamp(26px, 2.6vw, 36px)/1.15 "Host Grotesk", sans-serif; margin-bottom: 16px; }
+.panel p { color: rgb(255 255 255 / 0.92); font-size: 17px; line-height: 1.55; }
+@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+  .ex-track { height: calc(100svh + 3 * 70svh); }
+  .ex-pin { position: sticky; top: 0; }
+}
+@media (max-width: 960px) {
+  .ex-pin { height: auto; min-height: 0; padding: 72px 0; display: block; }
+  .ex-bg { position: absolute; inset: 0; width: auto; }
+  .ex-bg::after { background: rgb(0 0 0 / 0.78); }
+  .drawer { grid-template-columns: 1fr; gap: 32px; }
+  .panel { padding-left: 0; }
+  .panel .copy { max-width: none; }
+}
+
+/* Ganancias: pasos con puntos, como en fu.do */
+.steps { position: relative; margin: 24px 24px 0; height: 390px; }
+.steps .inv { margin: 0; }
+.step { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translateX(18px); transition: opacity 0.4s ease-out, transform 0.5s cubic-bezier(0.2, 0, 0, 1), visibility 0.5s; }
+.step.is-on { opacity: 1; visibility: visible; transform: none; }
+.sum-row { display: flex; justify-content: space-between; padding-bottom: 8px; font: 600 16px/1.2 "Host Grotesk", sans-serif; }
+.sr { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.step.is-on .sr { animation: rowin 0.5s ease-out both; }
+.step.is-on .sr:nth-child(3) { animation-delay: 0.1s; }
+.step.is-on .sr:nth-child(4) { animation-delay: 0.2s; }
+.sr b { font: 500 12px/1 "JetBrains Mono", monospace; color: var(--muted); }
+.sr .num { font: 600 14px/1 "JetBrains Mono", monospace; }
+.sr-total { font-weight: 700; }
+.sr-total .num { color: var(--action); }
+.step-ctl { padding: 16px 24px 24px; display: flex; align-items: center; justify-content: space-between; }
+.arrow { width: 36px; height: 36px; border: 0; border-radius: 999px; background: var(--wash); color: var(--action); font: 600 20px/1 "DM Sans", sans-serif; cursor: pointer; transition: background-color 0.2s; }
+.arrow:hover { background: var(--lavender); }
+.dots { display: flex; gap: 6px; }
+.dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: var(--rule); cursor: pointer; transition: width 0.3s, background-color 0.3s; }
+.dots button.on { width: 24px; background: var(--action); }
+
+/* Extras */
+.placeholder-note { font: 500 12px/1 "JetBrains Mono", monospace; color: var(--muted); }
+.ph { aspect-ratio: 16 / 9; display: grid; place-items: center; margin: 16px 32px 32px; border: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 12px; background: #FFFFFF; color: var(--muted); font: 500 12px/1 "JetBrains Mono", monospace; }
+.extra { background: #FFFFFF; border-radius: 16px; box-shadow: var(--card-shadow); display: flex; flex-direction: column; }
+.extra .copy { padding: 28px 28px 0; display: flex; flex-direction: column; gap: 8px; }
+.extra h3 { font-size: 20px; }
+.extra p { color: var(--muted); font-size: 15px; }
+.extra .ph { margin: 16px 28px 28px; }
+.floor { position: relative; height: 200px; margin: 0; background: radial-gradient(circle, var(--rule) 1px, transparent 1.2px) 0 0 / 22px 22px, var(--paper); }
+.table { position: absolute; display: grid; place-items: center; min-width: 58px; height: 44px; padding: 0 10px; border-radius: 10px; background: #FFFFFF; box-shadow: var(--card-shadow); font: 600 14px/1 "Host Grotesk", sans-serif; }
+.table.busy { background: #FFF2DC; box-shadow: inset 0 0 0 1.5px #E0A03A; }
+.table small { margin-left: 6px; font: 500 10px/1 "JetBrains Mono", monospace; color: var(--muted); }
+.kitchen { position: absolute; right: 12px; bottom: 12px; width: 36px; height: 110px; display: grid; place-items: center; border-radius: 10px; border: 1px dashed var(--muted); color: var(--muted); writing-mode: vertical-rl; transform: rotate(180deg); font-size: 12px; }
+.loyal { max-width: 300px; margin: 0 auto; padding: 16px; border-radius: 14px; background: var(--ink); color: var(--paper); }
+.loyal .hd { display: flex; justify-content: space-between; font: 700 16px/1 "Host Grotesk", sans-serif; }
+.loyal .bar { background: color-mix(in srgb, var(--paper) 20%, var(--ink)); margin: 12px 0 8px; }
+.loyal .bar i { background: var(--lavender); width: 80%; }
+.loyal small { color: color-mix(in srgb, var(--paper) 72%, var(--ink)); font-size: 12px; }
+
+/* Equipos */
+.gear-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+@media (max-width: 900px) { .gear-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .gear-grid { grid-template-columns: 1fr; } }
+.gear-item { padding: 24px; border-radius: 16px; background: #FFFFFF; box-shadow: var(--card-shadow); display: flex; flex-direction: column; gap: 8px; }
+.gear-item b { font: 600 17px/1.3 "Host Grotesk", sans-serif; }
+.gear-item span { font-size: 14px; color: var(--muted); }
+.gear-note { margin-top: 16px; font-size: 12px; color: var(--muted); }
+.gear-phone { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+@media (max-width: 860px) { .gear-phone { grid-template-columns: 1fr; } }
+.gear-phone h3 { font-size: 26px; margin-bottom: 10px; }
+.gear-phone p { color: var(--muted); }
+.phone { width: 300px; margin: 0 auto; padding: 12px; border-radius: 32px; background: var(--ink); box-shadow: 0 60px 100px -40px rgb(14 14 24 / 0.5); }
+.phone .scr { border-radius: 22px; background: #FFFFFF; overflow: hidden; }
+.mod-head { padding: 16px; border-bottom: 1px solid var(--rule); }
+.mod-head b { display: block; margin-top: 6px; font: 700 19px/1.2 "Host Grotesk", sans-serif; }
+.tag { display: inline-block; padding: 3px 9px; border-radius: 8px; background: var(--wash); color: var(--action); font: 600 11px/1.4 "JetBrains Mono", monospace; }
+.opt { display: flex; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--rule); font-size: 14px; }
+.opt span:last-child { font-family: "JetBrains Mono", monospace; color: var(--muted); }
+.phone .add { margin: 16px; padding: 14px; text-align: center; border-radius: 999px; background: var(--action); color: #FFFFFF; font-weight: 600; }
+
+/* Planes */
+.plan-box { padding: 32px; border-radius: 16px; background: #FFFFFF; box-shadow: var(--card-shadow); display: flex; flex-direction: column; gap: 16px; }
+.seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--wash); align-self: flex-start; }
+.seg button { min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 600 14px/1 "DM Sans", sans-serif; cursor: pointer; }
+.seg button.on { background: var(--action); color: #FFFFFF; }
+.price-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; border-top: 1px solid var(--rule); }
+.price-row:first-of-type { border-top: 0; }
+.price-row h3 { font-size: 22px; }
+.price-row p { color: var(--muted); font-size: 15px; }
+.amt { font: 700 44px/1 "Host Grotesk", sans-serif; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+/* Contacto */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: start; }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+.contact-grid h2 { font-size: clamp(32px, 3vw + 8px, 44px); }
+.contact-grid .intro > p { margin-top: 16px; color: var(--muted); }
+.mail { display: block; margin-top: 24px; padding: 18px 22px; border-radius: 16px; background: #FFFFFF; box-shadow: var(--card-shadow); color: var(--ink); text-decoration: none; }
+.mail small { display: block; font-size: 12px; color: var(--muted); }
+.mail b { font-weight: 600; }
+.cform { padding: 32px; border-radius: 16px; background: #FFFFFF; box-shadow: var(--card-shadow); }
+.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 560px) { .fgrid { grid-template-columns: 1fr; } }
+.f { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+.f.full { grid-column: 1 / -1; }
+.f em { color: var(--muted); font-style: normal; }
+.f input, .f select, .f textarea { padding: 12px 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); color: var(--ink); font: inherit; }
+.f textarea { resize: vertical; }
+.f.bad input, .f.bad select, .f.bad textarea { border-color: #C2412D; }
+.hp { position: absolute; left: -9999px; }
+.ferr { margin-top: 16px; color: #C2412D; font-size: 14px; }
+.fsend { margin-top: 16px; }
+.fsend .btn { width: 100%; }
+.fdone { padding: 32px; border-radius: 16px; background: #FFFFFF; box-shadow: inset 0 0 0 1.5px var(--green); }
+.fdone h3 { font-size: 22px; }
+.faq { max-width: 800px; margin: 56px auto 0; }
+.faq h3 { font-size: 22px; margin-bottom: 12px; }
+.faq details { padding: 16px 0; border-top: 1px solid var(--rule); }
+.faq summary { cursor: pointer; font: 600 16px/1.3 "Host Grotesk", sans-serif; }
+.faq details p { margin-top: 8px; font-size: 15px; color: var(--muted); }
+
+footer { padding: 40px 0 64px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--muted); }
+</style>
 </head>
 <body>
-<a class="skip" href="#top">Saltar al contenido</a>
-<div class="loader" id="loader" role="status" aria-live="polite">
-    <img class="lmark" src="brand/compos-symbol.svg" alt="" width="72" height="72">
-    <span class="lbar" aria-hidden="true"><i id="lbar"></i></span>
-    <span class="visually-hidden">Cargando Compos…</span>
-</div>
+
 <header class="nav">
     <div class="nav-pill">
-        <a class="brand" href="#top" aria-label="Compos, inicio"><img class="lk-light" src="brand/compos-lockup.svg" alt="Compos" width="112" height="30"><img class="lk-dark" src="brand/compos-lockup-on-dark.svg" alt="" width="112" height="30"></a>
-        <nav class="links" aria-label="Secciones">
-            <a href="#funciones">Funciones</a>
-            <a href="#equipos">Equipos</a>
-            <a href="#planes">Planes</a>
-            <a href="#contacto">Contacto</a>
+        <a href="#top" aria-label="Compos, inicio"><img src="brand/compos-lockup.svg" alt="Compos" width="473" height="127"></a>
+        <nav class="nav-links" aria-label="Navegación principal">
+            <a href="#funciones-sistema">Funciones del sistema</a>
+            <a href="#funciones-extras">Extras esenciales</a>
+            <a href="#planes-matriz">Planes</a>
         </nav>
-        <a class="btn primary sm" href="demo.html"><i data-lucide="play"></i>Abrir demo</a>
+        <a class="btn" href="#contacto">Empieza hoy</a>
     </div>
 </header>
 
 <main id="top">
-    <section class="hero" aria-labelledby="hero-h">
-        <div class="hero-copy container">
-            <h1 id="hero-h">
-                <span class="l1">Un punto de venta</span>
-                <button class="motto" type="button" aria-label="Semper listo, cambiar a español">
-                    <span class="q" aria-hidden="true">“</span><span class="mw">
-                        <span class="v is-on" lang="es">Semper listo</span>
-                        <span class="v" lang="es" aria-hidden="true">Siempre listo</span>
-                    </span><span class="q" aria-hidden="true">”</span>
-                </button>
-            </h1>
-            <div class="ctas">
-                <a class="btn primary" href="demo.html"><i data-lucide="play"></i>Empezar la demo guiada</a>
-                <a class="btn quiet on-night" href="#contacto"><i data-lucide="mail"></i>Hablar con nosotros</a>
-            </div>
-        </div>
 
-        <div class="hero-track">
-            <div class="hero-stage">
-                <div class="gal" aria-hidden="true">
-                    <div class="gcol">
-                        <img src="brand/screens/incoming.webp" alt="" width="960" height="670" decoding="async">
-                        <img src="brand/screens/orders-claro.webp" alt="" width="960" height="670" decoding="async">
-                        <img src="brand/screens/kitchen.webp" alt="" width="960" height="670" decoding="async">
-                        <img src="brand/screens/shift.webp" alt="" width="960" height="670" decoding="async">
-                    </div>
-                    <div class="gcol mid">
-                        <img src="brand/screens/menu.webp" alt="" width="960" height="670" decoding="async" fetchpriority="high">
-                        <img src="brand/screens/payment-azul.webp" alt="" width="960" height="670" decoding="async">
-                        <img src="brand/screens/split-marca.webp" alt="" width="960" height="670" decoding="async">
-                        <img src="brand/screens/reports-claro.webp" alt="" width="960" height="670" decoding="async">
-                    </div>
-                    <div class="gcol">
-                        <img src="brand/screens/search-contraste.webp" alt="" width="960" height="670" decoding="async">
-                        <img src="brand/screens/settings-claro.webp" alt="" width="960" height="670" decoding="async">
-                        <img src="brand/screens/refund.webp" alt="" width="960" height="670" decoding="async">
-                        <img src="brand/screens/opciones.webp" alt="" width="960" height="670" decoding="async">
-                    </div>
+    <!-- Hero -->
+    <section class="hero" id="hero-matriz">
+        <video class="hero-video" src="brand/hero.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+        <div class="wrap split">
+            <div class="hero-copy">
+                <h1>Abre y vende hoy con los dispositivos que ya tienes.</h1>
+                <p class="lede">El punto de venta que opera sin internet desde el minuto uno, sin rentar hardware propietario ni esperar instalaciones.</p>
+                <div class="actions">
+                    <a class="btn" href="#contacto">Solicitar prueba hoy</a>
+                    <a class="btn quiet" href="#funciones-sistema">Ver funciones</a>
                 </div>
             </div>
-        </div>
-        <div class="hero-tear" aria-hidden="true"></div>
-    </section>
-
-    <section class="map" id="sin-internet" aria-labelledby="offline-h">
-        <div class="container">
-            <div class="head split-head">
-                <h2 id="offline-h">Sin internet, sin pausa</h2>
-                <p class="lead">Compos vive en tus equipos desde el primer día. Para abrir y vender no necesitas conectarte a nada.</p>
-            </div>
-            <figure class="lan">
-                <svg viewBox="0 0 540 330" role="img" aria-labelledby="lan-t lan-d">
-                    <title id="lan-t">Cómo se conecta Compos dentro de tu local</title>
-                    <desc id="lan-d">La caja, la cocina, los teléfonos de los meseros y las impresoras se conectan a la red de tu local. Internet queda aparte y solo se usa para respaldos.</desc>
-                    <g class="lan-cloud"><svg x="246" y="8" width="48" height="48" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><path class="lan-off" d="M270 62V140"/><circle cx="270" cy="100" r="11"/><path class="lan-x" d="M265.5 95.5l9 9m0-9l-9 9"/><text x="290" y="105">Internet: solo para respaldos</text></g>
-                    <path class="lan-link" d="M270 192C270 226 72 218 72 252"/><path class="lan-link" d="M270 192C270 226 204 218 204 252"/><path class="lan-link" d="M270 192C270 226 336 218 336 252"/><path class="lan-link" d="M270 192C270 226 468 218 468 252"/>
-                    <g class="lan-hub"><rect x="170" y="140" width="200" height="52" rx="26"/><svg x="190" y="154" width="24" height="24" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg><text x="222" y="172">Red de tu local</text></g>
-                    <g class="lan-node"><rect x="12" y="252" width="120" height="66" rx="14"/><svg x="60" y="262" width="24" height="24" viewBox="0 0 24 24" class="lan-ic"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01"/></svg><text x="72" y="306">Caja</text></g>
-                    <g class="lan-node"><rect x="144" y="252" width="120" height="66" rx="14"/><svg x="192" y="262" width="24" height="24" viewBox="0 0 24 24" class="lan-ic"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></svg><text x="204" y="306">Cocina</text></g>
-                    <g class="lan-node"><rect x="276" y="252" width="120" height="66" rx="14"/><svg x="324" y="262" width="24" height="24" viewBox="0 0 24 24" class="lan-ic"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg><text x="336" y="306">Meseros</text></g>
-                    <g class="lan-node"><rect x="408" y="252" width="120" height="66" rx="14"/><svg x="456" y="262" width="24" height="24" viewBox="0 0 24 24" class="lan-ic"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><text x="468" y="306">Impresoras</text></g>
-                </svg>
-                <figcaption>Caja, cocina, meseros e impresoras se hablan por el Wi‑Fi de tu local. Internet solo se usa para respaldos y actualizaciones, cuando hay.</figcaption>
-            </figure>
-            <table class="versus">
-                <caption class="visually-hidden">Compos frente a un punto de venta en la nube</caption>
-                <colgroup><col class="c-label"><col class="c-them"><col class="c-us"></colgroup>
-                <thead>
-                    <tr><td></td><th scope="col">Un punto de venta en la nube</th><th scope="col" class="us"><img src="brand/compos-symbol.svg" alt="" width="28" height="28">Compos</th></tr>
-                </thead>
-                <tbody>
-                    <tr><th scope="row">Dónde viven tus ventas</th><td data-label="En la nube">En los servidores del proveedor</td><td class="us" data-label="Compos"><i data-lucide="check"></i>En tus equipos, dentro de tu local</td></tr>
-                    <tr><th scope="row">Para abrir el turno</th><td data-label="En la nube">Necesitas conexión</td><td class="us" data-label="Compos"><i data-lucide="check"></i>Enciendes la tablet y vendes</td></tr>
-                    <tr><th scope="row">Si se cae el internet</th><td data-label="En la nube">La caja se detiene</td><td class="us" data-label="Compos"><i data-lucide="check"></i>Sigues tomando y cobrando</td></tr>
-                    <tr><th scope="row">Caja, cocina y teléfonos</th><td data-label="En la nube">Se hablan a través de internet</td><td class="us" data-label="Compos"><i data-lucide="check"></i>Se conectan por la red de tu local</td></tr>
-                    <tr><th scope="row">Cuando vuelve la conexión</th><td data-label="En la nube">Revisas qué se perdió</td><td class="us" data-label="Compos"><i data-lucide="check"></i>Se pone al día solo, sin pedirle nada al cajero</td></tr>
-                    <tr><th scope="row">Equipo</th><td data-label="En la nube">Te venden o rentan su terminal</td><td class="us" data-label="Compos"><i data-lucide="check"></i>Usas tu tablet y teléfonos Android</td></tr>
-                    <tr><th scope="row">Precio</th><td data-label="En la nube">Base más IVA, y la cocina, las mesas o la facturación se rentan como módulos</td><td class="us" data-label="Compos"><i data-lucide="check"></i>Precio final con IVA incluido y sin módulos obligatorios</td></tr>
-                </tbody>
-            </table>
-            <div class="versus-foot">
-                <p>Tu información es tuya: no depende de la cuenta ni del servidor de nadie.</p>
-                <a class="btn quiet" href="demo.html#menu"><i data-lucide="play"></i>Pruébalo en la demo</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="feats-sec" id="funciones" aria-labelledby="feat-h">
-        <div class="container">
-            <div class="head split-head">
-                <h2 id="feat-h">Todo el servicio, en un solo sistema</h2>
-                <p class="lead">Pensado para el ritmo real de una cocina: muchas manos, poco tiempo y cero margen para errores en la caja.</p>
-            </div>
-            <div class="feats-track">
-            <div class="feats" id="bento">
-                <div class="feat-tabs" role="tablist" aria-label="Funciones" hidden></div>
-                <article class="feat" id="feat-menu" data-tab="Pedidos y cobro">
-                    <figure class="shot"><img src="brand/screens/menu.webp" alt="Menú con categorías y la orden en curso" width="960" height="670" loading="lazy" decoding="async"></figure>
-                    <div class="feat-copy"><h3>Arma la orden y cobra sin vueltas</h3><ul><li>Categorías y opciones por producto</li><li>Divide la cuenta y cobra en efectivo, tarjeta, transferencia o vale</li><li>Terminal Clip integrada, propinas y pagos parciales</li></ul><a class="btn quiet" href="demo.html#menu"><i data-lucide="play"></i>Probar esta pantalla</a></div>
-                </article>
-                <article class="feat" id="feat-kitchen" data-tab="Cocina">
-                    <figure class="shot"><img src="brand/screens/kitchen.webp" alt="Pantalla de cocina con comandas por estado" width="960" height="670" loading="lazy" decoding="async"></figure>
-                    <div class="feat-copy"><h3>Cocina sin papel</h3><ul><li>Comandas, no cuentas: cocina ve solo lo que prepara</li><li>Mantén el control y conoce qué comanda lleva más tiempo</li></ul><a class="btn quiet" href="demo.html#kitchen"><i data-lucide="play"></i>Probar esta pantalla</a></div>
-                </article>
-                <article class="feat" id="feat-shift" data-tab="Caja">
-                    <figure class="shot"><img src="brand/screens/shift.webp" alt="Turno de caja con fondo, retiros y conteo" width="960" height="670" loading="lazy" decoding="async"></figure>
-                    <div class="feat-copy"><h3>La caja cuadra al cerrar</h3><ul><li>Fondo, retiros y conteo en el mismo turno</li><li>Reembolsos y descuentos con PIN de gerente</li><li>Bitácora de cada autorización y cambio</li></ul><a class="btn quiet" href="demo.html#shift"><i data-lucide="play"></i>Probar esta pantalla</a></div>
-                </article>
-                <article class="feat" id="feat-reports" data-tab="Reportes">
-                    <figure class="shot"><img src="brand/screens/reports-claro.webp" alt="Reportes de ventas por canal y por plataforma" width="960" height="670" loading="lazy" decoding="async"></figure>
-                    <div class="feat-copy"><h3>Cierra el día sabiendo cuánto ganaste</h3><ul><li>Ganancia y margen por producto</li><li>Ventas por canal y por plataforma</li><li>Lo más vendido y el volumen por hora</li></ul><a class="btn quiet" href="demo.html#reports"><i data-lucide="play"></i>Probar esta pantalla</a></div>
-                </article>
-            </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="more" id="mas" aria-labelledby="more-h">
-        <div class="container">
-            <div class="head split-head">
-                <h2 id="more-h">Y además</h2>
-                <p class="lead">Lo que rodea al servicio: tu salón, tus clientes, tu cocina y tu información.</p>
-            </div>
-            <div class="more-grid">
-                <article class="more-card">
-                    <i data-lucide="armchair"></i>
-                    <h3>Mesas y reservaciones</h3>
-                    <ul>
-                        <li>Mapa de tu salón que armas tú, mesa por mesa</li>
-                        <li>Une mesas o abre una temporal cuando llega un grupo</li>
-                        <li>Reservaciones en una línea de tiempo con tu horario</li>
-                    </ul>
-                </article>
-                <article class="more-card">
-                    <i data-lucide="wallet-cards"></i>
-                    <h3>Lealtad y cupones en el celular</h3>
-                    <ul>
-                        <li>Tarjeta de sellos en Google Wallet y Apple Wallet</li>
-                        <li>Cupones con QR, vencimiento y compra mínima</li>
-                        <li>La tablet los lee con la cámara, aun sin internet</li>
-                    </ul>
-                </article>
-                <article class="more-card">
-                    <i data-lucide="calculator"></i>
-                    <h3>Inventario con recetas</h3>
-                    <ul>
-                        <li>Ingredientes y preparaciones de la casa</li>
-                        <li>Producción por lotes que descuenta tu inventario</li>
-                        <li>Costo real de cada platillo</li>
-                    </ul>
-                </article>
-                <article class="more-card">
-                    <i data-lucide="shield-check"></i>
-                    <h3>Tus datos, a salvo</h3>
-                    <ul>
-                        <li>Respaldo cada noche, cifrado en la nube</li>
-                        <li>¿Se perdió la tablet? Restauras todo en una nueva</li>
-                        <li>Actualizaciones automáticas</li>
-                    </ul>
-                </article>
-                <article class="more-card more-list">
-                    <h3>También incluye</h3>
-                    <ul class="more-extras">
-                <li><i data-lucide="badge-percent"></i>Promociones con reglas y descuentos</li>
-                <li><i data-lucide="receipt"></i>Ticket con tu logo, impreso o en PDF</li>
-                <li><i data-lucide="user-cog"></i>Roles y permisos a tu medida</li>
-                <li><i data-lucide="search"></i>Búsqueda de menú, cuentas y clientes</li>
-            </ul>
-                </article>
-            </div>
-            <div class="next">
-                <h3 id="next-h">Lo que viene</h3>
-                <div class="next-grid">
-                    <article class="more-card">
-                        <span class="soon"><i data-lucide="calendar-clock"></i>Febrero 2027</span>
-                        <h3>Facturación CFDI 4.0</h3>
-                        <ul>
-                            <li>Factura desde Compos con los datos del ticket</li>
-                            <li>Sin capturar la venta dos veces</li>
-                        </ul>
-                    </article>
-                    <article class="more-card">
-                        <span class="soon"><i data-lucide="hammer"></i>En desarrollo</span>
-                        <h3>Las apps de delivery en la misma cola</h3>
-                        <ul>
-                            <li>Uber Eats, DiDi Food y Rappi junto al mostrador</li>
-                            <li>Acepta o rechaza antes de que termine el tiempo</li>
-                            <li>Pedidos prepagados que no descuadran tu caja</li>
-                        </ul>
-                        <a class="btn quiet" href="demo.html#incoming"><i data-lucide="play"></i>Ver la cola en la demo</a>
-                    </article>
+            <div class="hero-art">
+                <div class="tablet" id="tablet">
+                    <img src="brand/hero-menu.webp" alt="Menú de Compos en una tablet, con productos, la orden en curso y los botones de cobro" width="938" height="680">
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="gear" id="equipos" aria-labelledby="gear-h">
-        <div class="container">
-            <div class="head split-head">
-                <h2 id="gear-h">Funciona con lo que ya tienes</h2>
-                <p class="lead">Sin terminal propietaria ni contrato de equipo: Compos corre en una tablet Android, el teléfono de tus meseros y las impresoras que ya usas.</p>
+    <!-- Funciones del sistema -->
+    <section id="funciones-sistema">
+        <div class="wrap">
+            <div class="sec-head">
+                <h2>Funciones del <span class="hl">sistema</span></h2>
+                <p>Todo lo que ocurre en un turno real, conectado en red local y sin depender de la nube.</p>
             </div>
-            <ul class="gear-list">
-                <li><i data-lucide="monitor-smartphone"></i><b>Tu tablet, celulares o tu PC Windows</b><span>Usa tus dispositivos actuales para tomar pedidos, usar en cocina y cobrar.</span></li>
-                <li><i data-lucide="printer"></i><b>Impresoras térmicas</b><span>Tickets y comandas por Bluetooth, USB o red</span></li>
-                <li><i data-lucide="credit-card"></i><b>Terminales Android</b><span class="has-tip" tabindex="0" aria-describedby="tip-terminales">Terminales de Clip y Mercado Pago que usen Android se conectan automáticamente*<span class="tip" role="tooltip" id="tip-terminales">La función requiere de información extra de la cuenta del dueño y configuración extra ajena al sistema. Los modelos pueden variar en la integración a Compos.</span></span></li>
-                <li><i data-lucide="scan-qr-code"></i><b>Cámara y/o Scanners 2D</b><span>Lee cupones y tarjetas de lealtad con QR</span></li>
-            </ul>
-            <div class="gear-block split mirror">
-            <div class="phones">
-                <div class="pf-scr" data-fit="390x844" data-fit-top><iframe title="Menú en el teléfono, en vivo" data-src="ui_kits/pos-mobile/Menu.html"></iframe></div>
-                <div class="pf-scr" data-fit="390x844" data-fit-top><iframe title="Checks en el teléfono, en vivo" data-src="ui_kits/pos-mobile/Orders.html"></iframe></div>
+
+            <div class="bento">
+
+                <!-- Card 1: cuenta dividida en dos tickets -->
+                <article class="card span-6">
+                    <div class="copy">
+                        <h3>Manejo de pedidos, cobros con splits y propinas</h3>
+                        <p>Divide la cuenta por persona y agrega propina a cada ticket, con pago mixto en efectivo o terminal.</p>
+                    </div>
+                    <div class="stage split-stage" style="min-height:420px">
+                        <div class="paper base">
+                            <div class="c big">CUENTA · MESA A2</div>
+                            <div class="c">#A-0005 · Aquí</div>
+                            <hr>
+                            <div class="row"><span>1 Ensalada caprese</span><span>160.00</span></div>
+                            <div class="row"><span>1 Risotto ai funghi</span><span>315.00</span></div>
+                            <div class="mod">Extra parmesano +25.00</div>
+                            <div class="mod">Agregar pollo +60.00</div>
+                            <hr>
+                            <div class="row tot"><span>TOTAL</span><span>475.00</span></div>
+                        </div>
+                        <div class="paper p1">
+                            <div class="c big">CUENTA 1 DE 2</div>
+                            <div class="c">Persona 1 · Mesa A2</div>
+                            <hr>
+                            <div class="row"><span>Ensalada caprese</span><span>160.00</span></div>
+                            <div class="row"><span>Risotto (mitad)</span><span>157.50</span></div>
+                            <hr>
+                            <div class="row tot"><span>SUBTOTAL</span><span>317.50</span></div>
+                            <div class="c"><span class="stamp">PAGADO · TARJETA</span></div>
+                        </div>
+                        <div class="paper p2">
+                            <div class="c big">CUENTA 2 DE 2</div>
+                            <div class="c">Persona 2 · Mesa A2</div>
+                            <hr>
+                            <div class="row"><span>Risotto (mitad)</span><span>157.50</span></div>
+                            <div class="row"><span>Propina extra</span><span>+20.00</span></div>
+                            <hr>
+                            <div class="row tot"><span>TOTAL</span><span>177.50</span></div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: comandas animadas (térmica y KDS) -->
+                <article class="card span-6">
+                    <div class="copy">
+                        <h3>Comandas KDS o impresora térmica</h3>
+                        <p>Envía por estación a una pantalla KDS táctil o imprime directo en térmica vía red local.</p>
+                    </div>
+                    <div class="stage" style="min-height:420px">
+                        <div class="stack" id="kds-stack" aria-live="off"></div>
+                    </div>
+                </article>
+
+                <!-- Card 3: bitácora animada -->
+                <article class="card log-card span-7">
+                    <div class="copy">
+                        <h3>Cierre de caja, reportes y bitácora de acciones</h3>
+                        <p>Corte ciego por cajero con registro inmutable de cada venta, cancelación, descuento o apertura de cajón.</p>
+                    </div>
+                    <div class="log" aria-live="polite">
+                        <div class="log-head log-cols"><span>Tiempo / hora</span><span>Evento y categoría</span><span>Responsable / estación</span><span style="text-align:right">Monto</span></div>
+                        <div id="log-rows" class="log-list"></div>
+                        <div class="log-total"><span>Ventas netas del turno</span><b id="log-total">$0.00</b></div>
+                    </div>
+                </article>
+
+                <!-- Card 4: inventario animado -->
+                <article class="card span-5">
+                    <div class="copy">
+                        <h3>Ganancias, mermas e inventario</h3>
+                        <p>Cada venta descuenta insumos por receta y te avisa cuando algo está por agotarse.</p>
+                    </div>
+                    <div class="steps">
+                    <div class="step is-on"><div class="inv" aria-live="polite">
+                        <div class="inv-top">
+                            <div><b>Servilleta de tela</b><small>Mínimo 30 pz · Costo $20 / pz</small></div>
+                            <span class="qty" id="inv-qty">60 pz</span>
+                        </div>
+                        <div class="bar"><i id="inv-bar"></i></div>
+                        <span class="status" id="inv-status">Stock óptimo</span>
+                        <div class="inv-log" id="inv-log"></div>
+                        <div class="inv-acts">
+                            <span id="act-r">Reabastecer</span><span id="act-c">Contar</span><span id="act-m">Merma</span>
+                        </div>
+                    </div></div>
+                    <div class="step">
+                        <div class="sum-row"><span>Venta por producto</span><b>Hoy</b></div>
+                        <div class="sr"><span>Ensalada caprese</span><b>42 pz</b><span class="num">$6,720</span></div>
+                        <div class="sr"><span>Risotto ai funghi</span><b>28 pz</b><span class="num">$8,820</span></div>
+                        <div class="sr"><span>Latte vainilla</span><b>64 pz</b><span class="num">$4,480</span></div>
+                    </div>
+                    <div class="step">
+                        <div class="sum-row"><span>Utilidad del día</span><b>64%</b></div>
+                        <div class="sr"><span>Ventas netas</span><b></b><span class="num">$14,280</span></div>
+                        <div class="sr"><span>Costo de venta</span><b></b><span class="num">−$5,140</span></div>
+                        <div class="sr sr-total"><span>Utilidad bruta</span><b></b><span class="num">$9,140</span></div>
+                    </div>
+                    </div>
+                    <div class="step-ctl"><button class="arrow" id="st-prev" type="button" aria-label="Vista anterior">‹</button><div class="dots" role="tablist" aria-label="Vista de ganancias"><button class="on" aria-label="Inventario"></button><button aria-label="Ventas por producto"></button><button aria-label="Utilidad del día"></button></div><button class="arrow" id="st-next" type="button" aria-label="Vista siguiente">›</button></div>
+                </article>
+
             </div>
-                <div class="split-text">
+        </div>
+    </section>
+
+            <!-- Extras -->
+    <section id="funciones-extras" class="ex-sec">
+        <div class="ex-track" id="ex-track">
+            <div class="ex-pin">
+                <div class="ex-bg" aria-hidden="true">
+                    <img src="brand/extras-mesas.jpg" alt="" class="on" loading="lazy" decoding="async">
+                    <img src="brand/extras-placeholder.jpg" alt="" loading="lazy" decoding="async">
+                    <img src="brand/extras-whatsapp.jpg" alt="" loading="lazy" decoding="async">
+                    <img src="brand/extras-factura.jpg" alt="" loading="lazy" decoding="async">
+                </div>
+                <div class="drawer">
+                    <div class="ex-left">
+                        <h2>Funciones extras <span class="hl">que también son esenciales</span></h2>
+                        <div class="tabs" role="tablist" aria-label="Funciones extras esenciales">
+                            <button type="button" role="tab" aria-selected="true" class="tab on" data-extra="0">1. Manejo de mesas y reservaciones</button>
+                            <button type="button" role="tab" aria-selected="false" class="tab" data-extra="1">2. Tarjetas de lealtad digitales</button>
+                            <button type="button" role="tab" aria-selected="false" class="tab" data-extra="2">3. Menú digital con conexión a WhatsApp</button>
+                            <button type="button" role="tab" aria-selected="false" class="tab" data-extra="3">4. Factura con facilidad</button>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="copy" id="extra-copy">
+                            <h3 id="tl-extra-title">Mesas y reservaciones</h3>
+                            <p id="tl-extra-desc">Organiza tu mapa de mesas por zona, registra reservaciones con horario y asigna meseros en segundos sin perder comensales en horas pico.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Equipos -->
+    <section id="equipos">
+        <div class="wrap">
+            <div class="sec-head">
+                <h2>Funciona con <span class="hl">lo que ya tienes</span></h2>
+                <p>Sin terminal propietaria ni contrato de equipo: Compos corre en una tablet Android, el teléfono de tus meseros y las impresoras que ya usas.</p>
+            </div>
+            <div class="gear-grid">
+                <div class="gear-item"><b>Tu tablet, celulares o tu PC Windows</b><span>Usa tus dispositivos actuales para tomar pedidos, usar en cocina y cobrar.</span></div>
+                <div class="gear-item"><b>Impresoras térmicas</b><span>Tickets y comandas por Bluetooth, USB o red.</span></div>
+                <div class="gear-item"><b>Terminales Android</b><span>Terminales de Clip y Mercado Pago que usen Android se conectan automáticamente*</span></div>
+                <div class="gear-item"><b>Cámara y/o Scanners 2D</b><span>Lee cupones y tarjetas de lealtad con QR.</span></div>
+            </div>
+            <p class="gear-note">*La función requiere información extra de la cuenta del dueño y configuración ajena al sistema. Los modelos pueden variar en la integración a Compos.</p>
+            <div class="gear-phone">
+                <div>
                     <h3>La misma app en la bolsa del mandil</h3>
                     <p>Desde tomar la orden en la mesa hasta ver qué falta en cocina: el teléfono hace todo lo que hace la tablet, sin perder ninguna función.</p>
-                    <div class="acts">
-                        <a class="btn primary" href="demo.html#menu-telefono"><i data-lucide="smartphone"></i>Probar en teléfono</a>
-                        <a class="btn quiet" href="ui_kits/pos-mobile/Phone Layouts.html">Todas las pantallas</a>
+                </div>
+                <div class="phone">
+                    <div class="scr">
+                        <div class="mod-head"><span class="tag">Pastas</span><b>Lasaña de la casa</b></div>
+                        <div class="opt"><span>Extra parmesano</span><span>+ $25.00</span></div>
+                        <div class="opt"><span>Agregar pollo</span><span>+ $60.00</span></div>
+                        <div class="opt"><span>Pan de ajo</span><span>+ $35.00</span></div>
+                        <div class="add">Agregar · $240.00</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="plans" id="planes" aria-labelledby="plans-h">
-        <div class="container">
-            <div class="head split-head">
-                <h2 id="plans-h">Un plan para cada cocina</h2>
-                <p class="lead">Empieza con lo esencial, crece a todo el sistema, o pide uno hecho a tu medida.</p>
+    <!-- Planes -->
+    <section id="planes-matriz">
+        <div class="wrap">
+            <div class="sec-head">
+                <h2>Planes <span class="hl">sin plazos forzosos</span></h2>
+                <p>Precios en pesos mexicanos con IVA incluido. Empieza con lo esencial o pasa a todo el sistema cuando lo necesites.</p>
             </div>
-            <div class="plans-note">
-                <p>Precios en pesos mexicanos con IVA incluido y sin módulos obligatorios. Cada pedido del menú digital arriba de los incluidos cuesta $1. Con pago anual, tu primer mes es gratis en cualquier plan. Sin plazo forzoso: <a href="#terminos">ver términos</a>.</p>
-            </div>
-            <fieldset class="billing">
-                <legend class="visually-hidden">Forma de pago</legend>
-                <label><input type="radio" name="bill" value="m" checked><span>Mensual</span></label>
-                <label><input type="radio" name="bill" value="a"><span>Anual <em>−20 % y 1.er mes gratis</em></span></label>
-            </fieldset>
-            <div class="tiers">
-                <article class="tier" aria-labelledby="t-esencial">
-                    <h3 id="t-esencial">Esencial</h3>
-                    <p class="for">Para una cafetería o una dark kitchen pequeña que quiere empezar a vender hoy, sin configurar de más.</p>
-                    <p class="price"><span data-bill="m">$500</span><span data-bill="a">$400</span> <small>MXN al mes</small></p>
-                    <p class="annual"><span data-bill="m">o $400 al mes con pago anual</span><span data-bill="a">$4,800 al año · tu primer mes gratis</span></p>
-                    <ul class="includes">
-                        <li>Cuentas abiertas, por cerrar y cerradas</li>
-                        <li>Comer aquí, para llevar y a domicilio</li>
-                        <li>Inventario con recetas y margen por producto</li>
-                        <li>Descuentos y promociones</li>
-                        <li>Reporte de cierre del día</li>
-                        <li>Tablero con tus ventas</li>
-                        <li>Menú digital con 100 pedidos al mes, para llevar y a domicilio</li>
-                        <li>Pagos en línea y avisos del pedido por WhatsApp</li>
-                        <li>Cupones y tarjeta de lealtad en Wallet</li>
-                    </ul>
-                    <a class="btn quiet" href="#contacto">Prueba 14 días gratis</a>
-                </article>
-                <article class="tier is-rec" aria-labelledby="t-completo">
-                    <div class="tier-top"><h3 id="t-completo">Completo</h3><span class="rec">Recomendado</span></div>
-                    <p class="for">Todo el sistema, para el restaurante con cocina, repartidores y equipo por turnos.</p>
-                    <p class="price"><span data-bill="m">$1,250</span><span data-bill="a">$1,000</span> <small>MXN al mes</small></p>
-                    <p class="annual"><span data-bill="m">o $1,000 al mes con pago anual</span><span data-bill="a">$12,000 al año · tu primer mes gratis</span></p>
-                    <ul class="includes">
-                        <li>Todo lo de Esencial</li>
-                        <li>Menú digital con 400 pedidos al mes y pedido desde la mesa</li>
-                        <li>Pantalla de cocina conectada a la caja</li>
-                        <li>Mapa de mesas y reservaciones</li>
-                        <li>Pedidos de Uber Eats, DiDi Food y Rappi en una cola <span class="soon"><i data-lucide="hammer"></i>En desarrollo</span></li>
-                        <li>Turnos, corte de caja y reportes de cierre</li>
-                        <li>Tus reportes desde fuera del local</li>
-                        <li>Roles por dispositivo para siempre mantener el control en tu negocio</li>
-                    </ul>
-                    <a class="btn primary" href="#contacto">Quiero Completo</a>
-                </article>
-            </div>
-            <article class="extended" aria-labelledby="t-extendido">
-                <div class="ext-intro">
-                    <h3 id="t-extendido">Extendido</h3>
-                    <p class="for">Todo lo de Completo, y Compos se adapta a cómo trabaja tu negocio. Lo diseñamos contigo desde el inicio, por eso se cotiza aparte y cuesta más.</p>
-                    <p class="price">Cotización a tu medida</p>
-                    <a class="btn quiet" href="#contacto">Cuéntanos qué necesitas</a>
+            <div class="plan-box">
+                <div class="seg" role="group" aria-label="Periodo de cobro">
+                    <button type="button" class="on" data-period="mes">Mensual</button>
+                    <button type="button" data-period="anio">Anual (−20%)</button>
                 </div>
-                <ul class="ext-cases">
-                    <li><b>¿Cobras por kilo o por porción?</b><span>La cuenta se arma con peso o fracción, no solo por pieza.</span></li>
-                    <li><b>¿Tu cocina trabaja por estaciones?</b><span>Parrilla, barra y postres ven cada una solo sus comandas.</span></li>
-                    <li><b>¿Las propinas se reparten por turno?</b><span>Compos las calcula al cierre y te da el reparto por persona.</span></li>
-                    <li><b>¿Cada sucursal tiene su menú y sus precios?</b><span>Cada local con el suyo y un reporte que los junta.</span></li>
-                </ul>
-            </article>
+                <div class="price-row">
+                    <div>
+                        <h3>Esencial</h3>
+                        <p>Pedidos, splits, inventario por receta, reportes y Wallet.</p>
+                    </div>
+                    <span class="amt" id="price-esencial">$500</span>
+                </div>
+                <div class="price-row">
+                    <div>
+                        <h3 class="hl">Completo · Recomendado</h3>
+                        <p>Todo Esencial + KDS, impresoras térmicas, mesas, menú WhatsApp y CFDI 4.0.</p>
+                    </div>
+                    <span class="amt hl" id="price-completo">$1,250</span>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section class="contact" id="contacto" aria-labelledby="contact-h">
-        <div class="container">
-            <div class="cta" id="cta">
-                <div class="cta-in">
-                    <div class="intro">
-                        <h2 id="contact-h">¿Quieres Compos en tu negocio?</h2>
-                        <p>Cuéntanos de tu negocio y te ayudamos a seleccionar el plan correcto, amoldado a tus necesidades.</p>
-                        <a class="mail" href="mailto:info@puntocompos.com?subject=Quiero%20Compos%20en%20mi%20negocio">
-                            <span><small>Ventas y soporte · WhatsApp 7 días, 9 a 21 h</small><b>info@puntocompos.com</b></span>
-                            <i data-lucide="mail"></i>
-                        </a>
+    <!-- Contacto -->
+    <section id="contacto">
+        <div class="wrap contact-grid">
+            <div class="intro">
+                <h2>¿Quieres <span class="hl">Compos</span> en tu negocio?</h2>
+                <p>Cuéntanos de tu negocio y te ayudamos a seleccionar el plan correcto, amoldado a tus necesidades.</p>
+                <a class="mail" href="mailto:info@puntocompos.com?subject=Quiero%20Compos%20en%20mi%20negocio">
+                    <small>Ventas y soporte · WhatsApp 7 días, 9 a 21 h</small><b>info@puntocompos.com</b>
+                </a>
+            </div>
+            <div>
+                <form class="cform" id="cform" novalidate>
+                    <div class="fgrid">
+                        <label class="f"><span>Nombre</span><input name="nombre" autocomplete="name" required maxlength="80"></label>
+                        <label class="f"><span>Negocio</span><input name="negocio" autocomplete="organization" required maxlength="100"></label>
+                        <label class="f"><span>Correo</span><input name="correo" type="email" inputmode="email" autocomplete="email" required maxlength="120"></label>
+                        <label class="f"><span>Teléfono o WhatsApp <em>(opcional)</em></span><input name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="30"></label>
+                        <label class="f"><span>Tipo de negocio</span><select name="tipo">
+                            <option>Cafetería</option><option>Restaurante</option><option>Dark kitchen</option><option>Panadería</option><option>Food truck</option><option>Otro</option>
+                        </select></label>
+                        <label class="f"><span>Sucursales</span><select name="sucursales">
+                            <option>1</option><option>2 a 3</option><option>4 o más</option>
+                        </select></label>
+                        <label class="f full"><span>¿Qué necesitas?</span><textarea name="mensaje" rows="4" required maxlength="2000" placeholder="Ej. Tenemos una cafetería con pedidos en Rappi y Uber Eats y queremos dejar de usar dos tablets."></textarea></label>
+                        <label class="hp" aria-hidden="true">No llenar<input name="sitio" tabindex="-1" autocomplete="off"></label>
                     </div>
-                    <form class="cform" id="cform" novalidate>
-                        <div class="fgrid">
-                            <label class="f"><span>Nombre</span><input name="nombre" autocomplete="name" required maxlength="80"></label>
-                            <label class="f"><span>Negocio</span><input name="negocio" autocomplete="organization" required maxlength="100"></label>
-                            <label class="f"><span>Correo</span><input name="correo" type="email" inputmode="email" autocomplete="email" required maxlength="120"></label>
-                            <label class="f"><span>Teléfono o WhatsApp <em>(opcional)</em></span><input name="telefono" type="tel" inputmode="tel" autocomplete="tel" maxlength="30"></label>
-                            <label class="f"><span>Tipo de negocio</span><select name="tipo">
-                                <option>Cafetería</option><option>Restaurante</option><option>Dark kitchen</option><option>Panadería</option><option>Food truck</option><option>Otro</option>
-                            </select></label>
-                            <label class="f"><span>Sucursales</span><select name="sucursales">
-                                <option>1</option><option>2 a 3</option><option>4 o más</option>
-                            </select></label>
-                            <label class="f full"><span>¿Qué necesitas?</span><textarea name="mensaje" rows="4" required maxlength="2000" placeholder="Ej. Tenemos una cafetería con pedidos en Rappi y Uber Eats y queremos dejar de usar dos tablets."></textarea></label>
-                            <label class="hp" aria-hidden="true">No llenar<input name="sitio" tabindex="-1" autocomplete="off"></label>
-                        </div>
-                        <p class="ferr" id="ferr" role="alert" hidden></p>
-                        <div class="fsend">
-                            <button class="btn primary" type="submit" id="fbtn"><i data-lucide="send"></i><span>Enviar mensaje</span></button>
-                        </div>
-                    </form>
-                    <div class="fdone" id="fdone" hidden tabindex="-1">
-                        <h3>¡Gracias! Recibimos tu mensaje</h3>
-                        <p>Te respondemos a <b id="fmail"></b> desde info@puntocompos.com, normalmente el mismo día.</p>
+                    <p class="ferr" id="ferr" role="alert" hidden></p>
+                    <div class="fsend">
+                        <button class="btn" type="submit" id="fbtn"><span>Enviar mensaje</span></button>
                     </div>
-                        <div class="faq" id="preguntas">
-                            <h3>Preguntas frecuentes</h3>
-                            <div class="faq-list">
-                <details>
-                    <summary>¿Compos factura?</summary>
-                    <p>A partir de febrero de 2027. La facturación CFDI 4.0 llega para que factures desde Compos sin capturar los datos dos veces. Mientras tanto, Compos emite tickets no fiscales y, si tu cliente pide factura, la haces en tu sistema de facturación con los datos del ticket.</p>
-                </details>
-                <details>
-                    <summary>¿Qué equipo necesito?</summary>
-                    <p>Una tablet Android. Los meseros pueden usar su teléfono Android con la misma app. Para tickets y comandas, Compos imprime en impresoras térmicas Bluetooth, USB o de red.</p>
-                </details>
-                <details>
-                    <summary>¿Qué pasa si se cae el internet?</summary>
-                    <p>Nada: sigues tomando pedidos, mandando a cocina y cobrando. Caja, cocina y teléfonos se hablan por la red de tu local. Lo que necesita internet, como respaldos y actualizaciones, sale solo cuando vuelve la conexión.</p>
-                </details>
-                <details>
-                    <summary>¿Y si se pierde o se descompone la tablet?</summary>
-                    <p>Cada noche Compos guarda un respaldo cifrado en la nube. En una tablet nueva eliges «Restaurar un respaldo», escribes tu clave y recuperas menú, inventario, ventas y personal.</p>
-                </details>
-                <details>
-                    <summary>¿Puedo cobrar con tarjeta?</summary>
-                    <p>Sí. Compos se conecta con la terminal Clip y manda el monto directo, sin teclearlo dos veces. También registras efectivo, transferencia y vales, y la comisión de la terminal queda en tus reportes.</p>
-                </details>
-                <details>
-                    <summary>¿Ya recibe pedidos de Uber Eats, DiDi Food y Rappi?</summary>
-                    <p>La cola de pedidos ya existe y la integración directa con las plataformas llega próximamente. Te avisamos en cuanto esté lista para tu negocio.</p>
-                </details>
-                <details>
-                    <summary>¿Cómo es el soporte?</summary>
-                    <p>Por WhatsApp los 7 días de la semana, de 9 a 21 h, y por correo en info@puntocompos.com. Está incluido en todos los planes.</p>
-                </details>
-                <details>
-                    <summary>¿Cómo funciona la prueba gratis?</summary>
-                    <p>Usas el plan Esencial completo durante 14 días sin pagar. Al terminar eliges tu plan o lo dejas, sin cargos.</p>
-                </details>
-                <details id="terminos">
-                    <summary>¿Hay plazo forzoso? ¿Cómo cancelo?</summary>
-                    <p>No hay plazo forzoso. El plan mensual se renueva cada mes y el anual cada año. Cancelas cuando quieras con un mensaje a soporte y Compos sigue activo hasta el final del periodo que ya pagaste.</p>
-                </details>
-                <details>
-                    <summary>¿Hay reembolsos?</summary>
-                    <p>El plan mensual no se reembolsa por días sin usar. En el plan anual te devolvemos el pago completo si cancelas en los primeros 30 días; después, sigue activo hasta terminar el año.</p>
-                </details>
-                <details>
-                    <summary>¿Cómo me llegan las actualizaciones?</summary>
-                    <p>Solas. Compos se actualiza con tu licencia y, si algo falla, nos enteramos antes de que tengas que llamarnos.</p>
-                </details>
-                            </div>
-                        </div>
+                </form>
+                <div class="fdone" id="fdone" hidden tabindex="-1">
+                    <h3>¡Gracias! Recibimos tu mensaje</h3>
+                    <p>Te respondemos a <b id="fmail"></b> desde info@puntocompos.com, normalmente el mismo día.</p>
                 </div>
             </div>
+        </div>
+        <div class="wrap faq" id="preguntas">
+            <h3>Preguntas frecuentes</h3>
+            <details>
+                <summary>¿Compos factura?</summary>
+                <p>A partir de febrero de 2027. La facturación CFDI 4.0 llega para que factures desde Compos sin capturar los datos dos veces. Mientras tanto, Compos emite tickets no fiscales y, si tu cliente pide factura, la haces en tu sistema de facturación con los datos del ticket.</p>
+            </details>
+            <details>
+                <summary>¿Qué equipo necesito?</summary>
+                <p>Una tablet Android. Los meseros pueden usar su teléfono Android con la misma app. Para tickets y comandas, Compos imprime en impresoras térmicas Bluetooth, USB o de red.</p>
+            </details>
+            <details>
+                <summary>¿Qué pasa si se cae el internet?</summary>
+                <p>Nada: sigues tomando pedidos, mandando a cocina y cobrando. Caja, cocina y teléfonos se hablan por la red de tu local. Lo que necesita internet, como respaldos y actualizaciones, sale solo cuando vuelve la conexión.</p>
+            </details>
+            <details>
+                <summary>¿Y si se pierde o se descompone la tablet?</summary>
+                <p>Cada noche Compos guarda un respaldo cifrado en la nube. En una tablet nueva eliges «Restaurar un respaldo», escribes tu clave y recuperas menú, inventario, ventas y personal.</p>
+            </details>
+            <details>
+                <summary>¿Puedo cobrar con tarjeta?</summary>
+                <p>Sí. Compos se conecta con la terminal Clip y manda el monto directo, sin teclearlo dos veces. También registras efectivo, transferencia y vales, y la comisión de la terminal queda en tus reportes.</p>
+            </details>
+            <details>
+                <summary>¿Ya recibe pedidos de Uber Eats, DiDi Food y Rappi?</summary>
+                <p>La cola de pedidos ya existe y la integración directa con las plataformas llega próximamente. Te avisamos en cuanto esté lista para tu negocio.</p>
+            </details>
+            <details>
+                <summary>¿Cómo es el soporte?</summary>
+                <p>Por WhatsApp los 7 días de la semana, de 9 a 21 h, y por correo en info@puntocompos.com. Está incluido en todos los planes.</p>
+            </details>
+            <details>
+                <summary>¿Cómo funciona la prueba gratis?</summary>
+                <p>Usas el plan Esencial completo durante 14 días sin pagar. Al terminar eliges tu plan o lo dejas, sin cargos.</p>
+            </details>
+            <details id="terminos">
+                <summary>¿Hay plazo forzoso? ¿Cómo cancelo?</summary>
+                <p>No hay plazo forzoso. El plan mensual se renueva cada mes y el anual cada año. Cancelas cuando quieras con un mensaje a soporte y Compos sigue activo hasta el final del periodo que ya pagaste.</p>
+            </details>
+            <details>
+                <summary>¿Hay reembolsos?</summary>
+                <p>El plan mensual no se reembolsa por días sin usar. En el plan anual te devolvemos el pago completo si cancelas en los primeros 30 días; después, sigue activo hasta terminar el año.</p>
+            </details>
+            <details>
+                <summary>¿Cómo me llegan las actualizaciones?</summary>
+                <p>Solas. Compos se actualiza con tu licencia y, si algo falla, nos enteramos antes de que tengas que llamarnos.</p>
+            </details>
         </div>
     </section>
 </main>
 
-<footer class="foot">
-    <div class="container">
-        <div class="top">
-            <div>
-                <a class="brand" href="#top" aria-label="Compos, inicio"><img src="brand/compos-lockup.svg" alt="Compos" width="112" height="30"></a>
-                <p class="tag">Punto de venta para todo tipo de negocio ajustado a tus necesidades, siempre tuyo y siempre en control.</p>
-            </div>
-            <div>
-                <h2 class="fh">Producto</h2>
-                <nav aria-label="Producto">
-                    <a href="#funciones">Funciones</a>
-                    <a href="#equipos">Equipos</a>
-                    <a href="#planes">Planes</a>
-                    <a href="#preguntas">Preguntas frecuentes</a>
-                    <a href="#terminos">Términos del servicio</a>
-                    <a href="demo.html">Demo guiada</a>
-                </nav>
-            </div>
-            <div>
-                <h2 class="fh">Contacto</h2>
-                <nav aria-label="Contacto">
-                    <a href="mailto:info@puntocompos.com">info@puntocompos.com</a>
-                    <a href="https://puntocompos.com">puntocompos.com</a>
-                </nav>
-            </div>
-        </div>
-        <div class="bottom">
-            <span>© 2026 Compos. Todos los derechos reservados.</span>
-            <span>La demo usa datos de ejemplo.</span>
-        </div>
+<footer>
+    <div class="wrap">
+        <span>Compos POS · Semper listo</span>
+        <span>info@puntocompos.com</span>
     </div>
 </footer>
 
 <script>
-    (function () {
-      var esc = function (s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
-      var ic = function (n) { return '<i data-lucide="' + n + '"></i>'; };
+(function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var rnd = function (a) { return (Math.random() * 2 * a - a).toFixed(1) + 'deg'; };
 
-      // Funciones: el marcado estático trae los seis paneles en orden; con script se vuelven un selector con pestañas.
-      // En pantallas anchas y con movimiento, la sección se fija y el scroll apila las pantallas como hojas sobre un escritorio.
-      (function () {
-        var sec = document.getElementById('funciones'), box = document.getElementById('bento'), track = box.parentElement;
-        var tabs = box.querySelector('.feat-tabs'), panels = [].slice.call(box.querySelectorAll('.feat')), n = panels.length;
-        var figs = panels.map(function (p) { return p.querySelector('.shot'); }), copies = panels.map(function (p) { return p.querySelector('.feat-copy'); });
-        tabs.innerHTML = panels.map(function (p, i) {
-          return '<button type="button" role="tab" id="tab-' + p.id + '" aria-controls="' + p.id + '" aria-selected="' + (i === 0) + '"' + (i ? ' tabindex="-1"' : '') + '>' + esc(p.getAttribute('data-tab')) + '</button>';
-        }).join('');
-        tabs.hidden = false; box.classList.add('is-tabbed'); track.style.setProperty('--n', n);
-        var btns = [].slice.call(tabs.children), cur = 0, scrolly = false, raf = 0;
-        panels.forEach(function (p) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'tab-' + p.id); });
-        var mark = function (k) {
-          cur = k;
-          btns.forEach(function (b, j) { b.setAttribute('aria-selected', j === k); b.tabIndex = j === k ? 0 : -1; });
-          if (scrolly) panels.forEach(function (p, j) { p.inert = j !== k; });
-        };
-        var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
-        // Recorrido del tramo fijo: 0 cuando la sección se fija, 1 cuando se suelta.
-        var span = function () { return track.offsetHeight - box.offsetHeight; };
-        var stuck = function () { return parseFloat(getComputedStyle(box).top) || 0; };
-        var paint = function () {
-          raf = 0; if (!scrolly) return;
-          var p = clamp((stuck() - track.getBoundingClientRect().top) / Math.max(1, span()));
-          // Cada pantalla se detiene un rato: el cambio ocurre en el 60% central de cada tramo.
-          var raw = p * (n - 1), k = Math.min(n - 2, Math.floor(raw)), g = clamp((raw - k - 0.2) / 0.6);
-          var s = k + g * g * (3 - 2 * g);
-          panels.forEach(function (el, i) {
-            var d = i - s, f = figs[i], c = copies[i];
-            if (d > 0) {
-              var e = Math.min(d, 1);
-              f.style.transform = 'translate3d(0,' + (118 * e).toFixed(2) + '%,0)';
-              f.style.opacity = d >= 1 ? 0 : 1; f.style.filter = '';
-            } else {
-              var q = Math.min(-d, 3);
-              f.style.transform = 'translate3d(0,' + (-3 * q).toFixed(2) + '%,0) scale(' + (1 - 0.04 * q).toFixed(4) + ')';
-              f.style.opacity = -d >= 3 ? 0 : 1; f.style.filter = q > 0.01 ? 'brightness(' + (1 - 0.08 * q).toFixed(3) + ') blur(' + (3 * q).toFixed(2) + 'px)' : '';
-            }
-            c.style.opacity = clamp((0.5 - Math.abs(d)) * 4).toFixed(3);
-          });
-          var a = Math.round(s); if (a !== cur) mark(a);
-        };
-        var ask = function () { if (scrolly && !raf) raf = requestAnimationFrame(paint); };
-        var go = function (k) { window.scrollTo({ top: track.getBoundingClientRect().top + window.scrollY - stuck() + span() * k / (n - 1), behavior: 'smooth' }); };
-        var pick = function (k, focus) {
-          mark(k);
-          if (scrolly) go(k); else panels.forEach(function (p, j) { p.hidden = j !== k; });
-          if (focus) btns[k].focus({ preventScroll: scrolly });
-        };
-        var mq = matchMedia('(min-width: 60rem) and (prefers-reduced-motion: no-preference)');
-        var setMode = function () {
-          scrolly = mq.matches;
-          sec.classList.toggle('is-scrolly', scrolly);
-          if (scrolly) { panels.forEach(function (p) { p.hidden = false; }); mark(cur); paint(); return; }
-          figs.concat(copies).forEach(function (el) { el.style.transform = el.style.opacity = el.style.filter = ''; });
-          panels.forEach(function (p, j) { p.inert = false; p.hidden = j !== cur; });
-        };
-        tabs.addEventListener('click', function (e) { var b = e.target.closest('[role="tab"]'); if (b) pick(btns.indexOf(b)); });
-        tabs.addEventListener('keydown', function (e) {
-          var k = btns.indexOf(document.activeElement), d = { ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1 }[e.key];
-          if (k < 0 || !d) return; e.preventDefault(); pick((k + d + n) % n, true);
+    // Tablet: se inclina hacia el cursor
+    var art = document.querySelector('.hero-art'), tablet = document.getElementById('tablet');
+    if (art && tablet && !reduce) {
+        art.addEventListener('mousemove', function (e) {
+            var r = art.getBoundingClientRect();
+            tablet.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 14).toFixed(2) + 'deg');
+            tablet.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - 0.5) * 10).toFixed(2) + 'deg');
         });
-        addEventListener('scroll', ask, { passive:true }); addEventListener('resize', ask);
-        mq.addEventListener ? mq.addEventListener('change', setMode) : mq.addListener(setMode);
-        setMode();
-      })();
+        art.addEventListener('mouseleave', function () { tablet.style.setProperty('--rx', '0deg'); tablet.style.setProperty('--ry', '0deg'); });
+    }
 
-      window.lucide && lucide.createIcons(); window.fitFrames();
-
-      // Contacto: el formulario se envía a /api/contacto (worker.js) y llega a info@puntocompos.com.
-      (function () {
-        var form = document.getElementById('cform'), err = document.getElementById('ferr'), btn = document.getElementById('fbtn'), done = document.getElementById('fdone');
-        var label = btn.querySelector('span');
-        var fail = function (msg, data) {
-          var body = data ? Object.keys(data).filter(function (k) { return k !== 'sitio' && data[k]; }).map(function (k) { return k + ': ' + data[k]; }).join('\n') : '';
-          err.innerHTML = esc(msg) + (data ? ' <a href="mailto:info@puntocompos.com?subject=' + encodeURIComponent('Quiero Compos en ' + (data.negocio || 'mi negocio')) + '&body=' + encodeURIComponent(body) + '">Envíalo por correo</a>.' : '');
-          err.hidden = false;
-        };
-        form.addEventListener('input', function (e) { var f = e.target.closest('.f'); if (f) f.classList.remove('bad'); err.hidden = true; });
-        form.addEventListener('submit', function (e) {
-          e.preventDefault(); err.hidden = true;
-          var bad = [].filter.call(form.querySelectorAll('[required]'), function (el) { return !el.checkValidity() || !el.value.trim(); });
-          form.querySelectorAll('.f').forEach(function (f) { f.classList.remove('bad'); });
-          if (bad.length) { bad.forEach(function (el) { el.closest('.f').classList.add('bad'); }); bad[0].focus(); return fail(bad[0].type === 'email' && bad[0].value ? 'Revisa tu correo, parece incompleto.' : 'Llena los campos marcados.'); }
-          var data = {}; new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
-          btn.disabled = true; btn.setAttribute('aria-busy', 'true'); label.textContent = 'Enviando…';
-          fetch('/api/contacto', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(data) })
-            .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'send'); }); })
-            .then(function () {
-              document.getElementById('fmail').textContent = data.correo;
-              form.hidden = true; done.hidden = false; done.focus();
-            })
-            .catch(function (x) { fail(x && x.message && x.message !== 'send' && x.message.indexOf('fetch') < 0 ? x.message : 'No pudimos enviar tu mensaje.', data); })
-            .then(function () { btn.disabled = false; btn.removeAttribute('aria-busy'); label.textContent = 'Enviar mensaje'; });
+    // Comandas: térmica y KDS entran una tras otra, con rotación
+    var stack = document.getElementById('kds-stack');
+    var comandas = [
+        '<div class="paper"><div class="c big">COMANDA</div><div class="c"><b>Mesa A2 · #A-0005</b></div><div class="c">Estación 1 · 12:41 · Entrante</div><hr><div class="row"><b>1 Ensalada caprese</b></div><div class="row"><b>1 Risotto ai funghi</b></div><div class="mod">+ Extra parmesano</div><div class="mod">+ Agregar pollo</div></div>',
+        '<div class="kds"><div class="kds-h"><span>A2</span><span>#A-0005 <i class="timer">1:08</i></span></div><div class="kds-i"><span class="n">1</span><span>Ensalada caprese</span></div><div class="kds-i"><span class="n">1</span><span>Risotto ai funghi<small>Extra parmesano · Agregar pollo</small></span></div><div class="kds-b">Preparar</div></div>',
+        '<div class="paper"><div class="c big">COMANDA</div><div class="c"><b>Mesa 08 · #A-0007</b></div><div class="c">Estación 2 · 12:44 · Postres</div><hr><div class="row"><b>2 Affogato al caffè</b></div><div class="row"><b>1 Tiramisú</b></div></div>',
+        '<div class="kds"><div class="kds-h"><span>B1</span><span>#A-0008 <i class="timer">0:21</i></span></div><div class="kds-i"><span class="n">1</span><span>Pizza quattro formaggi<small>Individual 30 cm</small></span></div><div class="kds-i"><span class="n">2</span><span>Sprite</span></div><div class="kds-b">Preparar</div></div>'
+    ];
+    var ci = 0, list = [];
+    // Dos lugares a lo ancho: el nuevo entra a la izquierda, el anterior pasa a la derecha y el tercero sale del componente.
+    var SLOT = 140;
+    function layout() {
+        var n = list.length;
+        list.forEach(function (el, i) {
+            var k = n - 1 - i;
+            el.style.setProperty('--x', (k === 0 ? -SLOT : SLOT) + 'px');
+            el.style.opacity = 1;
+            el.style.zIndex = 10 - k;
         });
-      })();
+    }
+    function addComanda() {
+        var wrap = document.createElement('div');
+        wrap.innerHTML = comandas[ci++ % comandas.length];
+        var el = wrap.firstElementChild;
+        el.classList.add('enter');
+        el.style.setProperty('--rot', rnd(2));
+        el.style.setProperty('--x', -SLOT + 'px');
+        stack.appendChild(el);
+        list.push(el);
+        if (list.length > 2) {
+            var old = list.shift();
+            old.classList.add('exit');
+            old.style.setProperty('--x', '460px');
+            setTimeout(function () { old.remove(); }, 650);
+        }
+        layout();
+    }
+    addComanda();
+    if (!reduce) setInterval(addComanda, 2600);
 
-      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var nav = document.querySelector('.nav'), hero = document.querySelector('.hero');
+    // Bitácora: eventos que entran en loop, con total de ventas
+    var rows = document.getElementById('log-rows'), totalEl = document.getElementById('log-total');
+    var events = [
+        { t: '3:19:35 p.m.', hace: 'hace 1h', ev: 'Turno abierto', cat: 'Caja y turnos', who: 'Isaac', amt: 0, cls: 'green', s: '$0.00' },
+        { t: '3:52:58 p.m.', hace: 'hace 43 min', ev: 'Cuenta pagada · A-0005', cat: 'Ventas y cuentas', who: 'Isaac', amt: 475, cls: 'green', s: '+475.00' },
+        { t: '3:55 p.m.', hace: 'hace 40 min', ev: 'Retiro de efectivo', cat: 'Caja · Pago a proveedor', who: 'Isaac', amt: 0, cls: 'amber', s: '−100.00' },
+        { t: '4:02 p.m.', hace: 'hace 33 min', ev: 'Descuento 10% Empleado', cat: 'Autorizado por gerente', who: 'Gerente', amt: 0, cls: 'red', s: '−24.00' },
+        { t: '4:10 p.m.', hace: 'hace 25 min', ev: 'Cuenta pagada · B1', cat: 'Tarjeta Clip', who: 'Mesero #1', amt: 320, cls: 'green', s: '+320.00' },
+        { t: '4:18 p.m.', hace: 'hace 17 min', ev: 'Trabajó sin registrar entrada · Isaac', cat: 'Seguridad y acceso', who: 'Isaac', amt: 0, cls: 'red', s: '—' }
+    ];
+    var ICON = {
+        red: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+        green: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>',
+        amber: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6"/></svg>'
+    };
+    var total = 0, li = 0;
+    function addRow() {
+        var e = events[li++ % events.length];
+        if (li > events.length) { total = 0; rows.innerHTML = ''; li = 1; }
+        total += e.amt;
+        var r = document.createElement('div');
+        r.className = 'log-row log-cols';
+        r.innerHTML = '<div class="t"><b>' + e.t + '</b><small class="' + (e.cls === 'red' ? 'red' : '') + '">' + e.hace + '</small></div>'
+            + '<div class="ev"><i class="ic ' + e.cls + '">' + ICON[e.cls] + '</i><div><b>' + e.ev + '</b><span class="cat ' + e.cls + '">' + e.cat + '</span></div></div>'
+            + '<div class="who"><i class="av">' + e.who.charAt(0) + '</i><div><b>' + e.who + '</b><span>station-1</span></div></div>'
+            + '<span class="amt ' + e.cls + '">' + e.s + '</span>';
+        rows.insertBefore(r, rows.firstChild);
+        while (rows.children.length > 4) rows.removeChild(rows.lastElementChild);
+        totalEl.textContent = '$' + total.toLocaleString('en-US', { minimumFractionDigits: 2 });
+    }
+    addRow();
+    if (!reduce) setInterval(addRow, 2200);
 
-      // «Semper listo»: alterna latín ↔ español solo, y al pasar el cursor, enfocar o tocar.
-      var motto = hero.querySelector('.motto'), vs = motto.querySelectorAll('.v');
-      var mi = 0, hold = false;
-      var show = function (n) {
-        mi = (n + vs.length) % vs.length;
-        vs.forEach(function (v, k) { v.classList.toggle('is-on', k === mi); v.setAttribute('aria-hidden', k === mi ? 'false' : 'true'); });
-        motto.setAttribute('aria-label', vs[mi].textContent + (mi ? ', cambiar al lema' : ', cambiar a español'));
-      };
-      var next = function () { show(mi + 1); };
-      motto.addEventListener('mouseenter', function () { hold = true; next(); });
-      motto.addEventListener('mouseleave', function () { hold = false; });
-      motto.addEventListener('focus', function () { hold = true; next(); });
-      motto.addEventListener('blur', function () { hold = false; });
-      motto.addEventListener('click', next);
-      if (!still) setInterval(function () { if (!hold && !document.hidden) next(); }, 3200);
+    // Inventario: el producto baja con cada venta y se reabastece
+    var MIN = 30, qty = 60;
+    var qEl = document.getElementById('inv-qty'), bar = document.getElementById('inv-bar'), st = document.getElementById('inv-status'), log = document.getElementById('inv-log');
+    var ar = document.getElementById('act-r');
+    var steps = [
+        ['v', 6, 'Venta · Mesa A2'], ['v', 8, 'Venta · Mesa B3'], ['v', 10, 'Venta · Mesa C1'], ['v', 9, 'Venta · Mesa B1'],
+        ['r', 50, 'Reabastecer · compra'], ['v', 7, 'Venta · Mesa 08'], ['v', 12, 'Venta · Mesa A1'], ['v', 6, 'Venta · Mesa 14']
+    ];
+    var si = 0;
+    function render() {
+        qEl.textContent = qty + ' pz';
+        qEl.classList.toggle('low', qty < MIN);
+        bar.style.width = Math.min(100, (qty / 80) * 100) + '%';
+        bar.classList.toggle('low', qty < MIN);
+        st.textContent = qty < MIN ? 'Stock crítico' : 'Stock óptimo';
+        st.classList.toggle('low', qty < MIN);
+    }
+    function addMove(text, sign) {
+        var d = document.createElement('div');
+        d.innerHTML = '<span>' + text + '</span><b>' + sign + '</b>';
+        log.insertBefore(d, log.firstChild);
+        while (log.children.length > 3) log.removeChild(log.lastElementChild);
+    }
+    function step() {
+        var s = steps[si++ % steps.length];
+        if (s[0] === 'v') { qty = Math.max(0, qty - s[1]); addMove(s[2], '−' + s[1] + ' pz'); }
+        else { qty = Math.min(80, qty + s[1]); addMove(s[2], '+' + s[1] + ' pz'); }
+        ar.classList.toggle('on', s[0] === 'r');
+        render();
+    }
+    render();
+    addMove('Inventario inicial', '60 pz');
+    if (!reduce) setInterval(step, 1900);
 
-      // Galería en ángulo: se endereza con el scroll (75° → 0°) y luego se asienta (escala 1.2 → 1 + paralaje por columna).
-      var track = hero.querySelector('.hero-track'), gal = hero.querySelector('.gal'), cols = gal.querySelectorAll('.gcol');
-      var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
-      var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
-      var paint = function () {
-        var r = track.getBoundingClientRect(), span = r.height - innerHeight;
-        var p = clamp(-r.top / (span > 0 ? span : 1));
-        var sm = function (t) { return t * t * (3 - 2 * t); };
-        var a = sm(clamp((p - .02) / .58)), b = ease(clamp((p - .55) / .45));
-        gal.style.transform = 'scale(' + (1.2 - .2 * b).toFixed(4) + ') rotateX(' + (75 * (1 - a)).toFixed(3) + 'deg)';
-        cols.forEach(function (c) {
-          var mid = c.classList.contains('mid');
-          c.style.transform = 'translate3d(0,' + (mid ? 15 - 10 * b : -13 + 15 * b).toFixed(3) + '%,0)';
-        });
-      };
-      var copy = hero.querySelector('.hero-copy');
-      var fadeCopy = function (y) {
-        var f = clamp(y / (copy.offsetHeight * .7));
-        copy.style.opacity = (1 - f).toFixed(3);
-        copy.style.filter = f > 0.01 ? 'blur(' + (f * 8).toFixed(2) + 'px)' : '';
-        copy.style.transform = 'translate3d(0,' + (-f * 40).toFixed(1) + 'px,0)';
-      };
-      var onScroll = function () {
-        var y = window.scrollY;
-        if (!still) fadeCopy(y);
-        nav.classList.toggle('scrolled', y > 8);
-        nav.classList.toggle('on-dark', hero.getBoundingClientRect().bottom > 68);
-        if (!still) paint();
-      };
-      var ticking = false;
-      addEventListener('scroll', function () { if (ticking) return; ticking = true; requestAnimationFrame(function () { ticking = false; onScroll(); }); }, { passive:true });
-      addEventListener('resize', onScroll);
-      onScroll();
-
-      // Pantalla de carga: espera a que las 12 capturas de la galería estén descargadas Y decodificadas (y las fuentes),
-      // pre-pinta la galería en un par de posiciones y entonces muestra el sitio. Tope de 8 s por si la red está lenta.
-      (function () {
-        var root = document.documentElement, loader = document.getElementById('loader'), bar = document.getElementById('lbar');
-        var imgs = [].slice.call(gal.querySelectorAll('img')), n = imgs.length + 1, got = 0, shown = false;
-        var tick = function () { got++; bar.style.transform = 'scaleX(' + Math.min(1, got / n).toFixed(3) + ')'; };
-        var ready = function (img) {
-          var loaded = img.complete && img.naturalWidth ? Promise.resolve() : new Promise(function (ok) { img.addEventListener('load', ok, { once:true }); img.addEventListener('error', ok, { once:true }); });
-          return loaded.then(function () { return img.decode ? img.decode().catch(function () {}) : null; }).then(tick);
-        };
-        var frame = function () { return new Promise(function (ok) { requestAnimationFrame(function () { requestAnimationFrame(ok); }); }); };
-        var show = function () {
-          if (shown) return; shown = true;
-          root.classList.remove('loading'); loader.classList.add('done'); onScroll();
-          setTimeout(function () { loader.remove(); }, 600);
-          loadFrames();
-        };
-        // Pantallas en vivo: se cargan de una en una cuando el navegador está libre, no a media animación de scroll.
-        // Si el usuario se acerca a una antes de su turno, esa se adelanta.
-        var loadFrames = function () {
-          var q = [].slice.call(document.querySelectorAll('iframe[data-src]')), busy = false;
-          var start = function (f) {
-            var i = q.indexOf(f); if (i < 0) return; q.splice(i, 1); busy = true;
-            var fin = false, next = function () { if (fin) return; fin = true; busy = false; pump(); };
-            f.addEventListener('load', function () { setTimeout(next, 150); }, { once:true }); setTimeout(next, 4000);
-            f.src = f.getAttribute('data-src'); f.removeAttribute('data-src');
-          };
-          var idle = window.requestIdleCallback || function (cb) { return setTimeout(cb, 300); };
-          var pump = function () { if (!busy && q.length) idle(function () { if (!busy && q.length) start(q[0]); }, { timeout:2500 }); };
-          if ('IntersectionObserver' in window) {
-            var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); if (!busy) start(e.target); } }); }, { rootMargin:'400px 0px' });
-            q.forEach(function (f) { io.observe(f); });
-          }
-          pump();
-        };
-        Promise.all(imgs.map(ready).concat([(document.fonts ? document.fonts.ready : Promise.resolve()).then(tick)]))
-          .then(function () {
-            if (still) return;
-            // Calienta la GPU: dibuja la galería inclinada y derecha una vez antes de que el usuario haga scroll.
-            gal.style.transform = 'scale(1) rotateX(0deg)'; return frame();
-          })
-          .then(function () { onScroll(); return frame(); })
-          .then(show, show);
-        setTimeout(show, 8000);
-      })();
-
-      // Aparición al hacer scroll, una vez por elemento. Sin script o con movimiento reducido todo se ve desde el inicio.
-      if (still || !('IntersectionObserver' in window)) return;
-      var rio = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); rio.unobserve(e.target); } });
-      }, { rootMargin:'0px 0px -10% 0px' });
-      ['main .head > *', '.versus tbody tr', '.versus-foot', '.split > *', '.more-card', '.gear-block', '.tier', '.extended', '.cta-in > *', '.foot .top > div'].forEach(function (sel) {
-        document.querySelectorAll(sel).forEach(function (el) {
-          var i = Array.prototype.indexOf.call(el.parentNode.children, el);
-          el.style.setProperty('--i', Math.min(i, 6));
-          el.setAttribute('data-reveal', ''); rio.observe(el);
-        });
-      });
-    })();
+    // Ganancias: pasos que avanzan solos (inventario, ventas, utilidad)
+    var stepEls = document.querySelectorAll('.step'), dotEls = document.querySelectorAll('.dots button'), cur = 0;
+    function show(n) {
+        cur = n;
+        stepEls.forEach(function (s, i) { s.classList.toggle('is-on', i === n); });
+        dotEls.forEach(function (d, i) { d.classList.toggle('on', i === n); });
+    }
+    dotEls.forEach(function (d, i) { d.addEventListener('click', function () { show(i); }); });
+    document.getElementById('st-prev').addEventListener('click', function () { show((cur - 1 + stepEls.length) % stepEls.length); });
+    document.getElementById('st-next').addEventListener('click', function () { show((cur + 1) % stepEls.length); });
+    if (!reduce) setInterval(function () { show((cur + 1) % stepEls.length); }, 5000);
+})();
 </script>
 <script>
-// Marca en la navegación la sección que está en pantalla.
 (function () {
-    var links = [].slice.call(document.querySelectorAll('.nav .links a[href^="#"]'));
-    var byId = {}; links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
-    var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-            if (!e.isIntersecting) return;
-            links.forEach(function (a) { a.removeAttribute('aria-current'); });
-            byId[e.target.id].setAttribute('aria-current', 'true');
+    // Planes: mensual / anual
+    var prices = { mes: ['$500', '$1,250'], anio: ['$400', '$1,000'] };
+    document.querySelectorAll('[data-period]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var p = prices[btn.dataset.period];
+            document.querySelectorAll('[data-period]').forEach(function (b) { b.classList.toggle('on', b === btn); });
+            document.getElementById('price-esencial').textContent = p[0];
+            document.getElementById('price-completo').textContent = p[1];
         });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    });
+
+    // Contacto: el formulario se envía a /api/contacto (worker.js) y llega a info@puntocompos.com.
+    var form = document.getElementById('cform'), err = document.getElementById('ferr'), btn = document.getElementById('fbtn'), done = document.getElementById('fdone');
+    var label = btn.querySelector('span');
+    form.addEventListener('input', function (e) { var f = e.target.closest('.f'); if (f) f.classList.remove('bad'); err.hidden = true; });
+    form.addEventListener('submit', function (e) {
+        e.preventDefault(); err.hidden = true;
+        var bad = [].filter.call(form.querySelectorAll('[required]'), function (el) { return !el.checkValidity() || !el.value.trim(); });
+        form.querySelectorAll('.f').forEach(function (f) { f.classList.remove('bad'); });
+        if (bad.length) { bad.forEach(function (el) { el.closest('.f').classList.add('bad'); }); bad[0].focus(); err.textContent = 'Llena los campos marcados.'; err.hidden = false; return; }
+        var data = {}; new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
+        btn.disabled = true; btn.setAttribute('aria-busy', 'true'); label.textContent = 'Enviando…';
+        fetch('/api/contacto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+            .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(); }); })
+            .then(function () { document.getElementById('fmail').textContent = data.correo; form.hidden = true; done.hidden = false; done.focus(); })
+            .catch(function () { err.textContent = 'No pudimos enviar tu mensaje. Escríbenos a info@puntocompos.com.'; err.hidden = false; })
+            .then(function () { btn.disabled = false; btn.removeAttribute('aria-busy'); label.textContent = 'Enviar mensaje'; });
+    });
+})();
+</script>
+<script>
+(function () {
+    // Funciones extras: en pantallas anchas con movimiento, la sección se queda fija y el scroll cambia pestaña y texto.
+    var extras = [
+        { title: 'Mesas y reservaciones', desc: 'Organiza tu mapa de mesas por zona, registra reservaciones con horario y asigna meseros en segundos sin perder comensales en horas pico.' },
+        { title: 'Fidelidad sin apps', desc: 'Genera tarjetas digitales con QR que tus clientes guardan directo en Apple Wallet o Google Wallet para acumular sellos y recompensas.' },
+        { title: 'Pedidos directos', desc: 'Comparte tu catálogo QR y recibe pedidos estructurados directamente en tu WhatsApp para recoger en tienda o enviar a domicilio.' },
+        { title: 'Facturación CFDI 4.0', desc: 'Emite facturas CFDI 4.0 desde el ticket de compra o directamente en caja con tus datos fiscales precargados.' }
+    ];
+    var n = extras.length;
+    var track = document.getElementById('ex-track'), pin = track.querySelector('.ex-pin');
+    var tabs = [].slice.call(document.querySelectorAll('.tab'));
+    var bgs = [].slice.call(pin.querySelectorAll('.ex-bg img'));
+    var copy = document.getElementById('extra-copy');
+    var title = document.getElementById('tl-extra-title'), desc = document.getElementById('tl-extra-desc');
+    var cur = -1, timer = 0;
+    var mq = window.matchMedia('(min-width: 960px) and (prefers-reduced-motion: no-preference)');
+
+    // Cambia pestaña activa, imagen de fondo y texto (fade corto)
+    function show(k) {
+        if (k === cur) return;
+        cur = k;
+        tabs.forEach(function (b, j) { b.classList.toggle('on', j === k); b.setAttribute('aria-selected', j === k ? 'true' : 'false'); });
+        bgs.forEach(function (img, j) { img.classList.toggle('on', j === k); });
+        copy.classList.add('swap');
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+            title.textContent = extras[k].title; desc.textContent = extras[k].desc;
+            copy.classList.remove('swap');
+        }, 220);
+    }
+
+    // Progreso del tramo fijo: 0 al entrar, 1 al soltar
+    var span = function () { return track.offsetHeight - pin.offsetHeight; };
+    var paint = function () {
+        if (!mq.matches) return;
+        var p = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / Math.max(1, span())));
+        show(Math.round(p * (n - 1)));
+    };
+    window.addEventListener('scroll', paint, { passive: true });
+    window.addEventListener('resize', paint);
+
+    tabs.forEach(function (btn, k) {
+        btn.addEventListener('click', function () {
+            if (mq.matches) {
+                window.scrollTo({ top: track.getBoundingClientRect().top + window.scrollY + span() * k / (n - 1), behavior: 'smooth' });
+            } else {
+                show(k);
+            }
+        });
+    });
+
+    show(0);
+    paint();
 })();
 </script>
 </body>
