@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="es" class="[color-scheme:dark]">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Página no encontrada — Compos</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="grid min-h-screen place-items-center bg-[#111315] bg-[radial-gradient(60%_46%_at_50%_0%,rgba(116,114,246,0.36),transparent_70%)] px-4 py-6 text-center text-[#F3F4F5]">
+    <main class="flex max-w-[460px] flex-col items-center gap-[18px]">
+      <img src="/brand/compos-symbol.svg" alt="" width="64" height="64" class="h-16 w-16" />
+      <span class="font-mono text-sm tracking-[0.08em] text-[#B9B8FC]">ERROR 404</span>
+      <h1 class="text-[clamp(28px,6vw,40px)] leading-[1.1] tracking-[-0.02em]">
+        Esta página no existe
+      </h1>
+      <p class="text-base leading-[1.55] text-[#ABABAB]">
+        Puede que el enlace esté mal escrito o que la página se haya movido. Lo demás sigue «semper listo».
+      </p>
+      <nav class="mt-2 flex flex-wrap justify-center gap-3">
+        <a
+          href="/"
+          class="inline-flex h-12 items-center rounded-full border border-[#7472F6] bg-[#7472F6] px-[22px] text-[15px] font-semibold text-white no-underline transition hover:brightness-110"
+        >
+          Ir al inicio
+        </a>
+        <a
+          href="/demo"
+          class="inline-flex h-12 items-center rounded-full border border-white/30 px-[22px] text-[15px] font-semibold text-white no-underline transition hover:brightness-110"
+        >
+          Probar la demo
+        </a>
+      </nav>
+    </main>
+  </body>
+</html>

@@ -4,7 +4,7 @@
   // worker.js atiende /api/contacto; todo lo demás se sirve como archivo estático.
   "main": "worker.js",
   "assets": {
-    "directory": "./",
+    "directory": "./dist",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",

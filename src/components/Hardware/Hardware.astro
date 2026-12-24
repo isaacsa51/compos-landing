@@ -1,0 +1,46 @@
+---
+const GEAR = [
+  {
+    title: 'Tu tablet, celulares o tu PC Windows',
+    desc: 'Usa tus dispositivos actuales para tomar pedidos, usar en cocina y cobrar.',
+  },
+  {
+    title: 'Impresoras térmicas',
+    desc: 'Tickets y comandas por Bluetooth, USB o red.',
+  },
+  {
+    title: 'Terminales Android',
+    desc: 'Terminales de Clip y Mercado Pago que usen Android se conectan automáticamente*',
+  },
+  {
+    title: 'Cámara y/o Scanners 2D',
+    desc: 'Lee cupones y tarjetas de lealtad con QR.',
+  },
+];
+---
+
+<section id="equipos" class="bg-wash py-[clamp(64px,8vw,112px)]">
+  <div class="mx-auto max-w-[1180px] px-6">
+    <div class="mb-12 grid grid-cols-1 gap-3.5">
+      <h2 class="text-[clamp(32px,3vw+8px,44px)]">
+        Funciona con <span class="text-action">lo que ya tienes</span>
+      </h2>
+      <p class="max-w-[60ch] text-muted">
+        Sin terminal propietaria ni contrato de equipo: Compos corre en una tablet Android, el teléfono de tus meseros y las impresoras que ya usas.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {GEAR.map((item) => (
+        <div class="flex flex-col gap-2 rounded-2xl bg-white p-6 shadow-card">
+          <b class="font-display text-[17px] font-semibold leading-[1.3]">{item.title}</b>
+          <span class="text-sm text-muted">{item.desc}</span>
+        </div>
+      ))}
+    </div>
+
+    <p class="mt-4 text-xs text-muted">
+      *La función requiere información extra de la cuenta del dueño y configuración ajena al sistema. Los modelos pueden variar en la integración a Compos.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+---
+import { TicketView } from '../TicketView/TicketView';
+---
+
+<article class="col-span-12 flex flex-col overflow-hidden rounded-2xl bg-white shadow-card lg:col-span-6">
+  <div class="flex flex-col gap-2 px-8 pt-8 pb-5">
+    <h3 class="text-[22px]">Manejo de pedidos, cobros con splits y propinas</h3>
+    <p class="text-[15px] text-muted">
+      Divide la cuenta por persona y agrega propina a cada ticket, con pago mixto en efectivo o terminal.
+    </p>
+  </div>
+
+  <div class="relative mt-auto min-h-[420px] overflow-hidden bg-wash">
+    <TicketView
+      title="CUENTA · MESA A2"
+      subtitles={['#A-0005 · Aquí']}
+      items={[
+        { label: '1 Ensalada caprese', price: '160.00' },
+        {
+          label: '1 Risotto ai funghi',
+          price: '315.00',
+          mods: ['Extra parmesano +25.00', 'Agregar pollo +60.00'],
+        },
+      ]}
+      total={{ label: 'TOTAL', value: '475.00' }}
+      className="!absolute left-1/2 top-14 z-[1] -ml-[120px] opacity-55"
+    />
+
+    <TicketView
+      title="CUENTA 1 DE 2"
+      subtitles={['Persona 1 · Mesa A2']}
+      items={[
+        { label: 'Ensalada caprese', price: '160.00' },
+        { label: 'Risotto (mitad)', price: '157.50' },
+      ]}
+      total={{ label: 'SUBTOTAL', value: '317.50' }}
+      stamp="PAGADO · TARJETA"
+      className="!absolute left-6 top-7 z-[2] -rotate-4"
+    />
+
+    <TicketView
+      title="CUENTA 2 DE 2"
+      subtitles={['Persona 2 · Mesa A2']}
+      items={[
+        { label: 'Risotto (mitad)', price: '157.50' },
+        { label: 'Propina extra', price: '+20.00' },
+      ]}
+      total={{ label: 'TOTAL', value: '177.50' }}
+      className="!absolute right-6 top-[150px] z-[3] rotate-3"
+    />
+  </div>
+</article>

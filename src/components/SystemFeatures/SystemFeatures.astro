@@ -1,0 +1,26 @@
+---
+import SplitBillCard from '../SplitBillCard/SplitBillCard.astro';
+import { KdsStackCard } from '../KdsStackCard/KdsStackCard';
+import { AuditLogCard } from '../AuditLogCard/AuditLogCard';
+import { InventoryProfitCard } from '../InventoryProfitCard/InventoryProfitCard';
+---
+
+<section id="funciones-sistema" class="bg-white py-[clamp(64px,8vw,112px)]">
+  <div class="mx-auto max-w-[1180px] px-6">
+    <div class="mb-12 grid grid-cols-1 items-end gap-x-12 gap-y-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+      <h2 class="text-[clamp(32px,3vw+8px,44px)]">
+        Funciones del <span class="text-action">sistema</span>
+      </h2>
+      <p class="max-w-[60ch] text-muted">
+        Todo lo que ocurre en un turno real, conectado en red local y sin depender de la nube.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-12 gap-6">
+      <SplitBillCard />
+      <KdsStackCard client:visible />
+      <AuditLogCard client:visible />
+      <InventoryProfitCard client:visible />
+    </div>
+  </div>
+</section>

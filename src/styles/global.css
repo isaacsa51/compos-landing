@@ -1,0 +1,127 @@
+@import url("https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-action: #5537EF;
+  --color-action-hover: #4329D9;
+  --color-lavender: #B7BBFF;
+  --color-mint: #C8EBD9;
+  --color-paper: #F8F9FF;
+  --color-ink: #0E0E18;
+  --color-green: #1A7F52;
+  --color-muted: color-mix(in srgb, #0E0E18 72%, #F8F9FF);
+  --color-rule: color-mix(in srgb, #0E0E18 12%, #F8F9FF);
+  --color-wash: color-mix(in srgb, #B7BBFF 22%, #F8F9FF);
+
+  --shadow-card: 0 0 0 1px color-mix(in srgb, #0E0E18 12%, #F8F9FF);
+  --shadow-lift: 0 24px 48px -24px rgb(14 14 24 / 0.35);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 450;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--color-action);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes rowin {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kds-drop {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--x, 0px) - 320px)) rotate(calc(var(--rot, 0deg) - 6deg));
+  }
+  to {
+    opacity: 1;
+    transform: translateX(var(--x, 0px)) rotate(var(--rot, 0deg));
+  }
+}
+
+.animate-rowin {
+  animation: rowin 0.5s ease-out both;
+}
+
+.animate-rowin-fast {
+  animation: rowin 0.4s ease-out both;
+}
+
+.receipt-edge::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 0H16L8 8Z' fill='%23FFFFFF'/%3E%3C/svg%3E")
+    repeat-x top left / 16px 8px;
+}
+
+.kds-card-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -110px 0 0 -125px;
+  transform: translateX(var(--x, 0px)) rotate(var(--rot, 0deg));
+  transition: transform 0.6s cubic-bezier(0.2, 0, 0, 1), opacity 0.6s ease-out;
+}
+
+.kds-card-slot.is-enter {
+  animation: kds-drop 0.6s cubic-bezier(0.2, 0, 0, 1) backwards;
+}
+
+.kds-card-slot.is-exit {
+  opacity: 0 !important;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.6, 1), opacity 0.5s ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-rowin,
+  .animate-rowin-fast,
+  .kds-card-slot.is-enter {
+    animation: none;
+  }
+}

@@ -1,0 +1,138 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Compos, punto de venta para restaurantes y cafeterías',
+  description = 'Compos es un punto de venta hecho en México para restaurantes y cafeterías: pedidos, cocina, cobro y corte de caja, aunque se caiga el internet.',
+} = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://puntocompos.com/#org',
+      name: 'Compos',
+      url: 'https://puntocompos.com/',
+      logo: 'https://puntocompos.com/icon-512.png',
+      email: 'info@puntocompos.com',
+      slogan: 'Semper listo',
+      address: { '@type': 'PostalAddress', addressCountry: 'MX' },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        email: 'info@puntocompos.com',
+        areaServed: 'MX',
+        availableLanguage: ['es'],
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://puntocompos.com/#web',
+      url: 'https://puntocompos.com/',
+      name: 'Compos',
+      inLanguage: 'es-MX',
+      publisher: { '@id': 'https://puntocompos.com/#org' },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://puntocompos.com/#app',
+      name: 'Compos',
+      applicationCategory: 'BusinessApplication',
+      applicationSubCategory: 'Punto de venta para restaurantes y cafeterías',
+      operatingSystem: 'Android',
+      inLanguage: 'es-MX',
+      url: 'https://puntocompos.com/',
+      description:
+        'Punto de venta hecho en México para restaurantes y cafeterías: pedidos de mostrador y de menú digital en una sola cola, cocina, cobro y corte de caja, aunque se caiga el internet.',
+      screenshot: 'https://puntocompos.com/brand/screens/thumbs/menu.webp',
+      featureList: [
+        'Funciona sin internet',
+        'Sincronización por la red local (LAN)',
+        'Sin hardware propio: usa tu tablet o teléfono Android',
+        'Menú digital con pagos en línea y avisos por WhatsApp',
+        'Cola de pedidos a domicilio (integración con Uber Eats, DiDi Food y Rappi próximamente)',
+        'Pantalla de cocina',
+        'Mapa de mesas y reservaciones',
+        'Cupones y tarjeta de lealtad en Google Wallet y Apple Wallet',
+        'Inventario con recetas, costo y margen por producto',
+        'Respaldo cifrado en la nube',
+        'Cobro con terminal Clip',
+        'Bitácora de auditoría',
+        'Cobro en efectivo, tarjeta, transferencia y vale',
+        'Corte de caja por turno',
+        'Reembolsos y descuentos con PIN de gerente',
+        'Reportes por canal y por plataforma',
+        'Precios en MXN con IVA 16% incluido',
+      ],
+      offers: [
+        {
+          '@type': 'Offer',
+          name: 'Esencial',
+          price: '500',
+          priceCurrency: 'MXN',
+          description: 'Mensual, IVA incluido. 14 días gratis.',
+        },
+        {
+          '@type': 'Offer',
+          name: 'Completo',
+          price: '1250',
+          priceCurrency: 'MXN',
+          description: 'Mensual, IVA incluido.',
+        },
+      ],
+      publisher: { '@id': 'https://puntocompos.com/#org' },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0A0A0B" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="canonical" href="https://puntocompos.com/" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="author" content="Isaac Serrano" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Compos" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:url" content="https://puntocompos.com/" />
+    <meta property="og:title" content="Compos, punto de venta «Semper listo»" />
+    <meta
+      property="og:description"
+      content="Punto de venta hecho en México para restaurantes y cafeterías: pedidos de mostrador y delivery, cocina, cobro y corte de caja, aunque se caiga el internet."
+    />
+    <meta property="og:image" content="https://puntocompos.com/brand/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Compos, punto de venta: la pantalla de nueva orden en una tablet"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Compos, punto de venta «Semper listo»" />
+    <meta
+      name="twitter:description"
+      content="Punto de venta hecho en México para restaurantes y cafeterías que sigue vendiendo aunque se caiga el internet."
+    />
+    <meta name="twitter:image" content="https://puntocompos.com/brand/og-image.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
